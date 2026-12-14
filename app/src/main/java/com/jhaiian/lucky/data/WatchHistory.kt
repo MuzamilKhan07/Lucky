@@ -1,6 +1,7 @@
 package com.jhaiian.lucky.data
 
 import android.content.Context
+import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -222,6 +223,8 @@ object WatchHistory {
                         target.writeText(array.toString())
                         temp.delete()
                     }
+                }.onFailure {
+                    Log.w("WatchHistory", "Could not save watch history", it)
                 }
             }
         }

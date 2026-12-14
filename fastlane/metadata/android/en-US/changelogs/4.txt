@@ -1,0 +1,7 @@
+• Settings search that highlights what you find
+• Custom themes with a live preview
+• Profiles that save playback settings, per folder or as a default
+• Remappable gestures, volume keys, and keyboard shortcuts
+• Subtitle fonts, box color, and line spacing
+• Settings backup and restore, and eleven app icons
+• Previous and next buttons in picture-in-picture, and full media details for streams

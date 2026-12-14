@@ -31,6 +31,64 @@
     <string name="custom_theme_slot_status_bar">Status bar</string>
     <string name="custom_theme_slot_surface">Mga top bar at panel</string>
     <string name="custom_theme_slot_surface_variant">Mga chip at field</string>
+    <string name="custom_themes_title">Mga custom na theme</string>
+    <string name="custom_themes_row_summary">Gumawa ng sarili mong kulay para sa maliwanag at madilim</string>
+    <string name="custom_themes_row_active">Gamit: %1$s</string>
+    <string name="custom_themes_intro">Gumawa ng theme na may sarili mong kulay para sa maliwanag at madilim na mode. I-tap ang theme para gamitin ito, o i-edit para ayusin ang bawat kulay.</string>
+    <string name="custom_themes_list_title">Mga theme mo</string>
+    <string name="custom_theme_create">Gumawa ng theme</string>
+    <string name="custom_theme_create_hint">Magsimula sa mga kasalukuyang kulay</string>
+    <string name="custom_theme_empty_title">Wala pang custom na theme</string>
+    <string name="custom_theme_empty_message">Gumawa ng isa para mapili mo ang sarili mong mga kulay sa library, player, mga menu, at dialog.</string>
+    <string name="custom_theme_active">Ginagamit</string>
+    <string name="custom_theme_tap_to_apply">I-tap para gamitin</string>
+    <string name="custom_theme_edit">I-edit</string>
+    <string name="custom_theme_duplicate">I-duplicate</string>
+    <string name="custom_theme_delete">Burahin</string>
+    <string name="custom_theme_more">Iba pang opsyon</string>
+    <string name="custom_theme_copy_name">%1$s (kopya)</string>
+    <string name="custom_theme_default_name">Theme ko %1$d</string>
+    <string name="custom_theme_delete_title">Burahin ang theme na ito?</string>
+    <string name="custom_theme_delete_message">Permanenteng buburahin ang %1$s.</string>
+    <string name="custom_theme_discard_title">Itapon ang mga pagbabago?</string>
+    <string name="custom_theme_discard_message">Hindi pa nase-save ang mga pagbabago mo sa theme na ito.</string>
+    <string name="custom_theme_discard_action">Itapon</string>
+    <string name="custom_theme_editor_new_title">Bagong theme</string>
+    <string name="custom_theme_editor_edit_title">I-edit ang theme</string>
+    <string name="custom_theme_name_label">Pangalan ng theme</string>
+    <string name="custom_theme_name_required">Bigyan ng pangalan ang theme mo.</string>
+    <string name="custom_theme_name_duplicate">May theme ka nang ganito ang pangalan.</string>
+    <string name="custom_theme_description_label">Paglalarawan (opsyonal)</string>
+    <string name="custom_theme_tab_colors">Mga kulay</string>
+    <string name="custom_theme_tab_preview">Preview</string>
+    <string name="custom_theme_reset">I-undo ang mga pagbabago</string>
+    <string name="custom_theme_save">I-save</string>
+    <string name="custom_theme_color_restore">Ibalik ang orihinal na kulay</string>
+    <string name="custom_theme_palette_hint">May sariling mga kulay ang maliwanag at madilim. Lumipat ng mode sa itaas para i-edit ang isa pa.</string>
+    <string name="color_hex_label">Hex code</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_saturation">Saturation</string>
+    <string name="color_brightness">Liwanag</string>
+    <string name="color_apply">Ilapat</string>
+    <string name="custom_theme_preview_title">Live na preview</string>
+    <string name="custom_theme_preview_subtitle">Mga totoong screen ng Lucky na iginuhit gamit ang mga kulay na ine-edit mo.</string>
+    <string name="custom_theme_preview_screen_player">Player</string>
+    <string name="custom_theme_preview_screen_menu">Menu ng video</string>
+    <string name="custom_theme_preview_screen_dialog">Dialog</string>
+    <string name="custom_theme_preview_screen_error">Error</string>
+    <string name="custom_theme_preview_video_second">Biyahe sa bundok</string>
+    <string name="custom_theme_preview_video_third">Timelapse ng mga ilaw ng lungsod</string>
+    <string name="custom_theme_contrast_title">Dali ng pagbasa</string>
+    <string name="custom_theme_contrast_subtitle">Dapat umabot sa contrast ratio na 4.5:1 man lang ang text para madaling mabasa.</string>
+    <string name="custom_theme_contrast_text_background">Text sa background</string>
+    <string name="custom_theme_contrast_secondary_background">Pangalawang text sa background</string>
+    <string name="custom_theme_contrast_text_card">Text sa mga card</string>
+    <string name="custom_theme_contrast_on_primary">Text sa accent</string>
+    <string name="custom_theme_contrast_button">Text ng mga button</string>
+    <string name="custom_theme_contrast_popup">Text ng mga menu at dialog</string>
+    <string name="custom_theme_contrast_error">Text ng mensahe ng error</string>
+    <string name="custom_theme_contrast_good">Maayos</string>
+    <string name="custom_theme_contrast_low">Mahina ang contrast</string>
     <string name="engine_section_title">Engine</string>
     <string name="engine_label_version">Lucky engine</string>
     <string name="engine_label_abi">Architecture</string>
@@ -298,6 +356,19 @@
     <string name="settings_section_language">Wika</string>
     <string name="settings_language">Wika ng app</string>
     <string name="settings_language_system">Default ng sistema</string>
+    <string name="settings_section_launcher_icon">Icon ng app</string>
+    <string name="settings_launcher_icon_note">Maaaring ilang segundo bago ipakita ng launcher mo ang bagong icon. May mga launcher ding nag-aalis ng lumang shortcut sa home screen, kaya posibleng kailangan mo itong idagdag ulit.</string>
+    <string name="launcher_icon_classic">Klasiko</string>
+    <string name="launcher_icon_daylight">Maaraw</string>
+    <string name="launcher_icon_violet">Lila</string>
+    <string name="launcher_icon_ocean">Karagatan</string>
+    <string name="launcher_icon_forest">Gubat</string>
+    <string name="launcher_icon_sunset">Paglubog ng Araw</string>
+    <string name="launcher_icon_rose">Rosas</string>
+    <string name="launcher_icon_midnight">Hatinggabi</string>
+    <string name="launcher_icon_noir">Itim</string>
+    <string name="launcher_icon_christmas">Pasko</string>
+    <string name="launcher_icon_doomsday">Doomsday</string>
     <string name="settings_section_system_bars">Mga system bar</string>
     <string name="settings_hide_status_bar">Itago ang status bar</string>
     <string name="settings_hide_status_bar_summary">Mag-swipe pababa mula sa itaas para sumilip</string>
@@ -379,6 +450,12 @@
     <string name="settings_about_lib_glow_usage">Nagpapakita ng video gamit ang OpenGL ES.</string>
     <string name="settings_about_lib_compose_usage">Ang buong interface, mula sa library mo hanggang sa player.</string>
     <string name="settings_link_failed">Walang app na makapagbubukas ng link na ito</string>
+    <string name="settings_support_title">Suportahan ang Lucky</string>
+    <string name="settings_support_summary">Tulungang manatiling libre ang Lucky magpakailanman. Isaalang-alang ang pagbibigay ng donasyon sa developer ng Lucky.</string>
+    <string name="settings_support_heading">Tulungang manatiling libre ang Lucky magpakailanman</string>
+    <string name="settings_support_text">Ang Lucky ay isang independent at open-source na proyektong ginawa ng nag-iisang developer na naniniwalang karapat-dapat ang lahat sa isang magandang video player na walang ads, paywall, o naka-lock na feature.\n\nAng mga donasyon mo ang tumutulong sa patuloy na pag-develop, pagpapanatili, at mga susunod na pagpapabuti. Malaking bagay ang bawat ambag, gaano man ito kaliit.\n\nMananatiling libre ang Lucky. Salamat sa pagsama sa paglalakbay na ito.</string>
+    <string name="settings_support_section_donate">Mag-donate</string>
+    <string name="settings_support_instapay_summary">Para sa Pilipinas lamang</string>
     <string name="player_aspect_auto">Auto</string>
     <string name="player_button_aspect">Laki ng video</string>
     <string name="player_button_lock">I-lock ang screen</string>
@@ -406,8 +483,6 @@
     <string name="player_screenshot_permission">Kailangan ng pahintulot sa storage para ma-save ang mga screenshot</string>
     <string name="player_button_rotate">I-rotate ang screen</string>
     <string name="player_button_speed">Bilis</string>
-    <string name="player_double_tap_play_pause">I-play o i-pause</string>
-    <string name="player_double_tap_seek">Lumaktaw pabalik at pasulong</string>
     <string name="player_fit_fill">I-crop para mapuno</string>
     <string name="player_fit_fit">Ibagay sa screen</string>
     <string name="player_fit_original">Orihinal na laki</string>
@@ -482,10 +557,59 @@
     <string name="settings_player_controls_timeout">Itago ang mga kontrol pagkalipas ng</string>
     <string name="settings_player_default_fit">Default na laki ng video</string>
     <string name="settings_player_display">Display</string>
-    <string name="settings_player_double_tap_action">Double tap</string>
-    <string name="settings_player_double_tap_hint">Para lumaktaw, i-tap ang kaliwa o kanang bahagi ng screen. I-double tap ang gitna para mag-play o mag-pause.</string>
-    <string name="settings_player_gestures">Mga gesture</string>
     <string name="settings_player_gestures_note">Hindi nagsisimula ang mga swipe sa pinakataas o pinakailalim na gilid, kaya hindi ito sumasalungat sa mga gesture ng system.</string>
+    <string name="settings_player_gestures_page">Mga gesture at key</string>
+    <string name="settings_player_gestures_page_summary">Mga tap, swipe, volume key, at keyboard</string>
+    <string name="gestures_section_touch">Mga tap at pindot</string>
+    <string name="gestures_section_touch_note">Ang paglaktaw ay gumagamit ng haba na itinakda sa Playback. Dapat mabilis at hindi gumagalaw ang two-finger tap para gumana pa rin ang pinch zoom.</string>
+    <string name="gestures_section_swipes">Mga swipe at zoom</string>
+    <string name="gestures_section_volume_keys">Mga volume key</string>
+    <string name="gestures_section_volume_keys_note">Kapag binago ito, hindi na lalabas ang volume panel ng system habang nanonood ka.</string>
+    <string name="gestures_section_keyboard">Keyboard</string>
+    <string name="gestures_section_keyboard_note">Pindutin ang isang key sa nakakonektang keyboard para patakbuhin ang aksyon nito. Isang aksyon lang ang bawat key.</string>
+    <string name="control_double_tap_left">Double tap sa kaliwa</string>
+    <string name="control_double_tap_center">Double tap sa gitna</string>
+    <string name="control_double_tap_right">Double tap sa kanan</string>
+    <string name="control_long_press">Pindutin nang matagal</string>
+    <string name="control_two_finger_tap">Two-finger tap</string>
+    <string name="control_volume_up_key">Volume up key</string>
+    <string name="control_volume_down_key">Volume down key</string>
+    <string name="keys_add">Magdagdag ng key</string>
+    <string name="keys_reset">Ibalik ang mga default na key</string>
+    <string name="keys_remove">Alisin ang key</string>
+    <string name="keys_empty">Walang naka-set na key. Magdagdag ng isa para makontrol ang player gamit ang keyboard.</string>
+    <string name="keys_capture_hint">Pindutin ang key na gusto mong gamitin.</string>
+    <string name="keys_capture_waiting">Naghihintay ng key…</string>
+    <string name="keys_conflict">Ginagamit na ng key na ito ang “%1$s”. Papalitan ito kapag pumili ka ng aksyon dito.</string>
+    <string name="key_space">Space</string>
+    <string name="action_none">Walang gagawin</string>
+    <string name="action_play_pause">I-play o i-pause</string>
+    <string name="action_seek_back">Lumaktaw pabalik</string>
+    <string name="action_seek_forward">Lumaktaw pasulong</string>
+    <string name="action_seek_back_5">Lumaktaw pabalik nang 5 segundo</string>
+    <string name="action_seek_forward_5">Lumaktaw pasulong nang 5 segundo</string>
+    <string name="action_seek_back_30">Lumaktaw pabalik nang 30 segundo</string>
+    <string name="action_seek_forward_30">Lumaktaw pasulong nang 30 segundo</string>
+    <string name="action_previous">Nakaraang video</string>
+    <string name="action_next">Susunod na video</string>
+    <string name="action_speed_down">Pabagalin</string>
+    <string name="action_speed_up">Pabilisin</string>
+    <string name="action_hold_speed">Pindutin nang matagal para bumilis</string>
+    <string name="action_screenshot">Kumuha ng screenshot</string>
+    <string name="action_cycle_subtitles">Palitan ang subtitle</string>
+    <string name="action_cycle_audio">Palitan ang audio track</string>
+    <string name="action_toggle_fit">Palitan ang fit ng larawan</string>
+    <string name="action_toggle_lock">I-lock o i-unlock ang mga kontrol</string>
+    <string name="action_mute">I-mute o i-unmute</string>
+    <string name="action_quick_settings">Buksan ang mabilis na setting</string>
+    <string name="action_frame_back">Nakaraang frame</string>
+    <string name="action_frame_forward">Susunod na frame</string>
+    <string name="action_ab_loop">I-set ang A-B loop</string>
+    <string name="action_volume_down">Hinaan ang volume</string>
+    <string name="action_volume_up">Lakasan ang volume</string>
+    <string name="player_hint_subtitles_off">Naka-off ang subtitle</string>
+    <string name="player_hint_subtitles_track">Subtitle: %1$s</string>
+    <string name="player_hint_audio_track">Audio: %1$s</string>
     <string name="settings_player_hold_speed">I-hold para bumilis</string>
     <string name="settings_player_hold_speed_hint">Pindutin at i-hold kahit saan sa video para mag-play nang mas mabilis hanggang bitawan mo.</string>
     <string name="settings_player_left_side">Mag-swipe pataas o pababa sa kaliwang bahagi</string>
@@ -508,6 +632,20 @@
     <string name="settings_player_show_remaining">Ipakita ang natitirang oras</string>
     <string name="settings_player_show_remaining_summary">Ipakita ang natitirang oras sa halip na kabuuang haba</string>
     <string name="settings_player_subtitle_bold">Bold na text</string>
+    <string name="settings_player_subtitle_font">Font</string>
+    <string name="settings_player_subtitle_font_default">Default</string>
+    <string name="settings_player_subtitle_font_unavailable">Magagamit kapag naka-on ang libass at sarili mong caption style</string>
+    <string name="settings_player_subtitle_font_hint">Nalalapat ang mga font sa text subtitles na ginagamitan ng libass. Mananatili sa device na ito ang mga na-import na font.</string>
+    <string name="settings_player_subtitle_font_import">Mag-import ng font</string>
+    <string name="settings_player_subtitle_font_remove">Alisin ang %1$s</string>
+    <string name="settings_player_subtitle_font_added">Naidagdag na ang font</string>
+    <string name="settings_player_subtitle_font_too_large">Mahigit 20 MB ang font na iyon. Pumili ng mas maliit na file</string>
+    <string name="settings_player_subtitle_font_too_many">Hanggang 20 font lang ang puwedeng itago. Mag-alis ng isa at subukan ulit</string>
+    <string name="settings_player_subtitle_font_unreadable">Hindi mabasa ang font na iyon. Pumili ng .ttf, .otf, o .ttc file</string>
+    <string name="settings_player_subtitle_edge_strength">Kapal ng outline at anino</string>
+    <string name="settings_player_subtitle_box_color">Kulay ng kahon</string>
+    <string name="settings_player_subtitle_box_opacity">Opacity ng kahon</string>
+    <string name="settings_player_subtitle_line_spacing">Espasyo ng linya</string>
     <string name="settings_player_subtitle_color">Kulay ng text</string>
     <string name="settings_player_subtitle_edge">Estilo ng text</string>
     <string name="settings_player_subtitle_libass">I-render ang text subtitles gamit ang libass</string>
@@ -524,6 +662,10 @@
     <string name="settings_player_swipe_seek">Mag-swipe para lumaktaw</string>
     <string name="settings_player_swipe_seek_summary">Mag-slide pakaliwa o pakanan para gumalaw sa video</string>
     <string name="settings_player_swipe_volume">Volume</string>
+    <string name="subtitle_box_black">Itim</string>
+    <string name="subtitle_box_gray">Abo</string>
+    <string name="subtitle_box_navy">Navy blue</string>
+    <string name="subtitle_box_wine">Maroon</string>
     <string name="subtitle_color_cyan">Cyan</string>
     <string name="subtitle_color_green">Berde</string>
     <string name="subtitle_color_pink">Pink</string>
@@ -1028,6 +1170,19 @@
     <string name="video_info_language">Wika</string>
     <string name="video_info_bit_depth">Bit depth</string>
     <string name="value_bit_depth">%1$d-bit</string>
+    <string name="video_info_overall_bitrate">Overall bitrate</string>
+    <string name="video_info_chapters">Mga chapter</string>
+    <string name="video_info_color_space">Color space</string>
+    <string name="video_info_color_primaries">Color primaries</string>
+    <string name="video_info_color_transfer">Transfer curve</string>
+    <string name="video_info_color_range">Color range</string>
+    <string name="video_info_rotation">Pag-ikot</string>
+    <string name="video_info_scan_type">Uri ng scan</string>
+    <string name="value_scan_interlaced">Interlaced</string>
+    <string name="video_info_sample_format">Sample format</string>
+    <string name="video_info_track_flags">Mga flag</string>
+    <string name="stats_video_bitrate">Video bitrate</string>
+    <string name="stats_audio_bitrate">Audio bitrate</string>
     <string name="video_info_reading">Binabasa ang mga detalye ng file…</string>
     <string name="video_info_unreadable">Hindi na mabasa ng Lucky ang iba pang detalye ng file na ito.</string>
     <string name="library_stream_button">Magbukas ng online stream</string>
@@ -1047,4 +1202,127 @@
     <string name="stream_recent_remove">Alisin sa mga kamakailang stream</string>
     <string name="stream_play">I-play</string>
     <string name="stream_error_message">Hindi makakonekta sa stream na ito. Tingnan ang link at ang internet mo, saka subukan ulit.</string>
+    <string name="settings_search_hint">Maghanap sa mga setting</string>
+    <string name="settings_search_empty">Walang tumugmang setting</string>
+    <string name="settings_search_empty_hint">Subukan ang mas maikling salita o ibang termino</string>
+    <string name="settings_search_closest">Walang eksaktong tugma. Ito ang mga pinakamalapit na setting</string>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d resulta</item>
+        <item quantity="other">%1$d na resulta</item>
+    </plurals>
+    <string name="settings_profiles_page">Mga profile</string>
+    <string name="settings_profiles_summary">Lumipat sa pagitan ng mga naka-save na set ng setting sa pag-play</string>
+    <string name="profiles_intro">Sine-save ng profile ang kasalukuyang value ng bawat setting na lalagyan mo ng tsek. Para baguhin ito sa susunod, ayusin ito habang nagpe-play ang video, saka i-tap ang I-update ang profile sa mga setting ng player.</string>
+    <string name="profiles_create">Gumawa ng profile</string>
+    <string name="profiles_count">%1$d sa %2$d profile</string>
+    <string name="profiles_full">%1$d sa %2$d profile. Magbura ng isa para makagawa ng bago</string>
+    <string name="profiles_empty_title">Wala pang profile</string>
+    <string name="profiles_empty_message">I-save ang mga setting tulad ng estilo ng subtitle at bilis, saka lumipat sa pagitan ng mga ito sa isang tap.</string>
+    <string name="profiles_list_title">Mga naka-save na profile</string>
+    <string name="profile_default_badge">Default</string>
+    <string name="profile_editor_create_title">Gumawa ng profile</string>
+    <string name="profile_editor_edit_title">I-edit ang profile</string>
+    <string name="profile_name_label">Pangalan</string>
+    <string name="profile_name_taken">May profile nang may ganitong pangalan</string>
+    <string name="profile_fields_label">Mga setting na isi-save</string>
+    <string name="profile_fields_note">Hindi kailanman sine-save sa profile ang hardware decoding, ang renderer, at ang audio passthrough.</string>
+    <string name="profile_save">I-save</string>
+    <string name="profile_field_brightness">Liwanag</string>
+    <string name="profile_field_subtitle_style">Estilo ng subtitle</string>
+    <string name="profile_field_subtitle_layout">Laki at posisyon ng subtitle</string>
+    <string name="profile_action_edit">I-edit ang profile</string>
+    <string name="profile_action_folders">Mga folder</string>
+    <string name="profile_action_default">Gamitin bilang default</string>
+    <string name="profile_action_default_off">Itigil ang paggamit bilang default</string>
+    <string name="profile_action_delete">Burahin ang profile</string>
+    <string name="profile_delete_title">Burahin ang profile na ito?</string>
+    <string name="profile_delete_message">Buburahin ang “%1$s” at aalisin ito sa mga folder nito. Hindi magbabago ang iba mong setting.</string>
+    <string name="profile_folders_title">Mga folder ng profile</string>
+    <string name="profile_folders_header">Gagamitin ng mga video sa mga folder na pipiliin mo ang “%1$s”. Ganoon din ang mga subfolder, maliban kung may sarili silang profile.</string>
+    <string name="profile_folders_empty">Wala pang folder ang library mo.</string>
+    <string name="profile_folder_used_by">Gumagamit ng %1$s</string>
+    <string name="library_menu_folder_profile">Profile ng folder</string>
+    <string name="library_folder_profile_title">Profile ng folder</string>
+    <string name="library_folder_profile_header">Gagamitin ng mga video sa “%1$s” at sa mga subfolder nito ang profile na pipiliin mo.</string>
+    <string name="library_folder_profile_empty">Wala ka pang profile. Gumawa muna ng isa sa Mga setting.</string>
+    <string name="library_folder_profile_none">Wala</string>
+    <string name="library_folder_profile_inherited">Gumagamit ng %1$s mula sa parent folder</string>
+    <string name="profile_section">Profile</string>
+    <string name="profile_none">Wala</string>
+    <string name="profile_update">I-update ang profile</string>
+    <string name="profile_updated">Na-update ang profile</string>
+    <string name="profile_hint">Tatagal ang mga pagbabago sa mga setting ng profile na ito hanggang isara mo ang player. I-tap ang I-update ang profile para mapanatili ang mga ito.</string>
+    <string name="settings_backup_section">Backup</string>
+    <string name="settings_backup_note">I-save ang iyong mga setting sa isang file para maibalik mo ito mamaya o sa ibang device. Hindi kasama ang mga folder ng library, online stream, at history ng panonood.</string>
+    <string name="backup_export">I-export ang mga setting</string>
+    <string name="backup_export_summary">I-save sa file ang mga preference, tema, profile, at kontrol</string>
+    <string name="backup_import">I-import ang mga setting</string>
+    <string name="backup_import_summary">Ibalik mula sa settings file ng Lucky</string>
+    <string name="backup_exported">Na-export na ang mga setting</string>
+    <string name="backup_export_failed">Hindi na-save ang file. Pumili ng ibang lokasyon at subukan ulit.</string>
+    <string name="backup_error_not_backup">Hindi ito settings file ng Lucky.</string>
+    <string name="backup_error_too_new">Mas bagong bersyon ng Lucky ang gumawa sa file na ito. I-update ang app at subukan ulit.</string>
+    <string name="backup_error_unreadable">Hindi mabasa ang file na ito.</string>
+    <string name="backup_preview_title">I-import ang mga setting</string>
+    <string name="backup_preview_intro">Laman ng file</string>
+    <string name="backup_mode_replace">Palitan</string>
+    <string name="backup_mode_replace_detail">Gagamitin ang mga setting, tema, at profile mula sa file. Buburahin ang kasalukuyan mo.</string>
+    <string name="backup_mode_merge">Pagsamahin</string>
+    <string name="backup_mode_merge_detail">Mananatili ang mga setting mo at idadagdag ang mga tema at profile mula sa file. May kasamang numero ang mga pangalang ginagamit na.</string>
+    <string name="backup_missing_fonts">Mga font ng subtitle na hindi naka-install sa device na ito: %1$s. Default na font ang gagamitin.</string>
+    <string name="backup_import_action">I-import</string>
+    <string name="backup_imported">Na-import na ang mga setting</string>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d setting</item>
+        <item quantity="other">%d na setting</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="one">%d custom na tema</item>
+        <item quantity="other">%d na custom na tema</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="one">%d profile</item>
+        <item quantity="other">%d na profile</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="one">Na-import ang mga setting. Nilaktawan ang %1$d profile dahil %2$d ang limitasyon.</item>
+        <item quantity="other">Na-import ang mga setting. Nilaktawan ang %1$d na profile dahil %2$d ang limitasyon.</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>madilim, dark, gabi, itim, amoled, oled, maliwanag, theme, hitsura, mode</item>
+        <item>kulay, color, accent, palette, tint, dynamic, monet, wallpaper</item>
+        <item>wika, language, salin, rehiyon</item>
+        <item>status bar, navigation bar, fullscreen, immersive, itago, bar</item>
+        <item>decoder, decoding, hardware, software, mediacodec, codec, fallback, gpu</item>
+        <item>renderer, rendering, opengl, vulkan, graphics, gpu</item>
+        <item>scaling, upscale, downscale, sharpen, resolution, filter, lanczos, bilinear, linaw, laki</item>
+        <item>smooth, makinis, galaw, motion, interpolation, fps, frame rate, refresh, hertz</item>
+        <item>hdr, hdr10, dolby vision, tone mapping, sdr, liwanag, brightness, gamut, wide color</item>
+        <item>calibration, calibrate, gamma, black level, white level, display, screen, ayos ng screen</item>
+        <item>deinterlace, deinterlacing, interlaced</item>
+        <item>audio, tunog, equalizer, eq, bass, treble, volume, lakas</item>
+        <item>night mode, dialogue, boses, usapan, linaw, compression, dynamic range</item>
+        <item>passthrough, bitstream, dts, atmos, hdmi, receiver, spdif, surround</item>
+        <item>channels, stereo, mono, balance, downmix, surround</item>
+        <item>normalize, normalization, loudness, replaygain, level</item>
+        <item>subtitle, subtitles, caption, cc, srt, ass, libass, font, teksto, background, kahon, outline, anino, espasyo ng linya</item>
+        <item>gestures, swipe, tap, double tap, pinch, zoom, pindutin nang matagal, seek, laktaw, keyboard, shortcut, key, volume button, dalawang daliri</item>
+        <item>controls, buttons, button, timeout, overlay, orasan, natitira, quick</item>
+        <item>orientation, ikot, rotate, rotation, landscape, portrait, auto rotate</item>
+        <item>fit, aspect, ratio, crop, stretch, fill, zoom</item>
+        <item>pip, picture in picture, background, lumulutang, popup, audio lang</item>
+        <item>ulitin, repeat, loop, autoplay, susunod, queue, playlist</item>
+        <item>history, napanood, ituloy, resume, progress, burahin, tandaan</item>
+        <item>library, folder, folders, scan, thumbnail, grid, video, storage</item>
+        <item>update, updates, bersyon, version, beta, changelog, release</item>
+        <item>crash, log, logs, bug, error, ulat, report</item>
+        <item>about, tungkol, lisensya, license, discord, reddit, komunidad, credits, libraries</item>
+        <item>bilis, speed, tempo, mabilis, mabagal</item>
+        <item>hitsura, itsura, layout, style, hugis, seek bar, progress bar, glow</item>
+        <item>custom, i-customize, theme, kulay, palette, hex, color picker, editor, contrast</item>
+        <item>profile, mga profile, preset, naka-save na setting, lumipat, bawat folder, default na profile</item>
+        <item>backup, i-restore, i-export, i-import, ilipat, lumipat ng device, i-save ang setting, settings file</item>
+        <item>icon, icon ng app, logo, home screen, shortcut, launcher, hitsura</item>
+        <item>suporta, suportahan, donasyon, mag-donate, kape, bilhan ng kape, tip, ambag, tumulong</item>
+    </string-array>
 </resources>

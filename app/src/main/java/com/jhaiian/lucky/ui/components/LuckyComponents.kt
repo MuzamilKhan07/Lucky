@@ -46,8 +46,12 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -61,9 +65,11 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -85,6 +91,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
+import kotlinx.coroutines.flow.first
 
 val LocalBottomContentPadding = compositionLocalOf { 0.dp }
 
@@ -129,7 +136,9 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier) {
         style = MaterialTheme.typography.labelLarge,
         fontWeight = FontWeight.Bold,
         color = colors.primary,
-        modifier = modifier.padding(start = 24.dp, end = 24.dp, bottom = 10.dp)
+        modifier = modifier
+            .padding(start = 24.dp, end = 24.dp, bottom = 10.dp)
+            .settingsSpotlight(text)
     )
 }
 
@@ -189,6 +198,7 @@ fun SettingsRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .settingsSpotlight(title)
             .alpha(if (enabled) 1f else 0.6f)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -460,7 +470,14 @@ fun DialogCard(
 }
 
 @Composable
-fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, detail: String? = null) {
+fun ChoiceRow(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    detail: String? = null,
+    leading: (@Composable () -> Unit)? = null
+) {
     val colors = LocalLuckyColors.current
     val background by animateColorAsState(
         if (selected) colors.primary.copy(alpha = 0.14f) else Color.Transparent,
@@ -497,6 +514,10 @@ fun ChoiceRow(label: String, selected: Boolean, onClick: () -> Unit, modifier: M
             }
         }
         Spacer(Modifier.width(14.dp))
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(14.dp))
+        }
         Column(Modifier.weight(1f)) {
             Text(
                 label,
@@ -563,11 +584,12 @@ fun Modifier.luckyChoice(selected: Boolean, chip: Boolean = false, unselected: C
 }
 
 @Composable
-fun ChoiceTiles(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun ChoiceTiles(options: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val colors = LocalLuckyColors.current
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.5f)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -577,7 +599,7 @@ fun ChoiceTiles(options: List<String>, selected: Int, onSelect: (Int) -> Unit, m
                 modifier = Modifier
                     .weight(1f)
                     .luckyChoice(active)
-                    .clickable(role = Role.RadioButton) { onSelect(index) }
+                    .clickable(enabled = enabled, role = Role.RadioButton) { onSelect(index) }
                     .padding(vertical = 14.dp, horizontal = 8.dp),
                 contentAlignment = Alignment.Center
             ) {
@@ -668,6 +690,42 @@ fun PageHeader(title: String, onBack: (() -> Unit)?, actions: @Composable () -> 
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
+private class KeyedListScope(
+    private val delegate: LazyListScope,
+    private var index: Int,
+    private val positions: MutableMap<Any, Int>
+) : LazyListScope by delegate {
+    override fun item(key: Any?, contentType: Any?, content: @Composable LazyItemScope.() -> Unit) {
+        if (key != null) positions[key] = index
+        index++
+        delegate.item(key, contentType, content)
+    }
+
+    override fun items(
+        count: Int,
+        key: ((index: Int) -> Any)?,
+        contentType: (index: Int) -> Any?,
+        itemContent: @Composable LazyItemScope.(index: Int) -> Unit
+    ) {
+        index += count
+        delegate.items(count, key, contentType, itemContent)
+    }
+}
+
+@Composable
+private fun ScrollToSpotlightSection(page: String?, state: LazyListState, positions: Map<Any, Int>) {
+    LaunchedEffect(page) {
+        snapshotFlow { SettingsSpotlight.token }.collect {
+            val key = SettingsSpotlight.pendingSection(page)
+            if (key != null) {
+                snapshotFlow { state.layoutInfo.totalItemsCount }.first { it > 1 }
+                positions[key]?.let { state.scrollToItem(it) }
+            }
+        }
+    }
+}
+
 @Composable
 fun SubPage(
     title: String,
@@ -678,7 +736,11 @@ fun SubPage(
 ) {
     val colors = LocalLuckyColors.current
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    val state = rememberLazyListState()
+    val positions = remember { HashMap<Any, Int>() }
+    ScrollToSpotlightSection(LocalSettingsPage.current, state, positions)
     LazyColumn(
+        state = state,
         modifier = modifier
             .fillMaxSize()
             .background(colors.background),
@@ -686,30 +748,34 @@ fun SubPage(
         contentPadding = PaddingValues(top = top, bottom = LocalBottomContentPadding.current + 24.dp)
     ) {
         item(key = "header") { PageHeader(title, onBack, actions) }
-        content()
+        positions.clear()
+        KeyedListScope(this, 1, positions).content()
+    }
+}
+
+@Composable
+fun SettingsSection(title: String?, modifier: Modifier = Modifier, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier
+            .widthIn(max = 680.dp)
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 16.dp)
+    ) {
+        if (title != null) SectionHeader(title)
+        LuckyCard(content = content)
+        if (note != null) {
+            Text(
+                note,
+                style = MaterialTheme.typography.bodySmall,
+                color = LocalLuckyColors.current.secondaryText,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 10.dp)
+            )
+        }
     }
 }
 
 fun LazyListScope.section(key: String, title: String?, note: String? = null, content: @Composable ColumnScope.() -> Unit) {
-    item(key = key) {
-        Column(
-            Modifier
-                .widthIn(max = 680.dp)
-                .fillMaxWidth()
-                .padding(top = 8.dp, bottom = 16.dp)
-        ) {
-            if (title != null) SectionHeader(title)
-            LuckyCard(content = content)
-            if (note != null) {
-                Text(
-                    note,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = LocalLuckyColors.current.secondaryText,
-                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 10.dp)
-                )
-            }
-        }
-    }
+    item(key = key) { SettingsSection(title = title, note = note, content = content) }
 }
 
 @Composable

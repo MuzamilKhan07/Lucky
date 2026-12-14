@@ -46,6 +46,8 @@ pub struct AssEngine {
     applied_par: f64,
     line_position: f64,
     applied_line_position: f64,
+    line_spacing: f64,
+    applied_line_spacing: f64,
     has_output: bool,
 }
 
@@ -85,6 +87,8 @@ impl AssEngine {
                 applied_par: 0.0,
                 line_position: 0.0,
                 applied_line_position: 0.0,
+                line_spacing: 0.0,
+                applied_line_spacing: 0.0,
                 has_output: false,
             })
         }
@@ -114,6 +118,10 @@ impl AssEngine {
 
     pub fn set_line_position(&mut self, percent: f64) {
         self.line_position = if percent.is_finite() { percent.clamp(0.0, 100.0) } else { 0.0 };
+    }
+
+    pub fn set_line_spacing(&mut self, pixels: f64) {
+        self.line_spacing = if pixels.is_finite() { pixels.clamp(-256.0, 256.0) } else { 0.0 };
     }
 
     pub fn start_track(&mut self, header: &[u8]) -> bool {
@@ -214,6 +222,11 @@ impl AssEngine {
             if (self.line_position - self.applied_line_position).abs() > 1e-3 {
                 sys::ass_set_line_position(self.renderer, self.line_position);
                 self.applied_line_position = self.line_position;
+                force = true;
+            }
+            if (self.line_spacing - self.applied_line_spacing).abs() > 1e-3 {
+                sys::ass_set_line_spacing(self.renderer, self.line_spacing);
+                self.applied_line_spacing = self.line_spacing;
                 force = true;
             }
             if (scale - self.scale).abs() > 1e-3 {

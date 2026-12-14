@@ -1,6 +1,7 @@
 package com.jhaiian.lucky.data
 
 import android.content.Context
+import android.util.Log
 import com.jhaiian.lucky.engine.FitMode
 import com.jhaiian.lucky.engine.VideoTransform
 import kotlinx.coroutines.CoroutineScope
@@ -122,6 +123,8 @@ object VideoViewMemory {
                     val uri = json.optString("uri").takeIf { it.isNotEmpty() } ?: continue
                     entries[uri] = Entry(viewFrom(json), json.optLong("updated"))
                 }
+            }.onFailure {
+                Log.w("VideoViewMemory", "Could not read saved video views", it)
             }
         }
     }
@@ -155,6 +158,8 @@ object VideoViewMemory {
                         target.writeText(array.toString())
                         temp.delete()
                     }
+                }.onFailure {
+                    Log.w("VideoViewMemory", "Could not save video views", it)
                 }
             }
         }

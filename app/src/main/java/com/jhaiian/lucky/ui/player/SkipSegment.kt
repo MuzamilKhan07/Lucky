@@ -22,8 +22,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.engine.Chapter
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
+import kotlinx.coroutines.delay
 import java.util.Locale
 
 enum class SkipKind(@StringRes val labelRes: Int) {
@@ -81,6 +85,7 @@ fun skipSegmentAt(chapters: List<Chapter>, positionMs: Long, durationMs: Long?):
 
 private const val MAX_SKIPPABLE_MS = 5 * 60_000L
 private const val MIN_REMAINING_MS = 1_500L
+private const val BUTTON_TIMEOUT_MS = 8_000L
 
 @Composable
 internal fun SkipSegmentButton(
@@ -91,7 +96,16 @@ internal fun SkipSegmentButton(
     modifier: Modifier = Modifier
 ) {
     val colors = LocalLuckyColors.current
-    val usable = segment != null && (!segment.last || hasNext)
+    var dismissed by remember { mutableStateOf<SkipSegment?>(null) }
+    LaunchedEffect(segment) {
+        if (segment == null) {
+            dismissed = null
+        } else {
+            delay(BUTTON_TIMEOUT_MS)
+            dismissed = segment
+        }
+    }
+    val usable = segment != null && segment != dismissed && (!segment.last || hasNext)
     val lastShown = remember { arrayOfNulls<SkipSegment>(1) }
     if (usable) lastShown[0] = segment
     val shown = lastShown[0]

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,6 +29,8 @@ import com.jhaiian.lucky.engine.AudioOutputMode
 import com.jhaiian.lucky.engine.AudioOutputOptions
 import com.jhaiian.lucky.engine.EqPreset
 import com.jhaiian.lucky.engine.PassthroughCodec
+import com.jhaiian.lucky.ui.components.LuckySlider
+import com.jhaiian.lucky.ui.components.settingsSpotlight
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import java.util.Locale
 import kotlin.math.abs
@@ -126,7 +127,7 @@ private fun frequencyLabel(hz: Int): String =
 @Composable
 internal fun ThemedSlider(value: Float, onValueChange: (Float) -> Unit, range: ClosedFloatingPointRange<Float>, modifier: Modifier = Modifier) {
     val colors = LocalLuckyColors.current
-    Slider(
+    LuckySlider(
         value = value.coerceIn(range),
         onValueChange = onValueChange,
         valueRange = range,
@@ -149,7 +150,7 @@ internal fun LabeledSlider(
     onReset: (() -> Unit)? = null
 ) {
     val colors = LocalLuckyColors.current
-    Column(Modifier.fillMaxWidth()) {
+    Column(Modifier.fillMaxWidth().settingsSpotlight(label)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(label, style = MaterialTheme.typography.bodyLarge, color = colors.onSurface, modifier = Modifier.weight(1f))
             if (onReset != null) {

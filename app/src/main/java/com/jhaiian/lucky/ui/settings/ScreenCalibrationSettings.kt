@@ -23,7 +23,6 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -53,6 +52,7 @@ import com.jhaiian.lucky.engine.ScreenCalibration
 import com.jhaiian.lucky.ui.components.DialogButtonRole
 import com.jhaiian.lucky.ui.components.LuckyActionButton
 import com.jhaiian.lucky.ui.components.LuckyCard
+import com.jhaiian.lucky.ui.components.LuckySlider
 import com.jhaiian.lucky.ui.components.LuckyTextButton
 import com.jhaiian.lucky.ui.components.SegmentedChoice
 import com.jhaiian.lucky.ui.components.SubPage
@@ -328,7 +328,7 @@ private fun CalibrationControls(
                     enabled = current > range.first,
                     onClick = { onChange((current - 1).coerceIn(range)) }
                 )
-                Slider(
+                LuckySlider(
                     value = current.toFloat(),
                     onValueChange = { onChange(it.roundToInt().coerceIn(range)) },
                     valueRange = range.first.toFloat()..range.last.toFloat(),

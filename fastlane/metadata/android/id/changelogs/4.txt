@@ -1,0 +1,7 @@
+• Pencarian pengaturan yang menyorot hasil temuan
+• Tema kustom dengan pratinjau langsung
+• Profil yang menyimpan pengaturan pemutaran, per folder atau sebagai default
+• Gestur, tombol volume, dan pintasan keyboard yang bisa diatur ulang
+• Font subtitle, warna kotak, dan spasi baris
+• Cadangkan dan pulihkan pengaturan, plus sebelas ikon aplikasi
+• Tombol sebelumnya dan berikutnya di picture-in-picture, serta detail media lengkap untuk stream

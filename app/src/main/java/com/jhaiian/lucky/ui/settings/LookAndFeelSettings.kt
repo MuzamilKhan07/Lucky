@@ -3,12 +3,14 @@ package com.jhaiian.lucky.ui.settings
 import android.os.Build
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.width
@@ -30,6 +33,8 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.material.icons.rounded.Language
@@ -52,6 +57,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -77,6 +84,8 @@ import com.jhaiian.lucky.ui.components.section
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import com.jhaiian.lucky.ui.theme.ThemeMode
 import com.jhaiian.lucky.ui.theme.resolveLuckyTheme
+import com.jhaiian.lucky.util.LauncherIcon
+import com.jhaiian.lucky.util.LauncherIcons
 import com.jhaiian.lucky.util.LocaleHelper
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -177,13 +186,58 @@ internal val LanguageOptions = listOf(
     LabeledOption(LocaleHelper.LANGUAGE_HINDI, R.string.language_name_hindi)
 )
 
-private enum class LookDialog { ACCENT, SURFACE, LANGUAGE }
+private enum class LookDialog { ACCENT, SURFACE, LANGUAGE, LAUNCHER_ICON }
+
+@Composable
+internal fun ColumnScope.LookColorRows(
+    accentName: String,
+    intensityName: String,
+    intensitySupported: Boolean,
+    customSummary: String,
+    onAccent: () -> Unit,
+    onSurface: () -> Unit,
+    onCustomThemes: () -> Unit
+) {
+    val colors = LocalLuckyColors.current
+    SettingsRow(
+        icon = Icons.Rounded.Palette,
+        title = stringResource(R.string.settings_accent),
+        subtitle = accentName,
+        onClick = onAccent,
+        trailing = {
+            Box(
+                Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(colors.primary)
+                    .border(BorderStroke(1.dp, colors.divider), CircleShape)
+            )
+            Spacer(Modifier.width(6.dp))
+            RowArrow()
+        }
+    )
+    RowDivider()
+    SettingsRow(
+        icon = Icons.Rounded.Gradient,
+        title = stringResource(R.string.settings_surface),
+        subtitle = intensityName,
+        enabled = intensitySupported,
+        onClick = onSurface
+    )
+    RowDivider()
+    SettingsRow(
+        icon = Icons.Rounded.Brush,
+        title = stringResource(R.string.custom_themes_title),
+        subtitle = customSummary,
+        onClick = onCustomThemes
+    )
+}
 
 internal val materialYouSupported: Boolean
     get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
 @Composable
-internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifier) {
+internal fun LookAndFeelSettings(onBack: () -> Unit, onOpenCustomThemes: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val colors = LocalLuckyColors.current
     val activity = rememberLuckyActivity()
@@ -196,12 +250,18 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
     val hideStatusBar = rememberBooleanPref(LuckyPrefs.HIDE_STATUS_BAR, true)
     val hideNavigationBar = rememberBooleanPref(LuckyPrefs.HIDE_NAVIGATION_BAR, false)
     var openDialog by remember { mutableStateOf<LookDialog?>(null) }
+    var launcherIcon by remember { mutableStateOf(LauncherIcons.current(context)) }
 
     val intensitySupported = ThemeSwatchUtils.isSurfaceIntensityEnabled(theme.value, accent.value)
     val accentName = if (isCustomAccent(accent.value)) {
         remember(accent.value) { customAccentLabel(context, accent.value) }
     } else {
         stringResource(AccentOptions.firstOrNull { it.key == accent.value }?.label ?: R.string.accent_material_you)
+    }
+    val customSummary = if (isCustomAccent(accent.value)) {
+        stringResource(R.string.custom_themes_row_active, accentName)
+    } else {
+        stringResource(R.string.custom_themes_row_summary)
     }
     val intensityName = stringResource((IntensityOptions.firstOrNull { it.key == intensity.value } ?: IntensityOptions[1]).label)
     val languageName = stringResource(LanguageOptions.firstOrNull { it.key == language.value }?.label ?: R.string.settings_language_system)
@@ -211,6 +271,7 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
     val colorsTitle = stringResource(R.string.settings_section_colors)
     val colorsNote = if (intensitySupported) null else stringResource(R.string.settings_surface_unavailable)
     val languageTitle = stringResource(R.string.settings_section_language)
+    val launcherIconTitle = stringResource(R.string.settings_section_launcher_icon)
     val barsTitle = stringResource(R.string.settings_section_system_bars)
 
     val applyAfterDialog: (() -> Unit) -> Unit = { action ->
@@ -239,30 +300,14 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
                 )
             }
             section(key = "look_colors", title = colorsTitle, note = colorsNote) {
-                SettingsRow(
-                    icon = Icons.Rounded.Palette,
-                    title = stringResource(R.string.settings_accent),
-                    subtitle = accentName,
-                    onClick = { openDialog = LookDialog.ACCENT },
-                    trailing = {
-                        Box(
-                            Modifier
-                                .size(22.dp)
-                                .clip(CircleShape)
-                                .background(colors.primary)
-                                .border(BorderStroke(1.dp, colors.divider), CircleShape)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        RowArrow()
-                    }
-                )
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Rounded.Gradient,
-                    title = stringResource(R.string.settings_surface),
-                    subtitle = intensityName,
-                    enabled = intensitySupported,
-                    onClick = { openDialog = LookDialog.SURFACE }
+                LookColorRows(
+                    accentName = accentName,
+                    intensityName = intensityName,
+                    intensitySupported = intensitySupported,
+                    customSummary = customSummary,
+                    onAccent = { openDialog = LookDialog.ACCENT },
+                    onSurface = { openDialog = LookDialog.SURFACE },
+                    onCustomThemes = onOpenCustomThemes
                 )
             }
             section(key = "look_language", title = languageTitle) {
@@ -271,6 +316,14 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
                     title = stringResource(R.string.settings_language),
                     subtitle = languageName,
                     onClick = { openDialog = LookDialog.LANGUAGE }
+                )
+            }
+            section(key = "look_launcher_icon", title = launcherIconTitle) {
+                SettingsRow(
+                    icon = Icons.Rounded.Apps,
+                    title = launcherIconTitle,
+                    subtitle = stringResource(launcherIcon.label),
+                    onClick = { openDialog = LookDialog.LAUNCHER_ICON }
                 )
             }
             section(key = "look_bars", title = barsTitle) {
@@ -337,6 +390,30 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
         }
 
         SettingsDialog(
+            visible = openDialog == LookDialog.LAUNCHER_ICON,
+            icon = Icons.Rounded.Apps,
+            title = launcherIconTitle,
+            header = stringResource(R.string.settings_launcher_icon_note),
+            onDismiss = { openDialog = null }
+        ) {
+            LauncherIcon.entries.forEach { icon ->
+                ChoiceRow(
+                    label = stringResource(icon.label),
+                    selected = icon == launcherIcon,
+                    leading = { LauncherIconPreview(icon) },
+                    onClick = {
+                        haptics.tick()
+                        if (icon != launcherIcon) {
+                            LauncherIcons.apply(context, icon)
+                            launcherIcon = icon
+                        }
+                        openDialog = null
+                    }
+                )
+            }
+        }
+
+        SettingsDialog(
             visible = openDialog == LookDialog.LANGUAGE,
             icon = Icons.Rounded.Language,
             title = stringResource(R.string.settings_language),
@@ -357,6 +434,23 @@ internal fun LookAndFeelSettings(onBack: () -> Unit, modifier: Modifier = Modifi
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun LauncherIconPreview(icon: LauncherIcon) {
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(colorResource(icon.background)),
+        contentAlignment = Alignment.Center
+    ) {
+        Image(
+            painter = painterResource(icon.foreground),
+            contentDescription = null,
+            modifier = Modifier.requiredSize(66.dp)
+        )
     }
 }
 

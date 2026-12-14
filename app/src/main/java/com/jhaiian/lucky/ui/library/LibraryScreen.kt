@@ -331,62 +331,14 @@ private fun LibraryHome(
             contentPadding = PaddingValues(top = top, bottom = bottom + 24.dp)
         ) {
             item(key = "header") {
-                Column(
-                    Modifier
-                        .widthIn(max = 720.dp)
-                        .fillMaxWidth()
+                LibraryHeader(
+                    subtitle = scanStatus() ?: pluralStringResource(R.plurals.library_video_count, videos.size, videos.size),
+                    onStream = {
+                        haptics.tick()
+                        showStream = true
+                    },
+                    onFolders = onManageFolders
                 ) {
-                    Row(
-                        Modifier.padding(start = 24.dp, end = 16.dp, top = 24.dp, bottom = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(Icons.Rounded.VideoLibrary, contentDescription = null, tint = colors.primary, modifier = Modifier.size(28.dp))
-                        Text(
-                            stringResource(R.string.nav_library),
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.onSurface,
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(start = 12.dp)
-                        )
-                        LuckyIconButton(
-                            onClick = {
-                                haptics.tick()
-                                showStream = true
-                            }
-                        ) {
-                            Box(
-                                Modifier
-                                    .size(36.dp)
-                                    .clip(CircleShape)
-                                    .background(colors.primary.copy(alpha = 0.14f)),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    Icons.Rounded.Link,
-                                    contentDescription = stringResource(R.string.library_stream_button),
-                                    tint = colors.primary,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-                        }
-                        Spacer(Modifier.width(4.dp))
-                        LuckyActionButton(
-                            label = stringResource(R.string.library_folders_button),
-                            icon = Icons.Rounded.CreateNewFolder,
-                            primary = false,
-                            compact = true,
-                            minHeight = 36.dp,
-                            onClick = onManageFolders
-                        )
-                    }
-                    Text(
-                        scanStatus() ?: pluralStringResource(R.plurals.library_video_count, videos.size, videos.size),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = colors.secondaryText,
-                        modifier = Modifier.padding(start = 64.dp, end = 24.dp)
-                    )
                     ScanProgressBar(
                         Modifier
                             .fillMaxWidth()
@@ -562,6 +514,69 @@ private fun LibraryHome(
 }
 
 @Composable
+internal fun LibraryHeader(
+    subtitle: String,
+    onStream: () -> Unit,
+    onFolders: () -> Unit,
+    progress: @Composable () -> Unit = {}
+) {
+    val colors = LocalLuckyColors.current
+    Column(
+        Modifier
+            .widthIn(max = 720.dp)
+            .fillMaxWidth()
+    ) {
+        Row(
+            Modifier.padding(start = 24.dp, end = 16.dp, top = 24.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(Icons.Rounded.VideoLibrary, contentDescription = null, tint = colors.primary, modifier = Modifier.size(28.dp))
+            Text(
+                stringResource(R.string.nav_library),
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                color = colors.onSurface,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 12.dp)
+            )
+            LuckyIconButton(onClick = onStream) {
+                Box(
+                    Modifier
+                        .size(36.dp)
+                        .clip(CircleShape)
+                        .background(colors.primary.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        Icons.Rounded.Link,
+                        contentDescription = stringResource(R.string.library_stream_button),
+                        tint = colors.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.width(4.dp))
+            LuckyActionButton(
+                label = stringResource(R.string.library_folders_button),
+                icon = Icons.Rounded.CreateNewFolder,
+                primary = false,
+                compact = true,
+                minHeight = 36.dp,
+                onClick = onFolders
+            )
+        }
+        Text(
+            subtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = colors.secondaryText,
+            modifier = Modifier.padding(start = 64.dp, end = 24.dp)
+        )
+        progress()
+    }
+}
+
+@Composable
 private fun ScanningState() {
     val colors = LocalLuckyColors.current
     Column(
@@ -594,7 +609,7 @@ private fun ScanningState() {
 }
 
 @Composable
-private fun Carousel(title: String, content: LazyListScope.() -> Unit) {
+internal fun Carousel(title: String, content: LazyListScope.() -> Unit) {
     Column(
         Modifier
             .widthIn(max = 720.dp)
@@ -611,7 +626,7 @@ private fun Carousel(title: String, content: LazyListScope.() -> Unit) {
 }
 
 @Composable
-private fun HomeSection(title: String, content: @Composable () -> Unit) {
+internal fun HomeSection(title: String, content: @Composable () -> Unit) {
     val colors = LocalLuckyColors.current
     Column(
         Modifier
@@ -633,7 +648,7 @@ private fun HomeSection(title: String, content: @Composable () -> Unit) {
 }
 
 @Composable
-private fun CategoryRow(category: LibraryCategory, count: String, onOpen: (LibraryCategory) -> Unit) {
+internal fun CategoryRow(category: LibraryCategory, count: String, onOpen: (LibraryCategory) -> Unit) {
     val colors = LocalLuckyColors.current
     Row(
         Modifier
@@ -765,7 +780,8 @@ private fun CategoryScreen(
         } else {
             val positions = LinkedHashMap<String, Int>()
             items.forEachIndexed { index, item ->
-                positions.getOrPut(indexLetter(if (order == SortOrder.FILENAME) item.name else item.title)) { index + 1 }
+                val letter = indexLetter(if (order == SortOrder.FILENAME) item.name else item.title)
+                if (letter !in positions) positions[letter] = index + 1
             }
             positions
         }
@@ -780,6 +796,7 @@ private fun CategoryScreen(
     var showMenu by remember { mutableStateOf(false) }
     var showSort by remember { mutableStateOf(false) }
     var showViewMode by remember { mutableStateOf(false) }
+    var showFolderProfile by remember { mutableStateOf(false) }
     var actionTarget by remember { mutableStateOf<VideoItem?>(null) }
     val top = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val bottom = LocalBottomContentPadding.current
@@ -985,7 +1002,14 @@ private fun CategoryScreen(
         onRescan = { LibraryStore.startScan(context) },
         onSort = if (category.sortable || folderId != null) ({ showSort = true }) else null,
         onViewMode = { showViewMode = true },
+        onFolderProfile = if (folder != null) ({ showFolderProfile = true }) else null,
         onDismiss = { showMenu = false }
+    )
+    FolderProfileDialog(
+        visible = showFolderProfile,
+        folderId = folder?.id,
+        folderName = folder?.name,
+        onDismiss = { showFolderProfile = false }
     )
     SortDialog(
         visible = showSort,

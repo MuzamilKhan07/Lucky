@@ -71,6 +71,7 @@ import com.jhaiian.lucky.ui.components.RowDivider
 import com.jhaiian.lucky.ui.components.SettingsRow
 import com.jhaiian.lucky.ui.components.SettingsSwitchRow
 import com.jhaiian.lucky.ui.components.SubPage
+import com.jhaiian.lucky.ui.components.settingsSpotlight
 import com.jhaiian.lucky.ui.components.rememberHaptics
 import com.jhaiian.lucky.ui.components.section
 import com.jhaiian.lucky.ui.library.rememberPreferences
@@ -104,6 +105,7 @@ private fun OptionLabel(title: String, value: String? = null) {
     Row(
         Modifier
             .fillMaxWidth()
+            .settingsSpotlight(title)
             .padding(start = 20.dp, end = 20.dp, top = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

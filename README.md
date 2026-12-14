@@ -10,8 +10,8 @@ Your videos, your way.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blueviolet.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-blueviolet.svg)](https://developer.android.com)
-[![Stable](https://img.shields.io/badge/Stable-1.0.0-blueviolet.svg)](https://github.com/jhaiian/Lucky/releases/tag/v1.0.0)
-[![Beta](https://img.shields.io/badge/Beta-1.0.0-blueviolet.svg)](https://github.com/jhaiian/Lucky/releases/tag/v1.0.0)
+[![Stable](https://img.shields.io/badge/Stable-1.0.3-blueviolet.svg)](https://github.com/jhaiian/Lucky/releases/tag/v1.0.3)
+[![Beta](https://img.shields.io/badge/Beta-1.0.3-blueviolet.svg)](https://github.com/jhaiian/Lucky/releases/tag/v1.0.3)
 [![Downloads](https://img.shields.io/github/downloads/jhaiian/Lucky/total?color=blueviolet)](https://github.com/jhaiian/Lucky/releases)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Yes-blueviolet.svg)](https://github.com/jhaiian/Lucky)
 
@@ -93,18 +93,21 @@ Lucky draws every frame itself, so you decide how your videos look.
 
 - **libass rendering** for styled ASS and SSA subtitles, and better formatting for SRT and WebVTT too.
 - **Load subtitle files** from your phone, and adjust the delay and size while you watch.
-- **Style them your way:** size, color, bold, outline, drop shadow, or a dark box, with a live preview. Or follow Android's caption settings.
+- **Style them your way:** size, color, bold, outline, drop shadow, line spacing, or a colored box, with a live preview. Or follow Android's caption settings.
+- **Your own fonts:** import `.ttf`, `.otf`, or `.ttc` files and use them for text subtitles.
 - **Picks the right track.** Forced and default subtitles turn on by themselves, and audio follows your preferred language.
 
 ### ▶️ Player
 
 - **Gestures:** swipe for brightness and volume, swipe to seek, double-tap to skip, pinch to zoom, and press and hold to speed up.
+- **Remap everything:** choose what each tap, press, volume key, and keyboard key does, from skipping and screenshots to switching subtitles.
+- **Profiles:** save speed, picture fit, subtitle style, HDR boost, night mode, and more, then switch in one tap or give a folder its own profile.
 - **Five seek bars:** Classic, Thin, Thick bar, Squiggle, and Dots, with eight icon colors.
-- **Picture-in-picture**, chapters, A–B repeat, a sleep timer, frame-by-frame stepping, and speed control.
+- **Picture-in-picture** with previous and next buttons, chapters, A–B repeat, a sleep timer, frame-by-frame stepping, and speed control.
 - **Remove black bars** automatically, crop, zoom, pan, mirror, or rotate the video.
 - **Screenshots** of any frame, ready to open or share.
 - **Lock the screen** so nothing interrupts the movie, and choose which quick buttons show under the seek bar.
-- **Playback stats** with the decoder, renderer, HDR format, scaling filter, and frames shown or dropped.
+- **Playback stats** with the decoder, renderer, HDR format, scaling filter, bitrates, and frames shown or dropped, plus full media details for local files and streams.
 - **Network streams:** paste an HLS (.m3u8), DASH (.mpd), or direct video link, add a referer, user agent, or custom headers when a site needs them, and pick up recent streams in one tap.
 
 ### 📚 Library
@@ -118,6 +121,9 @@ Lucky draws every frame itself, so you decide how your videos look.
 ### 🎨 Looks like yours
 
 - **Light, dark, or system theme**, with accent colors, Material You, and adjustable surface intensity.
+- **Custom themes:** build your own light and dark colors with a live preview and a readability check.
+- **Eleven app icons**, including Christmas and Doomsday.
+- **Settings search** with highlighting, and **backup and restore** of your settings, themes, profiles, and controls.
 - **Hide the status and navigation bars**, and choose rounded or sharp thumbnail corners.
 - **Adaptive layout** that fits phones, tablets, foldables, and wide screens.
 - **Eight languages:** English, Spanish, Filipino, Hindi, Indonesian, Brazilian Portuguese, Russian, and Simplified Chinese.
@@ -151,6 +157,7 @@ Thank you for being part of this journey. 💜
 
 [![Patreon](https://img.shields.io/badge/Support%20me-Patreon-orange?style=for-the-badge&logo=patreon)](https://patreon.com/Jhaiian)
 [![Ko-fi](https://img.shields.io/badge/Buy%20me%20a%20coffee-Ko--fi-red?style=for-the-badge&logo=ko-fi)](https://ko-fi.com/jhaiian)
+[![Buy Me a Coffee](https://img.shields.io/badge/Support%20me-Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/jhaiian)
 [![PayPal](https://img.shields.io/badge/Donate-PayPal-00457C?style=for-the-badge&logo=paypal)](https://paypal.me/jhaiian)
 [![InstaPay QR](https://img.shields.io/badge/InstaPay%20QR-Philippines%20only-7C3AED?style=for-the-badge)](https://github.com/jhaiian/jhaiian/blob/main/docs/Insta%20Pay.jpg)
 

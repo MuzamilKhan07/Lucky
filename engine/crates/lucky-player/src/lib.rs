@@ -225,6 +225,10 @@ impl<W: Send + 'static> Player<W> {
         ass::set_style(&self.shared, style);
     }
 
+    pub fn add_subtitle_font(&self, name: String, data: Vec<u8>) {
+        ass::add_user_font(&self.shared, name, data);
+    }
+
     pub fn set_text_subtitles(&self, libass: bool) {
         if self.shared.text_libass.swap(libass, Ordering::AcqRel) != libass {
             self.shared.track_requests.lock().unwrap_or_else(|e| e.into_inner()).push(TrackRequest::ReloadSubtitle);
@@ -329,6 +333,10 @@ impl<W: Send + 'static> Player<W> {
 
     pub fn status(&self) -> Status {
         self.shared.snapshot()
+    }
+
+    pub fn media(&self) -> Option<lucky_ffmpeg::MediaInfo> {
+        self.shared.media.lock().unwrap_or_else(|e| e.into_inner()).clone()
     }
 }
 

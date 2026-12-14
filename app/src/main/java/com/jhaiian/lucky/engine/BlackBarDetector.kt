@@ -93,7 +93,7 @@ object BlackBarDetector {
                 frames.add(data)
             }
         } finally {
-            runCatching { LuckyEngine.releaseThumbnailer(handle) }
+            LuckyEngine.releaseThumbnailer(handle)
         }
         return frames
     }
@@ -101,7 +101,7 @@ object BlackBarDetector {
     private suspend fun systemFrames(context: Context, uri: Uri, positions: List<Long>, expectedAspect: Double): List<IntArray> {
         val retriever = MediaMetadataRetriever()
         if (runCatching { retriever.setDataSource(context, uri) }.isFailure) {
-            runCatching { retriever.release() }
+            retriever.release()
             return emptyList()
         }
         val frames = ArrayList<IntArray>()
@@ -121,7 +121,7 @@ object BlackBarDetector {
                 frames.add(data)
             }
         } finally {
-            runCatching { retriever.release() }
+            retriever.release()
         }
         return frames
     }

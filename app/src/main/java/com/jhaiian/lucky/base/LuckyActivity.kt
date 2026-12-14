@@ -262,25 +262,18 @@ abstract class LuckyActivity : AppCompatActivity() {
         dialog.setOnDismissListener { trackDialogDismissed() }
     }
 
-    var volumeKeyHandler: ((Boolean) -> Boolean)? = null
-    private var consumedVolumeKey = -1
+    var keyHandler: ((KeyEvent) -> Boolean)? = null
+    private val consumedKeys = HashSet<Int>()
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val code = event.keyCode
-        if (code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            val handler = volumeKeyHandler
-            when (event.action) {
-                KeyEvent.ACTION_DOWN -> {
-                    if (handler != null && handler(code == KeyEvent.KEYCODE_VOLUME_UP)) {
-                        consumedVolumeKey = code
-                        return true
-                    }
-                    if (event.repeatCount == 0) consumedVolumeKey = -1
-                }
-                KeyEvent.ACTION_UP -> if (consumedVolumeKey == code) {
-                    consumedVolumeKey = -1
-                    return true
-                }
+        when (event.action) {
+            KeyEvent.ACTION_DOWN -> if (keyHandler?.invoke(event) == true) {
+                consumedKeys.add(code)
+                return true
+            }
+            KeyEvent.ACTION_UP -> if (consumedKeys.remove(code)) {
+                return keyHandler?.invoke(event) ?: true
             }
         }
         return super.dispatchKeyEvent(event)

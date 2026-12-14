@@ -101,14 +101,14 @@ class SeekPreview private constructor(
                 cache.clear()
                 cacheBytes = 0
             }
-            runCatching { LuckyEngine.releaseThumbnailer(handle) }
+            LuckyEngine.releaseThumbnailer(handle)
         }
     }
 
     private fun prioritize(user: Boolean) {
         if (background == !user) return
         background = !user
-        runCatching { Process.setThreadPriority(if (user) Process.THREAD_PRIORITY_DEFAULT else Process.THREAD_PRIORITY_BACKGROUND) }
+        Process.setThreadPriority(if (user) Process.THREAD_PRIORITY_DEFAULT else Process.THREAD_PRIORITY_BACKGROUND)
     }
 
     private fun process(job: Job) {

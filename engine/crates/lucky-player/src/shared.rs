@@ -2,7 +2,7 @@ use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU8, AtomicU32, AtomicU64, O
 use std::sync::{Arc, Mutex, MutexGuard};
 
 use lucky_ass::SubtitleStyle;
-use lucky_ffmpeg::Attachment;
+use lucky_ffmpeg::{Attachment, MediaInfo};
 
 use crate::ass::AssSlot;
 use crate::clock::Clock;
@@ -97,7 +97,9 @@ pub struct Shared {
     pub subtitle_style: Mutex<SubtitleStyle>,
     pub text_libass: AtomicBool,
     pub fonts: Mutex<Vec<Attachment>>,
+    pub user_fonts: Mutex<Vec<Attachment>>,
     pub externals: Mutex<Vec<ExternalSubtitle>>,
+    pub media: Mutex<Option<MediaInfo>>,
     pub clock: Clock,
     pub counters: Counters,
     screenshot: Mutex<ScreenshotSlot>,
@@ -150,7 +152,9 @@ impl Shared {
             subtitle_style: Mutex::new(SubtitleStyle::default()),
             text_libass: AtomicBool::new(true),
             fonts: Mutex::new(Vec::new()),
+            user_fonts: Mutex::new(Vec::new()),
             externals: Mutex::new(Vec::new()),
+            media: Mutex::new(None),
             clock: Clock::new(),
             counters: Counters::default(),
             screenshot: Mutex::new(ScreenshotSlot::default()),

@@ -1,0 +1,7 @@
+• Paghahanap sa settings na nagha-highlight ng nahanap mo
+• Custom themes na may live preview
+• Mga profile na nagse-save ng playback settings, bawat folder o bilang default
+• Napapalitang gestures, volume keys at keyboard shortcuts
+• Subtitle fonts, kulay ng box at line spacing
+• Backup at restore ng settings, at labing-isang app icon
+• Previous at next na button sa picture-in-picture, at kumpletong media details para sa mga stream

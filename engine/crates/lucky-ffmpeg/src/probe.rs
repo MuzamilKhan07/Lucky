@@ -240,7 +240,11 @@ fn stream_info(stream: &sys::AVStream) -> Option<StreamInfo> {
         codec: c_str(unsafe { sys::avcodec_get_name(par.codec_id) }).unwrap_or_else(|| "unknown".into()),
         codec_long,
         profile,
-        bit_rate: Some(par.bit_rate).filter(|b| *b > 0),
+        bit_rate: Some(par.bit_rate).filter(|b| *b > 0).or_else(|| {
+            dict_get(stream.metadata, "BPS")
+                .and_then(|value| value.trim().parse::<i64>().ok())
+                .filter(|b| *b > 0)
+        }),
         language: dict_get(stream.metadata, "language").filter(|l| l != "und"),
         title: dict_get(stream.metadata, "title"),
         is_default: disposition & sys::AV_DISPOSITION_DEFAULT != 0,

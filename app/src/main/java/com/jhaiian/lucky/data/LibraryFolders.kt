@@ -2,8 +2,10 @@ package com.jhaiian.lucky.data
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.os.Process
 import android.os.storage.StorageManager
 import android.provider.DocumentsContract
 
@@ -42,16 +44,10 @@ object LibraryFolders {
     }
 
     fun describe(context: Context, treeUri: Uri, internalLabel: String, externalLabel: String): VideoFolder {
-        runCatching {
-            context.contentResolver.takePersistableUriPermission(
-                treeUri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-        }.onFailure {
-            runCatching {
-                context.contentResolver.takePersistableUriPermission(treeUri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-        }
+        val granted = listOf(Intent.FLAG_GRANT_READ_URI_PERMISSION, Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            .filter { context.checkUriPermission(treeUri, Process.myPid(), Process.myUid(), it) == PackageManager.PERMISSION_GRANTED }
+            .fold(0) { flags, flag -> flags or flag }
+        if (granted != 0) context.contentResolver.takePersistableUriPermission(treeUri, granted)
         val documentId = runCatching { DocumentsContract.getTreeDocumentId(treeUri) }.getOrNull()
         val name = documentId?.let { id ->
             runCatching {
@@ -69,16 +65,11 @@ object LibraryFolders {
     }
 
     fun release(context: Context, folder: VideoFolder) {
-        runCatching {
-            context.contentResolver.releasePersistableUriPermission(
-                folder.uri,
-                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-            )
-        }.onFailure {
-            runCatching {
-                context.contentResolver.releasePersistableUriPermission(folder.uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
-            }
-        }
+        val persisted = context.contentResolver.persistedUriPermissions.firstOrNull { it.uri == folder.uri } ?: return
+        var flags = 0
+        if (persisted.isReadPermission) flags = flags or Intent.FLAG_GRANT_READ_URI_PERMISSION
+        if (persisted.isWritePermission) flags = flags or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+        if (flags != 0) context.contentResolver.releasePersistableUriPermission(folder.uri, flags)
     }
 
     fun detectVolumes(context: Context, internalLabel: String, externalLabel: String): List<DetectedVolume> {

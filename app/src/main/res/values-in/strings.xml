@@ -31,6 +31,64 @@
     <string name="custom_theme_slot_status_bar">Status bar</string>
     <string name="custom_theme_slot_surface">Bilah atas dan panel</string>
     <string name="custom_theme_slot_surface_variant">Chip dan kolom isian</string>
+    <string name="custom_themes_title">Tema kustom</string>
+    <string name="custom_themes_row_summary">Buat warna sendiri untuk mode terang dan gelap</string>
+    <string name="custom_themes_row_active">Memakai %1$s</string>
+    <string name="custom_themes_intro">Buat tema dengan warna pilihanmu untuk mode terang dan gelap. Ketuk tema untuk memakainya, atau edit untuk menyesuaikan tiap warna.</string>
+    <string name="custom_themes_list_title">Temamu</string>
+    <string name="custom_theme_create">Buat tema</string>
+    <string name="custom_theme_create_hint">Mulai dari warna yang sedang dipakai</string>
+    <string name="custom_theme_empty_title">Belum ada tema kustom</string>
+    <string name="custom_theme_empty_message">Buat satu tema untuk memilih warnamu sendiri di pustaka, pemutar, menu, dan dialog.</string>
+    <string name="custom_theme_active">Sedang dipakai</string>
+    <string name="custom_theme_tap_to_apply">Ketuk untuk memakai</string>
+    <string name="custom_theme_edit">Edit</string>
+    <string name="custom_theme_duplicate">Duplikat</string>
+    <string name="custom_theme_delete">Hapus</string>
+    <string name="custom_theme_more">Opsi lainnya</string>
+    <string name="custom_theme_copy_name">%1$s (salinan)</string>
+    <string name="custom_theme_default_name">Temaku %1$d</string>
+    <string name="custom_theme_delete_title">Hapus tema ini?</string>
+    <string name="custom_theme_delete_message">%1$s akan dihapus secara permanen.</string>
+    <string name="custom_theme_discard_title">Buang perubahan?</string>
+    <string name="custom_theme_discard_message">Perubahan pada tema ini belum disimpan.</string>
+    <string name="custom_theme_discard_action">Buang</string>
+    <string name="custom_theme_editor_new_title">Tema baru</string>
+    <string name="custom_theme_editor_edit_title">Edit tema</string>
+    <string name="custom_theme_name_label">Nama tema</string>
+    <string name="custom_theme_name_required">Beri nama untuk temamu.</string>
+    <string name="custom_theme_name_duplicate">Kamu sudah punya tema dengan nama ini.</string>
+    <string name="custom_theme_description_label">Deskripsi (opsional)</string>
+    <string name="custom_theme_tab_colors">Warna</string>
+    <string name="custom_theme_tab_preview">Pratinjau</string>
+    <string name="custom_theme_reset">Urungkan perubahan</string>
+    <string name="custom_theme_save">Simpan</string>
+    <string name="custom_theme_color_restore">Kembalikan warna asli</string>
+    <string name="custom_theme_palette_hint">Mode terang dan gelap punya warna masing-masing. Ganti mode di atas untuk mengedit yang lain.</string>
+    <string name="color_hex_label">Kode hex</string>
+    <string name="color_hue">Rona</string>
+    <string name="color_saturation">Saturasi</string>
+    <string name="color_brightness">Kecerahan</string>
+    <string name="color_apply">Terapkan</string>
+    <string name="custom_theme_preview_title">Pratinjau langsung</string>
+    <string name="custom_theme_preview_subtitle">Layar asli Lucky yang digambar dengan warna yang sedang kamu edit.</string>
+    <string name="custom_theme_preview_screen_player">Pemutar</string>
+    <string name="custom_theme_preview_screen_menu">Menu video</string>
+    <string name="custom_theme_preview_screen_dialog">Dialog</string>
+    <string name="custom_theme_preview_screen_error">Kesalahan</string>
+    <string name="custom_theme_preview_video_second">Perjalanan ke pegunungan</string>
+    <string name="custom_theme_preview_video_third">Timelapse lampu kota</string>
+    <string name="custom_theme_contrast_title">Keterbacaan</string>
+    <string name="custom_theme_contrast_subtitle">Teks sebaiknya punya rasio kontras minimal 4,5:1 agar mudah dibaca.</string>
+    <string name="custom_theme_contrast_text_background">Teks di latar</string>
+    <string name="custom_theme_contrast_secondary_background">Teks sekunder di latar</string>
+    <string name="custom_theme_contrast_text_card">Teks di kartu</string>
+    <string name="custom_theme_contrast_on_primary">Teks di warna aksen</string>
+    <string name="custom_theme_contrast_button">Teks tombol</string>
+    <string name="custom_theme_contrast_popup">Teks menu dan dialog</string>
+    <string name="custom_theme_contrast_error">Teks pesan kesalahan</string>
+    <string name="custom_theme_contrast_good">Baik</string>
+    <string name="custom_theme_contrast_low">Kontras rendah</string>
     <string name="engine_section_title">Mesin</string>
     <string name="engine_label_version">Mesin Lucky</string>
     <string name="engine_label_abi">Arsitektur</string>
@@ -291,6 +349,19 @@
     <string name="settings_section_language">Bahasa</string>
     <string name="settings_language">Bahasa aplikasi</string>
     <string name="settings_language_system">Default sistem</string>
+    <string name="settings_section_launcher_icon">Ikon aplikasi</string>
+    <string name="settings_launcher_icon_note">Peluncur mungkin butuh beberapa detik untuk menampilkan ikon baru. Beberapa peluncur juga menghapus pintasan lama dari layar utama, jadi pintasan itu mungkin perlu ditambahkan lagi.</string>
+    <string name="launcher_icon_classic">Klasik</string>
+    <string name="launcher_icon_daylight">Siang</string>
+    <string name="launcher_icon_violet">Ungu</string>
+    <string name="launcher_icon_ocean">Samudra</string>
+    <string name="launcher_icon_forest">Hutan</string>
+    <string name="launcher_icon_sunset">Senja</string>
+    <string name="launcher_icon_rose">Mawar</string>
+    <string name="launcher_icon_midnight">Tengah Malam</string>
+    <string name="launcher_icon_noir">Hitam</string>
+    <string name="launcher_icon_christmas">Natal</string>
+    <string name="launcher_icon_doomsday">Doomsday</string>
     <string name="settings_section_system_bars">Bilah sistem</string>
     <string name="settings_hide_status_bar">Sembunyikan bilah status</string>
     <string name="settings_hide_status_bar_summary">Geser ke bawah dari atas untuk mengintip</string>
@@ -370,6 +441,12 @@
     <string name="settings_about_lib_glow_usage">Menampilkan video dengan OpenGL ES.</string>
     <string name="settings_about_lib_compose_usage">Seluruh antarmuka, dari pustaka Anda hingga pemutar.</string>
     <string name="settings_link_failed">Tidak ada aplikasi untuk membuka tautan ini</string>
+    <string name="settings_support_title">Dukung Lucky</string>
+    <string name="settings_support_summary">Bantu Lucky tetap gratis selamanya. Pertimbangkan untuk berdonasi kepada developer Lucky.</string>
+    <string name="settings_support_heading">Bantu Lucky tetap gratis selamanya</string>
+    <string name="settings_support_text">Lucky adalah proyek open source independen yang dibuat oleh satu developer yang percaya bahwa setiap orang berhak mendapatkan pemutar video yang bagus tanpa iklan, paywall, atau fitur terkunci.\n\nDonasi Anda membantu pengembangan, pemeliharaan, dan peningkatan di masa depan. Setiap kontribusi, sekecil apa pun, sangat berarti.\n\nLucky akan selalu gratis. Terima kasih sudah menjadi bagian dari perjalanan ini.</string>
+    <string name="settings_support_section_donate">Donasi</string>
+    <string name="settings_support_instapay_summary">Hanya untuk Filipina</string>
     <string name="player_aspect_auto">Otomatis</string>
     <string name="player_button_aspect">Ukuran video</string>
     <string name="player_button_lock">Kunci layar</string>
@@ -397,8 +474,6 @@
     <string name="player_screenshot_permission">Izin penyimpanan diperlukan untuk menyimpan tangkapan layar</string>
     <string name="player_button_rotate">Putar layar</string>
     <string name="player_button_speed">Kecepatan</string>
-    <string name="player_double_tap_play_pause">Putar atau jeda</string>
-    <string name="player_double_tap_seek">Mundur dan maju</string>
     <string name="player_fit_fill">Potong untuk memenuhi</string>
     <string name="player_fit_fit">Sesuaikan layar</string>
     <string name="player_fit_original">Ukuran asli</string>
@@ -473,10 +548,59 @@
     <string name="settings_player_controls_timeout">Sembunyikan kontrol setelah</string>
     <string name="settings_player_default_fit">Ukuran video default</string>
     <string name="settings_player_display">Tampilan</string>
-    <string name="settings_player_double_tap_action">Ketuk dua kali</string>
-    <string name="settings_player_double_tap_hint">Untuk melompat, ketuk sisi kiri atau kanan layar. Ketuk dua kali di tengah untuk memutar atau menjeda.</string>
-    <string name="settings_player_gestures">Gestur</string>
     <string name="settings_player_gestures_note">Gesekan tidak dimulai dari tepi paling atas atau bawah, sehingga tidak bentrok dengan gestur sistem.</string>
+    <string name="settings_player_gestures_page">Gestur dan tombol</string>
+    <string name="settings_player_gestures_page_summary">Ketukan, gesekan, tombol volume, dan keyboard</string>
+    <string name="gestures_section_touch">Ketukan dan tekan lama</string>
+    <string name="gestures_section_touch_note">Lompat maju dan mundur memakai durasi yang diatur di Pemutaran. Ketukan dua jari harus cepat dan tidak bergeser agar zoom cubit tetap berfungsi.</string>
+    <string name="gestures_section_swipes">Gesekan dan zoom</string>
+    <string name="gestures_section_volume_keys">Tombol volume</string>
+    <string name="gestures_section_volume_keys_note">Jika diubah, panel volume sistem tidak akan muncul saat Anda menonton.</string>
+    <string name="gestures_section_keyboard">Keyboard</string>
+    <string name="gestures_section_keyboard_note">Tekan tombol pada keyboard yang tersambung untuk menjalankan aksinya. Setiap tombol menjalankan satu aksi.</string>
+    <string name="control_double_tap_left">Ketuk dua kali di kiri</string>
+    <string name="control_double_tap_center">Ketuk dua kali di tengah</string>
+    <string name="control_double_tap_right">Ketuk dua kali di kanan</string>
+    <string name="control_long_press">Tekan lama</string>
+    <string name="control_two_finger_tap">Ketukan dua jari</string>
+    <string name="control_volume_up_key">Tombol naikkan volume</string>
+    <string name="control_volume_down_key">Tombol turunkan volume</string>
+    <string name="keys_add">Tambah tombol</string>
+    <string name="keys_reset">Pulihkan tombol bawaan</string>
+    <string name="keys_remove">Hapus tombol</string>
+    <string name="keys_empty">Belum ada tombol yang diatur. Tambahkan satu untuk mengontrol pemutar dari keyboard.</string>
+    <string name="keys_capture_hint">Tekan tombol yang ingin dipakai.</string>
+    <string name="keys_capture_waiting">Menunggu tombol ditekan…</string>
+    <string name="keys_conflict">Tombol ini sudah menjalankan “%1$s”. Memilih aksi di sini akan menggantikannya.</string>
+    <string name="key_space">Spasi</string>
+    <string name="action_none">Tidak melakukan apa-apa</string>
+    <string name="action_play_pause">Putar atau jeda</string>
+    <string name="action_seek_back">Mundur</string>
+    <string name="action_seek_forward">Maju</string>
+    <string name="action_seek_back_5">Mundur 5 detik</string>
+    <string name="action_seek_forward_5">Maju 5 detik</string>
+    <string name="action_seek_back_30">Mundur 30 detik</string>
+    <string name="action_seek_forward_30">Maju 30 detik</string>
+    <string name="action_previous">Video sebelumnya</string>
+    <string name="action_next">Video berikutnya</string>
+    <string name="action_speed_down">Lebih lambat</string>
+    <string name="action_speed_up">Lebih cepat</string>
+    <string name="action_hold_speed">Tahan untuk mempercepat</string>
+    <string name="action_screenshot">Ambil tangkapan layar</string>
+    <string name="action_cycle_subtitles">Ganti subtitel</string>
+    <string name="action_cycle_audio">Ganti trek audio</string>
+    <string name="action_toggle_fit">Ubah penyesuaian gambar</string>
+    <string name="action_toggle_lock">Kunci atau buka kunci kontrol</string>
+    <string name="action_mute">Bisukan atau bunyikan</string>
+    <string name="action_quick_settings">Buka pengaturan cepat</string>
+    <string name="action_frame_back">Bingkai sebelumnya</string>
+    <string name="action_frame_forward">Bingkai berikutnya</string>
+    <string name="action_ab_loop">Atur pengulangan A-B</string>
+    <string name="action_volume_down">Turunkan volume</string>
+    <string name="action_volume_up">Naikkan volume</string>
+    <string name="player_hint_subtitles_off">Subtitel nonaktif</string>
+    <string name="player_hint_subtitles_track">Subtitel: %1$s</string>
+    <string name="player_hint_audio_track">Audio: %1$s</string>
     <string name="settings_player_hold_speed">Tahan untuk mempercepat</string>
     <string name="settings_player_hold_speed_hint">Tekan dan tahan di mana saja pada video untuk memutar lebih cepat hingga Anda melepaskannya.</string>
     <string name="settings_player_left_side">Geser ke atas atau bawah di sisi kiri</string>
@@ -499,6 +623,20 @@
     <string name="settings_player_show_remaining">Tampilkan sisa waktu</string>
     <string name="settings_player_show_remaining_summary">Tampilkan sisa waktu, bukan total durasi</string>
     <string name="settings_player_subtitle_bold">Teks tebal</string>
+    <string name="settings_player_subtitle_font">Font</string>
+    <string name="settings_player_subtitle_font_default">Bawaan</string>
+    <string name="settings_player_subtitle_font_unavailable">Tersedia saat libass aktif dan Anda memakai gaya teks sendiri</string>
+    <string name="settings_player_subtitle_font_hint">Font berlaku untuk subtitel teks yang ditampilkan libass. Font yang diimpor tetap berada di perangkat ini.</string>
+    <string name="settings_player_subtitle_font_import">Impor font</string>
+    <string name="settings_player_subtitle_font_remove">Hapus %1$s</string>
+    <string name="settings_player_subtitle_font_added">Font ditambahkan</string>
+    <string name="settings_player_subtitle_font_too_large">Ukuran font melebihi 20 MB. Pilih file yang lebih kecil</string>
+    <string name="settings_player_subtitle_font_too_many">Anda dapat menyimpan hingga 20 font. Hapus satu lalu coba lagi</string>
+    <string name="settings_player_subtitle_font_unreadable">Font tidak dapat dibaca. Pilih file .ttf, .otf, atau .ttc</string>
+    <string name="settings_player_subtitle_edge_strength">Ketebalan garis tepi dan bayangan</string>
+    <string name="settings_player_subtitle_box_color">Warna kotak</string>
+    <string name="settings_player_subtitle_box_opacity">Opasitas kotak</string>
+    <string name="settings_player_subtitle_line_spacing">Spasi baris</string>
     <string name="settings_player_subtitle_color">Warna teks</string>
     <string name="settings_player_subtitle_edge">Gaya teks</string>
     <string name="settings_player_subtitle_libass">Tampilkan subtitel teks dengan libass</string>
@@ -515,6 +653,10 @@
     <string name="settings_player_swipe_seek">Geser untuk melompat</string>
     <string name="settings_player_swipe_seek_summary">Geser ke kiri atau kanan untuk berpindah posisi dalam video</string>
     <string name="settings_player_swipe_volume">Volume</string>
+    <string name="subtitle_box_black">Hitam</string>
+    <string name="subtitle_box_gray">Abu-abu</string>
+    <string name="subtitle_box_navy">Biru tua</string>
+    <string name="subtitle_box_wine">Merah anggur</string>
     <string name="subtitle_color_cyan">Sian</string>
     <string name="subtitle_color_green">Hijau</string>
     <string name="subtitle_color_pink">Merah muda</string>
@@ -1013,6 +1155,19 @@
     <string name="video_info_language">Bahasa</string>
     <string name="video_info_bit_depth">Kedalaman bit</string>
     <string name="value_bit_depth">%1$d-bit</string>
+    <string name="video_info_overall_bitrate">Total bitrate</string>
+    <string name="video_info_chapters">Bab</string>
+    <string name="video_info_color_space">Ruang warna</string>
+    <string name="video_info_color_primaries">Primer warna</string>
+    <string name="video_info_color_transfer">Kurva transfer</string>
+    <string name="video_info_color_range">Rentang warna</string>
+    <string name="video_info_rotation">Rotasi</string>
+    <string name="video_info_scan_type">Jenis pemindaian</string>
+    <string name="value_scan_interlaced">Interlaced</string>
+    <string name="video_info_sample_format">Format sampel</string>
+    <string name="video_info_track_flags">Penanda</string>
+    <string name="stats_video_bitrate">Bitrate video</string>
+    <string name="stats_audio_bitrate">Bitrate audio</string>
     <string name="video_info_reading">Membaca detail file…</string>
     <string name="video_info_unreadable">Lucky tidak bisa membaca detail lain dari file ini.</string>
     <string name="library_stream_button">Buka streaming online</string>
@@ -1032,4 +1187,122 @@
     <string name="stream_recent_remove">Hapus dari streaming terakhir</string>
     <string name="stream_play">Putar</string>
     <string name="stream_error_message">Tidak dapat terhubung ke streaming ini. Periksa link dan koneksi internet Anda, lalu coba lagi.</string>
+    <string name="settings_search_hint">Cari setelan</string>
+    <string name="settings_search_empty">Tidak ada setelan yang cocok</string>
+    <string name="settings_search_empty_hint">Coba kata yang lebih pendek atau istilah lain</string>
+    <string name="settings_search_closest">Tidak ada yang persis cocok. Ini setelan yang paling mendekati</string>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d hasil</item>
+    </plurals>
+    <string name="settings_profiles_page">Profil</string>
+    <string name="settings_profiles_summary">Beralih antar kumpulan setelan pemutaran yang tersimpan</string>
+    <string name="profiles_intro">Profil menyimpan nilai saat ini dari setiap setelan yang dicentang. Untuk mengubahnya nanti, sesuaikan saat video diputar, lalu ketuk Perbarui profil di setelan pemutar.</string>
+    <string name="profiles_create">Buat profil</string>
+    <string name="profiles_count">%1$d dari %2$d profil</string>
+    <string name="profiles_full">%1$d dari %2$d profil. Hapus satu untuk membuat yang baru</string>
+    <string name="profiles_empty_title">Belum ada profil</string>
+    <string name="profiles_empty_message">Simpan setelan seperti gaya subtitel dan kecepatan, lalu beralih di antaranya dengan sekali ketuk.</string>
+    <string name="profiles_list_title">Profil tersimpan</string>
+    <string name="profile_default_badge">Default</string>
+    <string name="profile_editor_create_title">Buat profil</string>
+    <string name="profile_editor_edit_title">Edit profil</string>
+    <string name="profile_name_label">Nama</string>
+    <string name="profile_name_taken">Sudah ada profil dengan nama ini</string>
+    <string name="profile_fields_label">Setelan yang disimpan</string>
+    <string name="profile_fields_note">Dekode hardware, renderer, dan passthrough audio tidak pernah disimpan dalam profil.</string>
+    <string name="profile_save">Simpan</string>
+    <string name="profile_field_brightness">Kecerahan</string>
+    <string name="profile_field_subtitle_style">Gaya subtitel</string>
+    <string name="profile_field_subtitle_layout">Ukuran dan posisi subtitel</string>
+    <string name="profile_action_edit">Edit profil</string>
+    <string name="profile_action_folders">Folder</string>
+    <string name="profile_action_default">Jadikan default</string>
+    <string name="profile_action_default_off">Berhenti jadikan default</string>
+    <string name="profile_action_delete">Hapus profil</string>
+    <string name="profile_delete_title">Hapus profil ini?</string>
+    <string name="profile_delete_message">“%1$s” akan dihapus dan dilepas dari folder-foldernya. Setelan lainnya tidak berubah.</string>
+    <string name="profile_folders_title">Folder profil</string>
+    <string name="profile_folders_header">Video di folder yang dipilih memakai “%1$s”. Subfolder juga memakainya, kecuali punya profil sendiri.</string>
+    <string name="profile_folders_empty">Pustaka belum punya folder.</string>
+    <string name="profile_folder_used_by">Memakai %1$s</string>
+    <string name="library_menu_folder_profile">Profil folder</string>
+    <string name="library_folder_profile_title">Profil folder</string>
+    <string name="library_folder_profile_header">Video di “%1$s” dan subfoldernya memakai profil yang dipilih.</string>
+    <string name="library_folder_profile_empty">Belum ada profil. Buat satu dulu di Setelan.</string>
+    <string name="library_folder_profile_none">Tidak ada</string>
+    <string name="library_folder_profile_inherited">Memakai %1$s dari folder induk</string>
+    <string name="profile_section">Profil</string>
+    <string name="profile_none">Tidak ada</string>
+    <string name="profile_update">Perbarui profil</string>
+    <string name="profile_updated">Profil diperbarui</string>
+    <string name="profile_hint">Perubahan pada setelan profil ini bertahan sampai pemutar ditutup. Ketuk Perbarui profil untuk menyimpannya.</string>
+    <string name="settings_backup_section">Cadangan</string>
+    <string name="settings_backup_note">Simpan setelan Anda ke file untuk dipulihkan nanti atau di perangkat lain. Folder pustaka, streaming online, dan riwayat tontonan tidak disertakan.</string>
+    <string name="backup_export">Ekspor setelan</string>
+    <string name="backup_export_summary">Simpan preferensi, tema, profil, dan kontrol ke file</string>
+    <string name="backup_import">Impor setelan</string>
+    <string name="backup_import_summary">Pulihkan dari file setelan Lucky</string>
+    <string name="backup_exported">Setelan berhasil diekspor</string>
+    <string name="backup_export_failed">File tidak dapat disimpan. Pilih lokasi lain lalu coba lagi.</string>
+    <string name="backup_error_not_backup">Ini bukan file setelan Lucky.</string>
+    <string name="backup_error_too_new">File ini dibuat oleh Lucky versi yang lebih baru. Perbarui aplikasi lalu coba lagi.</string>
+    <string name="backup_error_unreadable">File ini tidak dapat dibaca.</string>
+    <string name="backup_preview_title">Impor setelan</string>
+    <string name="backup_preview_intro">Isi file</string>
+    <string name="backup_mode_replace">Ganti</string>
+    <string name="backup_mode_replace_detail">Setelan, tema, dan profil dari file akan dipakai. Milik Anda saat ini dihapus.</string>
+    <string name="backup_mode_merge">Gabungkan</string>
+    <string name="backup_mode_merge_detail">Setelan Anda tetap dipertahankan, lalu tema dan profil dari file ditambahkan. Nama yang sudah dipakai diberi nomor.</string>
+    <string name="backup_missing_fonts">Font subtitel yang belum terpasang di perangkat ini: %1$s. Font default dipakai sebagai gantinya.</string>
+    <string name="backup_import_action">Impor</string>
+    <string name="backup_imported">Setelan berhasil diimpor</string>
+    <plurals name="backup_count_settings">
+        <item quantity="other">%d setelan</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="other">%d tema kustom</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="other">%d profil</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="other">Setelan berhasil diimpor. %1$d profil dilewati karena batasnya %2$d.</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>gelap, malam, hitam, amoled, oled, terang, tema, tampilan, mode</item>
+        <item>warna, aksen, palet, nuansa, dinamis, monet, wallpaper, permukaan</item>
+        <item>bahasa, lokal, terjemahan, wilayah</item>
+        <item>bilah status, bilah navigasi, layar penuh, imersif, sembunyikan, bilah</item>
+        <item>dekoder, dekode, perangkat keras, hardware, perangkat lunak, software, mediacodec, kodek, cadangan, gpu</item>
+        <item>perender, render, rendering, opengl, vulkan, grafis, gpu</item>
+        <item>penskalaan, skala, perbesar, perkecil, tajam, resolusi, filter, lanczos, bilinear</item>
+        <item>mulus, gerakan, interpolasi, fps, laju bingkai, kecepatan bingkai, refresh, hertz</item>
+        <item>hdr, hdr10, dolby vision, tone mapping, sdr, kecerahan, gamut, warna lebar</item>
+        <item>kalibrasi, kalibrasikan, gamma, level hitam, level putih, layar, tampilan</item>
+        <item>deinterlace, deinterlacing, interlaced</item>
+        <item>audio, suara, ekualiser, eq, bass, treble, volume, kenyaringan</item>
+        <item>mode malam, dialog, suara manusia, ucapan, kejernihan, kompresi, rentang dinamis</item>
+        <item>passthrough, bitstream, dts, atmos, hdmi, receiver, spdif, surround</item>
+        <item>saluran, kanal, stereo, mono, balans, downmix, surround</item>
+        <item>normalisasi, normalkan, kenyaringan, replaygain, level</item>
+        <item>subtitle, teks terjemahan, takarir, cc, srt, ass, libass, font, huruf, teks, latar, kotak, garis tepi, bayangan, spasi baris</item>
+        <item>gestur, geser, ketuk, ketuk dua kali, cubit, zoom, tahan, lompat, keyboard, pintasan, tombol, tombol volume, dua jari</item>
+        <item>kontrol, tombol, batas waktu, hamparan, jam, sisa, cepat</item>
+        <item>orientasi, putar, rotasi, lanskap, potret, putar otomatis</item>
+        <item>sesuaikan, rasio, aspek, pangkas, regangkan, isi, zoom</item>
+        <item>pip, picture in picture, latar belakang, mengambang, popup, hanya audio</item>
+        <item>ulangi, putar ulang, loop, putar otomatis, berikutnya, antrean, daftar putar</item>
+        <item>riwayat, ditonton, lanjutkan, lanjut, progres, hapus, ingat</item>
+        <item>pustaka, folder, pindai, thumbnail, kisi, video, penyimpanan</item>
+        <item>pembaruan, update, versi, beta, catatan perubahan, rilis</item>
+        <item>crash, error, log, catatan, bug, laporan</item>
+        <item>tentang, lisensi, discord, reddit, komunitas, kredit, pustaka</item>
+        <item>kecepatan, tempo, cepat, lambat</item>
+        <item>tampilan, tata letak, gaya, bentuk, bilah progres, bilah seek, cahaya</item>
+        <item>kustom, personalisasi, tema, warna, palet, hex, pemilih warna, editor, kontras</item>
+        <item>profil, preset, setelan tersimpan, beralih, per folder, profil default</item>
+        <item>cadangan, backup, pulihkan, ekspor, impor, pindahkan, transfer, simpan setelan, file setelan</item>
+        <item>ikon, ikon aplikasi, logo, layar utama, pintasan, peluncur, tampilan</item>
+        <item>dukung, dukungan, donasi, berdonasi, traktir kopi, kopi, tip, sumbangan, kontribusi, sponsor</item>
+    </string-array>
 </resources>

@@ -4,6 +4,98 @@ All notable changes to Lucky are documented here.
 
 ---
 
+# v1.0.3
+
+## What's New
+
+### Settings Search
+
+- A new search bar at the top of Settings finds any setting or page by name, and also by related words, so searching for "oled" finds the dark theme and "coffee" finds the support page.
+- Tapping a result opens the right page and highlights the setting so you can spot it right away.
+- If nothing matches exactly, Lucky shows the closest settings instead of an empty page.
+
+### Custom Themes
+
+- New **Custom themes** page in Settings › Look & feel lets you build your own colors for light and dark mode, and switch between your themes with one tap.
+- The editor gives you a color picker with hue, saturation, brightness, and a hex code, and a **Restore original color** button for every color.
+- A **Live preview** draws real Lucky screens (the player, the video menu, a dialog, and an error) with the colors you're editing.
+- A **Readability** check tells you when text is too hard to read against its background.
+- You can duplicate and delete themes, and Lucky asks before it discards unsaved edits.
+
+### Profiles
+
+- New **Profiles** page saves a set of playback settings that you can bring back in one tap. Tick what each profile keeps: speed, picture fit, brightness, HDR boost, smooth motion, subtitle style, subtitle size and position, night mode, dialogue boost, and equalizer preset.
+- Keep up to 12 profiles, and pick one as your default.
+- Give a library folder its own profile from the folder menu. Videos in it and its subfolders use that profile, and a subfolder with its own profile wins.
+- Quick settings in the player has a row of profile chips. Changes you make while watching last until you close the player, unless you tap **Update profile** to keep them.
+- Hardware decoding, the renderer, and audio passthrough are never saved in a profile.
+
+### Gestures and Keys
+
+- New **Gestures and keys** page in Settings › Player lets you choose what each gesture does: double tap on the left, in the middle, and on the right, press and hold, and a two-finger tap.
+- The volume keys can run any action too, and a connected keyboard can run an action for each key you add. Lucky warns you when a key already has an action.
+- There are more than 20 actions to pick from, like skipping 5 or 30 seconds, previous and next video, speed up and slow down, screenshots, switching subtitles or audio tracks, frame stepping, A-B repeat, mute, and quick settings.
+
+### Backup and Restore
+
+- New **Export settings** and **Import settings** in About save your preferences, custom themes, profiles with their folders, gesture and key choices, and subtitle font names to a `lucky-settings.json` file.
+- Importing shows what the file contains first, then lets you **Replace** your settings or **Merge** the file into them. Merging keeps yours and adds the themes and profiles from the file.
+- Settings that only make sense on one phone are skipped, and files made by a newer version of Lucky are turned away.
+- Library folders, network streams, and watch history aren't included.
+
+### App Icon
+
+- Pick your launcher icon in Settings › Look & feel from **Classic**, **Daylight**, **Violet**, **Ocean**, **Forest**, **Sunset**, **Rose**, **Midnight**, **Noir**, **Christmas**, and **Doomsday**, each with a live preview.
+- Every icon has a themed version for Android 13 and newer.
+
+### Support Lucky
+
+- New **Support Lucky** page at the top of Settings, with links to Patreon, Ko-fi, Buy Me a Coffee, PayPal, and InstaPay (Philippines only). Lucky will always stay free.
+
+---
+
+## Improvements
+
+### Subtitles
+
+- New **Font** setting. Import your own `.ttf`, `.otf`, or `.ttc` fonts (up to 20 fonts, 20 MB each) and pick one for text subtitles drawn with libass.
+- New **Box color** (Black, Gray, Navy, or Wine) and **Box opacity**.
+- New **Outline and shadow thickness** and **Line spacing** settings.
+
+### Media Details
+
+- Video properties and playback stats now show far more: overall, video, and audio bitrate, chapters, color space, primaries, transfer curve, color range, rotation, scan type, sample format, and track flags.
+- Network streams get the same details as local files, since Lucky now keeps what it reads when it opens the stream.
+
+### Player
+
+- Picture-in-picture now has **Previous** and **Next** buttons.
+- The skip segment button now goes away by itself after a few seconds.
+- Scrolling the stats panel no longer lets the controls hide while you're reading.
+
+### Stability
+
+- Cleaned up compiler warnings, replaced silent failures with proper checks and logging, and moved the slider, text field, and bottom sheet to Compose's current APIs.
+
+---
+
+## Other Changes
+
+- Bumped the Lucky engine from `1.0.2` to `1.0.3`.
+- Updated the native libraries: FFmpeg `9.0.2` to `9.1`, dav1d `1.5.4` to `1.5.5`, FreeType `2.13.3` to `2.15.0`, HarfBuzz `10.1.0` to `15.2.0`, FriBidi `1.0.16` to `1.0.18`, and libass `0.17.3` to `0.17.5`.
+- A weekly workflow now opens a pull request for each native library that has a newer release, and Dependabot also checks the Rust engine and GitHub Actions.
+
+---
+
+## Dependency Updates
+
+- Bumped Compose BOM from `2026.11.01` to `2026.12.00`.
+- Bumped the Kotlin Compose plugin from `2.4.21` to `2.5.0`.
+- Bumped Rust crates `cc` from `1.11.1` to `1.14.0`, `serde` from `1.0.229` to `1.0.230`, and `serde_json` from `1.0.154` to `1.0.157`.
+- Bumped GitHub Actions: `actions/checkout` from `5` to `7`, `actions/cache` from `5` to `6`, and `actions/setup-java` from `5` to `6`.
+
+---
+
 # v1.0.2
 
 ## Happy Birthday

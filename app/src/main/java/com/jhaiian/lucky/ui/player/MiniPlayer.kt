@@ -57,6 +57,46 @@ fun MiniPlayerBar(fallbackTitle: String?, onExpand: () -> Unit, onClose: () -> U
             delay(500)
         }
     }
+    val duration = current?.durationMs ?: 0L
+    MiniPlayerCard(
+        title = current?.title ?: fallbackTitle.orEmpty(),
+        detail = if (current != null && current.durationMs > 0) "${formatDuration(position)} / ${formatDuration(current.durationMs)}" else null,
+        playing = current?.playing == true,
+        progress = if (duration > 0) position.toFloat() / duration else 0f,
+        onExpand = onExpand,
+        onPlayPause = {
+            NowPlaying.controls?.let { if (current?.playing == true) it.pause() else it.play() }
+        },
+        onClose = onClose,
+        modifier = modifier,
+        thumbnail = { thumbModifier ->
+            val uri = current?.uri
+            if (uri != null) {
+                VideoThumbnail(uri = uri, corner = 10.dp, modifier = thumbModifier)
+            } else {
+                Box(
+                    thumbModifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surfaceVariant)
+                )
+            }
+        }
+    )
+}
+
+@Composable
+internal fun MiniPlayerCard(
+    title: String,
+    detail: String?,
+    playing: Boolean,
+    progress: Float,
+    onExpand: () -> Unit,
+    onPlayPause: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier,
+    thumbnail: @Composable (Modifier) -> Unit
+) {
+    val colors = LocalLuckyColors.current
     val shape = RoundedCornerShape(18.dp)
     Column(
         modifier
@@ -71,45 +111,31 @@ fun MiniPlayerBar(fallbackTitle: String?, onExpand: () -> Unit, onClose: () -> U
             Modifier.padding(start = 8.dp, top = 8.dp, bottom = 8.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            val uri = current?.uri
-            if (uri != null) {
-                VideoThumbnail(
-                    uri = uri,
-                    corner = 10.dp,
-                    modifier = Modifier
-                        .width(80.dp)
-                        .aspectRatio(16f / 9f)
-                )
-            } else {
-                Box(
-                    Modifier
-                        .width(80.dp)
-                        .aspectRatio(16f / 9f)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(colors.surfaceVariant)
-                )
-            }
+            thumbnail(
+                Modifier
+                    .width(80.dp)
+                    .aspectRatio(16f / 9f)
+            )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    current?.title ?: fallbackTitle.orEmpty(),
+                    title,
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                if (current != null && current.durationMs > 0) {
+                if (detail != null) {
                     Text(
-                        "${formatDuration(position)} / ${formatDuration(current.durationMs)}",
+                        detail,
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.secondaryText,
                         maxLines = 1
                     )
                 }
             }
-            val playing = current?.playing == true
-            IconButton(onClick = { NowPlaying.controls?.let { if (playing) it.pause() else it.play() } }) {
+            IconButton(onClick = onPlayPause) {
                 Icon(
                     if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                     contentDescription = stringResource(if (playing) R.string.mini_player_pause else R.string.mini_player_play),
@@ -120,7 +146,6 @@ fun MiniPlayerBar(fallbackTitle: String?, onExpand: () -> Unit, onClose: () -> U
                 Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.mini_player_close), tint = colors.secondaryText)
             }
         }
-        val duration = current?.durationMs ?: 0L
-        ProgressStrip(if (duration > 0) position.toFloat() / duration else 0f, Modifier.fillMaxWidth(), height = 3.dp)
+        ProgressStrip(progress, Modifier.fillMaxWidth(), height = 3.dp)
     }
 }

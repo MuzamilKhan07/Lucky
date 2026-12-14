@@ -247,7 +247,7 @@ object UpdateChecker {
         apk.parentFile?.mkdirs()
         apk.delete()
         val connection = open(url)
-        val handle = currentCoroutineContext()[Job]?.invokeOnCompletion { runCatching { connection.disconnect() } }
+        val handle = currentCoroutineContext()[Job]?.invokeOnCompletion { connection.disconnect() }
         try {
             val length = connection.contentLengthLong
             withContext(Dispatchers.Main) { totalBytes = length.coerceAtLeast(0L) }
@@ -305,9 +305,8 @@ object UpdateChecker {
             context.startActivity(intent)
         }.isSuccess
         if (!opened) {
-            runCatching {
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-            }
+            val releases = Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            if (releases.resolveActivity(context.packageManager) != null) context.startActivity(releases)
         }
     }
 
@@ -331,17 +330,16 @@ object UpdateChecker {
 
     private fun installedArch(context: Context): String {
         val info = context.applicationInfo
-        val abis = mutableSetOf<String>()
-        (listOf(info.sourceDir) + info.splitSourceDirs.orEmpty()).filterNotNull().forEach { path ->
+        val abis = (listOf(info.sourceDir) + info.splitSourceDirs.orEmpty()).filterNotNull().flatMap { path ->
             runCatching {
                 ZipFile(path).use { zip ->
                     zip.entries().toList()
                         .map { it.name }
                         .filter { it.startsWith("lib/") && it.endsWith(".so") }
-                        .forEach { abis += it.removePrefix("lib/").substringBefore('/') }
+                        .map { it.removePrefix("lib/").substringBefore('/') }
                 }
-            }
-        }
+            }.getOrDefault(emptyList())
+        }.toSet()
         return abis.singleOrNull() ?: ARCH_UNIVERSAL
     }
 }

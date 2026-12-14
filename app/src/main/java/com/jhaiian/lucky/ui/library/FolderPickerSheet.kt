@@ -27,8 +27,9 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -96,7 +97,7 @@ fun FolderPickerSheet(onDismiss: () -> Unit) {
         if (result.resultCode == Activity.RESULT_OK) addTree(result.data?.data)
     }
 
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -242,7 +243,7 @@ fun FolderPickerSheet(onDismiss: () -> Unit) {
                         icon = Icons.Rounded.FolderOpen,
                         primary = false,
                         minHeight = 52.dp,
-                        onClick = { runCatching { treeLauncher.launch(null) } },
+                        onClick = { treeLauncher.launch(null) },
                         modifier = Modifier.fillMaxWidth()
                     )
                     Spacer(Modifier.height(10.dp))

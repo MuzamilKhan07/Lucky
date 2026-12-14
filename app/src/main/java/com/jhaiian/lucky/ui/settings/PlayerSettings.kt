@@ -1,8 +1,12 @@
 package com.jhaiian.lucky.ui.settings
 
 import android.content.pm.PackageManager
+import android.graphics.Typeface
 import android.os.Build
+import android.widget.Toast
 import android.view.accessibility.CaptioningManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -26,8 +30,8 @@ import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.BorderStyle
 import androidx.compose.material.icons.rounded.Brightness6
 import androidx.compose.material.icons.rounded.ClosedCaption
-import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.Flip
+import androidx.compose.material.icons.rounded.FormatColorFill
 import androidx.compose.material.icons.rounded.FormatBold
 import androidx.compose.material.icons.rounded.FormatColorText
 import androidx.compose.material.icons.rounded.Forward10
@@ -45,19 +49,20 @@ import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Subtitles
-import androidx.compose.material.icons.rounded.SwapHoriz
-import androidx.compose.material.icons.rounded.SwipeLeft
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.TimerOff
 import androidx.compose.material.icons.rounded.TouchApp
-import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,6 +79,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -81,6 +87,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.data.LuckyPrefs
+import com.jhaiian.lucky.data.SubtitleFonts
 import com.jhaiian.lucky.engine.FitMode
 import com.jhaiian.lucky.ui.components.ChoiceRow
 import com.jhaiian.lucky.ui.components.ChoiceTiles
@@ -90,27 +97,33 @@ import com.jhaiian.lucky.ui.components.RowDivider
 import com.jhaiian.lucky.ui.components.SettingsRow
 import com.jhaiian.lucky.ui.components.SettingsSwitchRow
 import com.jhaiian.lucky.ui.components.SubPage
+import com.jhaiian.lucky.ui.components.settingsSpotlight
 import com.jhaiian.lucky.ui.components.rememberHaptics
 import com.jhaiian.lucky.ui.components.section
 import com.jhaiian.lucky.ui.library.rememberPreferences
 import com.jhaiian.lucky.ui.player.ControlsTimeouts
-import com.jhaiian.lucky.ui.player.DoubleTapAction
 import com.jhaiian.lucky.ui.player.FitModeLabels
-import com.jhaiian.lucky.ui.player.HoldSpeeds
 import com.jhaiian.lucky.ui.player.OrientationMode
 import com.jhaiian.lucky.ui.player.PlayerLook
 import com.jhaiian.lucky.ui.player.PlayerLookPreview
 import com.jhaiian.lucky.ui.player.QuickButton
 import com.jhaiian.lucky.ui.player.RepeatMode
+import com.jhaiian.lucky.ui.player.SubtitleBoxColor
+import com.jhaiian.lucky.ui.player.SubtitleBoxOpacities
 import com.jhaiian.lucky.ui.player.SubtitleColor
 import com.jhaiian.lucky.ui.player.SubtitleEdge
+import com.jhaiian.lucky.ui.player.SubtitleEdgeStrengths
+import com.jhaiian.lucky.ui.player.SubtitleLineSpacings
+import com.jhaiian.lucky.ui.player.SubtitleLook
 import com.jhaiian.lucky.ui.player.SubtitlePosition
 import com.jhaiian.lucky.ui.player.SubtitleSizes
 import com.jhaiian.lucky.ui.player.TopButton
-import com.jhaiian.lucky.ui.player.formatSpeed
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-private enum class PlayerDialog { FIT, ORIENTATION, DOUBLE_TAP, HOLD, TIMEOUT, COLOR, EDGE, REPEAT }
+private enum class PlayerDialog { FIT, ORIENTATION, TIMEOUT, COLOR, EDGE, REPEAT, FONT, BOX_COLOR }
 
 @Composable
 internal fun rememberFloatPref(key: String, default: Float): PrefState<Float> =
@@ -168,6 +181,7 @@ private fun QuickButtonRow(
     Row(
         Modifier
             .fillMaxWidth()
+            .settingsSpotlight(title)
             .clickable {
                 haptics.toggle(!checked)
                 onCheckedChange(!checked)
@@ -201,22 +215,16 @@ private fun timeoutLabel(seconds: Int): String =
     if (seconds <= 0) stringResource(R.string.player_timeout_never) else pluralStringResource(R.plurals.player_timeout_seconds, seconds, seconds)
 
 @Composable
-private fun holdLabel(speed: Float): String =
-    if (speed <= 0f) stringResource(R.string.player_option_off) else formatSpeed(speed)
-
-@Composable
-internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier: Modifier = Modifier) {
+internal fun PlayerSettings(
+    onBack: () -> Unit,
+    onOpenLook: () -> Unit,
+    onOpenGestures: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val context = LocalContext.current
     val haptics = rememberHaptics()
     val defaultFit = rememberStringPref(LuckyPrefs.PLAYER_DEFAULT_FIT, FitMode.FIT.name)
     val orientation = rememberStringPref(LuckyPrefs.PLAYER_ORIENTATION, OrientationMode.VIDEO.key)
-    val doubleTap = rememberStringPref(LuckyPrefs.PLAYER_DOUBLE_TAP, DoubleTapAction.SEEK.key)
-    val swipeSeek = rememberBooleanPref(LuckyPrefs.PLAYER_SWIPE_SEEK, true)
-    val swipeBrightness = rememberBooleanPref(LuckyPrefs.PLAYER_SWIPE_BRIGHTNESS, true)
-    val swipeVolume = rememberBooleanPref(LuckyPrefs.PLAYER_SWIPE_VOLUME, true)
-    val swapSides = rememberBooleanPref(LuckyPrefs.PLAYER_SWAP_SIDES, false)
-    val pinchZoom = rememberBooleanPref(LuckyPrefs.PLAYER_PINCH_ZOOM, true)
-    val holdSpeed = rememberFloatPref(LuckyPrefs.PLAYER_HOLD_SPEED, 2f)
     val timeout = rememberIntPref(LuckyPrefs.PLAYER_CONTROLS_TIMEOUT, 4)
     val seekButtons = rememberBooleanPref(LuckyPrefs.PLAYER_SEEK_BUTTONS, true)
     val showRemaining = rememberBooleanPref(LuckyPrefs.PLAYER_SHOW_REMAINING, false)
@@ -254,6 +262,31 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
     val subtitlePosition = rememberStringPref(LuckyPrefs.SUBTITLE_POSITION, SubtitlePosition.NORMAL.key)
     val subtitleSystem = rememberBooleanPref(LuckyPrefs.SUBTITLE_SYSTEM_STYLE, false)
     val subtitleLibass = rememberBooleanPref(LuckyPrefs.SUBTITLE_LIBASS, true)
+    val subtitleFont = rememberStringPref(LuckyPrefs.SUBTITLE_FONT, SubtitleFonts.DEFAULT_KEY)
+    val subtitleEdgeStrength = rememberIntPref(LuckyPrefs.SUBTITLE_EDGE_STRENGTH, 100)
+    val subtitleBoxColor = rememberStringPref(LuckyPrefs.SUBTITLE_BOX_COLOR, SubtitleBoxColor.BLACK.key)
+    val subtitleBoxOpacity = rememberIntPref(LuckyPrefs.SUBTITLE_BOX_OPACITY, 60)
+    val subtitleLineSpacing = rememberIntPref(LuckyPrefs.SUBTITLE_LINE_SPACING, 0)
+    val scope = rememberCoroutineScope()
+    var fontsVersion by remember { mutableIntStateOf(0) }
+    val fonts by produceState(emptyList<SubtitleFonts.Entry>(), fontsVersion) {
+        value = withContext(Dispatchers.IO) { SubtitleFonts.list(context) }
+    }
+    val importFont = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val result = withContext(Dispatchers.IO) { SubtitleFonts.import(context, uri) }
+                fontsVersion++
+                val message = when (result) {
+                    SubtitleFonts.ImportResult.ADDED -> R.string.settings_player_subtitle_font_added
+                    SubtitleFonts.ImportResult.TOO_LARGE -> R.string.settings_player_subtitle_font_too_large
+                    SubtitleFonts.ImportResult.TOO_MANY -> R.string.settings_player_subtitle_font_too_many
+                    SubtitleFonts.ImportResult.UNREADABLE -> R.string.settings_player_subtitle_font_unreadable
+                }
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
     val pipAvailable = remember {
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && context.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
     }
@@ -261,11 +294,31 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
 
     val fit = FitMode.parse(defaultFit.value)
     val orientationMode = OrientationMode.parse(orientation.value)
-    val doubleTapAction = DoubleTapAction.parse(doubleTap.value)
     val repeatMode = RepeatMode.parse(repeat.value)
     val color = SubtitleColor.parse(subtitleColor.value)
     val edge = SubtitleEdge.parse(subtitleEdge.value)
     val position = SubtitlePosition.parse(subtitlePosition.value)
+    val boxColor = SubtitleBoxColor.parse(subtitleBoxColor.value)
+    val selectedFont = fonts.firstOrNull { it.key == subtitleFont.value }
+    val fontAvailable = !subtitleSystem.value && subtitleLibass.value
+    val edgeAdjustable = !subtitleSystem.value && (edge == SubtitleEdge.OUTLINE || edge == SubtitleEdge.SHADOW)
+    val boxAdjustable = !subtitleSystem.value && edge == SubtitleEdge.BOX
+    val previewFont = remember(selectedFont, fontAvailable) {
+        selectedFont?.takeIf { fontAvailable }?.let { runCatching { FontFamily(Typeface.createFromFile(it.file)) }.getOrNull() }
+    }
+    val subtitleLook = SubtitleLook(
+        sizePercent = subtitleSize.value,
+        color = color,
+        edge = edge,
+        bold = subtitleBold.value,
+        position = position,
+        followSystem = subtitleSystem.value,
+        fontKey = subtitleFont.value,
+        edgeStrength = subtitleEdgeStrength.value,
+        boxColor = boxColor,
+        boxOpacity = subtitleBoxOpacity.value,
+        lineSpacing = subtitleLineSpacing.value
+    )
     val movable = quickOrder.value.filter { it != QuickButton.LOCK && (it != QuickButton.PIP || pipAvailable) }
     val moveQuick: (QuickButton, Int) -> Unit = { button, delta ->
         val from = movable.indexOf(button)
@@ -284,8 +337,6 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
 
     val pageTitle = stringResource(R.string.settings_player)
     val displayTitle = stringResource(R.string.settings_player_display)
-    val gesturesTitle = stringResource(R.string.settings_player_gestures)
-    val gesturesNote = stringResource(R.string.settings_player_gestures_note)
     val controlsTitle = stringResource(R.string.settings_player_controls)
     val lookTitle = stringResource(R.string.settings_player_look)
     val buttonsTitle = stringResource(R.string.settings_player_quick_buttons)
@@ -301,6 +352,9 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
     val behaviorTitle = stringResource(R.string.settings_player_behavior)
     val subtitleSizeLabels = SubtitleSizes.map { "$it%" }
     val positionLabels = SubtitlePosition.entries.map { stringResource(it.labelRes) }
+    val edgeStrengthLabels = SubtitleEdgeStrengths.map { "$it%" }
+    val boxOpacityLabels = SubtitleBoxOpacities.map { "$it%" }
+    val lineSpacingLabels = SubtitleLineSpacings.map { "$it%" }
 
     Box(modifier.fillMaxSize()) {
         SubPage(title = pageTitle, onBack = onBack) {
@@ -319,60 +373,12 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                     onClick = { dialog = PlayerDialog.ORIENTATION }
                 )
             }
-            section(key = "player_gestures", title = gesturesTitle, note = gesturesNote) {
+            section(key = "player_gestures", title = null) {
                 SettingsRow(
                     icon = Icons.Rounded.TouchApp,
-                    title = stringResource(R.string.settings_player_double_tap_action),
-                    subtitle = stringResource(doubleTapAction.labelRes),
-                    onClick = { dialog = PlayerDialog.DOUBLE_TAP }
-                )
-                RowDivider()
-                SettingsSwitchRow(
-                    icon = Icons.Rounded.SwipeLeft,
-                    title = stringResource(R.string.settings_player_swipe_seek),
-                    subtitle = stringResource(R.string.settings_player_swipe_seek_summary),
-                    checked = swipeSeek.value,
-                    onCheckedChange = { swipeSeek.update(it) }
-                )
-                RowDivider()
-                SettingsSwitchRow(
-                    icon = Icons.Rounded.Brightness6,
-                    title = stringResource(R.string.settings_player_swipe_brightness),
-                    subtitle = stringResource(if (swapSides.value) R.string.settings_player_right_side else R.string.settings_player_left_side),
-                    checked = swipeBrightness.value,
-                    onCheckedChange = { swipeBrightness.update(it) }
-                )
-                RowDivider()
-                SettingsSwitchRow(
-                    icon = Icons.AutoMirrored.Rounded.VolumeUp,
-                    title = stringResource(R.string.settings_player_swipe_volume),
-                    subtitle = stringResource(if (swapSides.value) R.string.settings_player_left_side else R.string.settings_player_right_side),
-                    checked = swipeVolume.value,
-                    onCheckedChange = { swipeVolume.update(it) }
-                )
-                RowDivider()
-                SettingsSwitchRow(
-                    icon = Icons.Rounded.SwapHoriz,
-                    title = stringResource(R.string.settings_player_swap_sides),
-                    subtitle = stringResource(R.string.settings_player_swap_sides_summary),
-                    checked = swapSides.value,
-                    onCheckedChange = { swapSides.update(it) },
-                    enabled = swipeBrightness.value || swipeVolume.value
-                )
-                RowDivider()
-                SettingsSwitchRow(
-                    icon = Icons.Rounded.ZoomIn,
-                    title = stringResource(R.string.settings_player_pinch_zoom),
-                    subtitle = stringResource(R.string.settings_player_pinch_zoom_summary),
-                    checked = pinchZoom.value,
-                    onCheckedChange = { pinchZoom.update(it) }
-                )
-                RowDivider()
-                SettingsRow(
-                    icon = Icons.Rounded.FastForward,
-                    title = stringResource(R.string.settings_player_hold_speed),
-                    subtitle = holdLabel(holdSpeed.value),
-                    onClick = { dialog = PlayerDialog.HOLD }
+                    title = stringResource(R.string.settings_player_gestures_page),
+                    subtitle = stringResource(R.string.settings_player_gestures_page_summary),
+                    onClick = onOpenGestures
                 )
             }
             section(key = "player_controls", title = controlsTitle) {
@@ -467,13 +473,7 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                 }
             }
             section(key = "player_subtitles", title = subtitlesTitle) {
-                SubtitlePreview(
-                    color = color,
-                    edge = edge,
-                    bold = subtitleBold.value,
-                    sizePercent = subtitleSize.value,
-                    followSystem = subtitleSystem.value
-                )
+                SubtitlePreview(look = subtitleLook, fontFamily = previewFont)
                 SettingsSwitchRow(
                     icon = Icons.Rounded.ClosedCaption,
                     title = stringResource(R.string.settings_player_subtitle_system),
@@ -490,12 +490,27 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                     onCheckedChange = { subtitleLibass.update(it) }
                 )
                 RowDivider()
+                SettingsRow(
+                    icon = Icons.Rounded.TextFields,
+                    title = stringResource(R.string.settings_player_subtitle_font),
+                    subtitle = if (fontAvailable) {
+                        selectedFont?.family ?: stringResource(R.string.settings_player_subtitle_font_default)
+                    } else {
+                        stringResource(R.string.settings_player_subtitle_font_unavailable)
+                    },
+                    onClick = { dialog = PlayerDialog.FONT },
+                    enabled = fontAvailable
+                )
+                RowDivider()
+                val sizeLabel = stringResource(R.string.settings_player_subtitle_size)
                 Text(
-                    stringResource(R.string.settings_player_subtitle_size),
+                    sizeLabel,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     color = LocalLuckyColors.current.onSurface,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp)
+                    modifier = Modifier
+                        .settingsSpotlight(sizeLabel)
+                        .padding(start = 20.dp, end = 20.dp, top = 14.dp)
                 )
                 ChoiceTiles(
                     options = subtitleSizeLabels,
@@ -523,6 +538,36 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                     enabled = !subtitleSystem.value
                 )
                 RowDivider()
+                SubtitleTilesRow(
+                    title = stringResource(R.string.settings_player_subtitle_edge_strength),
+                    options = edgeStrengthLabels,
+                    selected = SubtitleEdgeStrengths.indexOf(subtitleEdgeStrength.value).coerceAtLeast(0),
+                    onSelect = { index ->
+                        haptics.tick()
+                        subtitleEdgeStrength.update(SubtitleEdgeStrengths[index])
+                    },
+                    enabled = edgeAdjustable
+                )
+                RowDivider()
+                SettingsRow(
+                    icon = Icons.Rounded.FormatColorFill,
+                    title = stringResource(R.string.settings_player_subtitle_box_color),
+                    subtitle = stringResource(boxColor.labelRes),
+                    onClick = { dialog = PlayerDialog.BOX_COLOR },
+                    enabled = boxAdjustable
+                )
+                RowDivider()
+                SubtitleTilesRow(
+                    title = stringResource(R.string.settings_player_subtitle_box_opacity),
+                    options = boxOpacityLabels,
+                    selected = SubtitleBoxOpacities.indexOf(subtitleBoxOpacity.value).coerceAtLeast(0),
+                    onSelect = { index ->
+                        haptics.tick()
+                        subtitleBoxOpacity.update(SubtitleBoxOpacities[index])
+                    },
+                    enabled = boxAdjustable
+                )
+                RowDivider()
                 SettingsSwitchRow(
                     icon = Icons.Rounded.FormatBold,
                     title = stringResource(R.string.settings_player_subtitle_bold),
@@ -530,12 +575,26 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                     onCheckedChange = { subtitleBold.update(it) }
                 )
                 RowDivider()
+                SubtitleTilesRow(
+                    title = stringResource(R.string.settings_player_subtitle_line_spacing),
+                    options = lineSpacingLabels,
+                    selected = SubtitleLineSpacings.indexOf(subtitleLineSpacing.value).coerceAtLeast(0),
+                    onSelect = { index ->
+                        haptics.tick()
+                        subtitleLineSpacing.update(SubtitleLineSpacings[index])
+                    },
+                    enabled = !subtitleSystem.value
+                )
+                RowDivider()
+                val positionLabel = stringResource(R.string.settings_player_subtitle_position)
                 Text(
-                    stringResource(R.string.settings_player_subtitle_position),
+                    positionLabel,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     color = LocalLuckyColors.current.onSurface,
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp)
+                    modifier = Modifier
+                        .settingsSpotlight(positionLabel)
+                        .padding(start = 20.dp, end = 20.dp, top = 14.dp)
                 )
                 ChoiceTiles(
                     options = positionLabels,
@@ -634,28 +693,6 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
             }
         }
         SettingsDialog(
-            visible = dialog == PlayerDialog.DOUBLE_TAP,
-            icon = Icons.Rounded.TouchApp,
-            title = stringResource(R.string.settings_player_double_tap_action),
-            header = stringResource(R.string.settings_player_double_tap_hint),
-            onDismiss = { dialog = null }
-        ) {
-            DoubleTapAction.entries.forEach { action ->
-                ChoiceRow(stringResource(action.labelRes), action == doubleTapAction, onClick = { choose { doubleTap.update(action.key) } })
-            }
-        }
-        SettingsDialog(
-            visible = dialog == PlayerDialog.HOLD,
-            icon = Icons.Rounded.FastForward,
-            title = stringResource(R.string.settings_player_hold_speed),
-            header = stringResource(R.string.settings_player_hold_speed_hint),
-            onDismiss = { dialog = null }
-        ) {
-            HoldSpeeds.forEach { speed ->
-                ChoiceRow(holdLabel(speed), speed == holdSpeed.value, onClick = { choose { holdSpeed.update(speed) } })
-            }
-        }
-        SettingsDialog(
             visible = dialog == PlayerDialog.TIMEOUT,
             icon = Icons.Rounded.Timer,
             title = stringResource(R.string.settings_player_controls_timeout),
@@ -685,6 +722,28 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
                 ChoiceRow(stringResource(option.labelRes), option == edge, onClick = { choose { subtitleEdge.update(option.key) } })
             }
         }
+        SubtitleFontDialog(
+            visible = dialog == PlayerDialog.FONT,
+            fonts = fonts,
+            selectedKey = subtitleFont.value,
+            onSelect = { key -> choose { subtitleFont.update(key) } },
+            onRemove = { entry ->
+                haptics.tick()
+                if (subtitleFont.value == entry.key) subtitleFont.update(SubtitleFonts.DEFAULT_KEY)
+                scope.launch {
+                    withContext(Dispatchers.IO) { SubtitleFonts.remove(context, entry.key) }
+                    fontsVersion++
+                }
+            },
+            onImport = { importFont.launch(arrayOf("*/*")) },
+            onDismiss = { dialog = null }
+        )
+        SubtitleBoxColorDialog(
+            visible = dialog == PlayerDialog.BOX_COLOR,
+            selected = boxColor,
+            onSelect = { option -> choose { subtitleBoxColor.update(option.key) } },
+            onDismiss = { dialog = null }
+        )
         SettingsDialog(
             visible = dialog == PlayerDialog.REPEAT,
             icon = Icons.Rounded.Repeat,
@@ -699,25 +758,29 @@ internal fun PlayerSettings(onBack: () -> Unit, onOpenLook: () -> Unit, modifier
 }
 
 @Composable
-private fun SubtitlePreview(color: SubtitleColor, edge: SubtitleEdge, bold: Boolean, sizePercent: Int, followSystem: Boolean) {
+private fun SubtitlePreview(look: SubtitleLook, fontFamily: FontFamily?) {
     val context = LocalContext.current
+    val followSystem = look.followSystem
     val systemStyle = remember(followSystem) {
         if (followSystem) context.getSystemService(CaptioningManager::class.java)?.takeIf { it.isEnabled }?.userStyle else null
     }
     val foreground = if (followSystem) {
         systemStyle?.takeIf { it.hasForegroundColor() }?.let { Color(it.foregroundColor) } ?: Color.White
     } else {
-        color.color
+        look.color.color
     }
-    val effectiveEdge = if (followSystem) SubtitleEdge.OUTLINE else edge
-    val fontSize = (16f * sizePercent / 100f).sp
+    val effectiveEdge = if (followSystem) SubtitleEdge.OUTLINE else look.edge
+    val strength = if (followSystem) 1f else look.edgeStrength / 100f
+    val spacing = if (followSystem) 0f else look.lineSpacing / 100f
+    val fontSize = (16f * look.sizePercent / 100f).sp
     val base = TextStyle(
         fontSize = fontSize,
-        lineHeight = fontSize * 1.2f,
+        lineHeight = fontSize * (1.2f + spacing),
         textAlign = TextAlign.Center,
-        fontWeight = if (bold) FontWeight.Bold else FontWeight.Medium
+        fontWeight = if (look.bold) FontWeight.Bold else FontWeight.Medium,
+        fontFamily = fontFamily
     )
-    val sample = stringResource(R.string.settings_player_subtitle_sample)
+    val sample = stringResource(R.string.settings_player_subtitle_sample).let { "$it\n$it" }
     Box(
         Modifier
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)
@@ -731,17 +794,17 @@ private fun SubtitlePreview(color: SubtitleColor, edge: SubtitleEdge, bold: Bool
             Modifier
                 .padding(bottom = 14.dp, start = 12.dp, end = 12.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(if (effectiveEdge == SubtitleEdge.BOX) Color.Black.copy(alpha = 0.62f) else Color.Transparent)
+                .background(if (effectiveEdge == SubtitleEdge.BOX) look.boxColor.color.copy(alpha = look.boxOpacity / 100f) else Color.Transparent)
                 .padding(horizontal = 6.dp, vertical = 2.dp)
         ) {
             when (effectiveEdge) {
                 SubtitleEdge.OUTLINE -> {
-                    Text(sample, style = base.copy(color = Color.Black, drawStyle = Stroke(width = fontSize.value * 0.3f)))
+                    Text(sample, style = base.copy(color = Color.Black, drawStyle = Stroke(width = fontSize.value * 0.3f * strength)))
                     Text(sample, style = base.copy(color = foreground))
                 }
                 SubtitleEdge.SHADOW -> Text(
                     sample,
-                    style = base.copy(color = foreground, shadow = Shadow(Color.Black, Offset(2f, 2f), 4f))
+                    style = base.copy(color = foreground, shadow = Shadow(Color.Black, Offset(2f * strength, 2f * strength), 4f * strength))
                 )
                 else -> Text(sample, style = base.copy(color = foreground))
             }

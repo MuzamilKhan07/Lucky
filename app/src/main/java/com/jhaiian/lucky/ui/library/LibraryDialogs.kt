@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.CreateNewFolder
 import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.SettingsSuggest
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.Icon
@@ -35,10 +36,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
+import com.jhaiian.lucky.data.Profiles
 import com.jhaiian.lucky.ui.components.ChoiceRow
 import com.jhaiian.lucky.ui.components.DialogCard
 import com.jhaiian.lucky.ui.components.LuckyDialog
@@ -100,6 +103,61 @@ fun ViewModeDialog(visible: Boolean, mode: ViewMode, onSelect: (ViewMode) -> Uni
 }
 
 @Composable
+fun FolderProfileDialog(visible: Boolean, folderId: String?, folderName: String?, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val colors = LocalLuckyColors.current
+    val profiles = Profiles.list
+    val direct = folderId?.let { Profiles.folders[it] }?.takeIf { Profiles.find(it) != null }
+    val inherited = if (direct == null) Profiles.forFolder(folderId) else null
+    LuckyDialog(visible = visible, onDismiss = onDismiss) {
+        DialogCard(
+            icon = Icons.Rounded.SettingsSuggest,
+            title = stringResource(R.string.library_folder_profile_title),
+            onClose = onDismiss
+        ) {
+            Text(
+                if (profiles.isEmpty()) {
+                    stringResource(R.string.library_folder_profile_empty)
+                } else {
+                    stringResource(R.string.library_folder_profile_header, folderName.orEmpty())
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.secondaryText,
+                modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 14.dp)
+            )
+            if (profiles.isNotEmpty() && folderId != null) {
+                Column(
+                    Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 10.dp, vertical = 8.dp)
+                ) {
+                    ChoiceRow(
+                        label = stringResource(R.string.library_folder_profile_none),
+                        detail = inherited?.let { stringResource(R.string.library_folder_profile_inherited, it.name) },
+                        selected = direct == null,
+                        onClick = {
+                            Profiles.assign(context, folderId, null)
+                            onDismiss()
+                        }
+                    )
+                    profiles.forEach { profile ->
+                        ChoiceRow(
+                            label = profile.name,
+                            selected = profile.id == direct,
+                            onClick = {
+                                Profiles.assign(context, folderId, profile.id)
+                                onDismiss()
+                            }
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun CategorySwitcherDialog(
     visible: Boolean,
     current: LibraryCategory,
@@ -154,6 +212,7 @@ fun LibraryMenuDialog(
     onRescan: () -> Unit,
     onSort: (() -> Unit)?,
     onViewMode: () -> Unit,
+    onFolderProfile: (() -> Unit)?,
     onDismiss: () -> Unit
 ) {
     val colors = LocalLuckyColors.current
@@ -201,6 +260,12 @@ fun LibraryMenuDialog(
             MenuItemRow(Icons.Rounded.GridView, stringResource(R.string.library_menu_view_mode)) {
                 onDismiss()
                 onViewMode()
+            }
+            if (onFolderProfile != null) {
+                MenuItemRow(Icons.Rounded.SettingsSuggest, stringResource(R.string.library_menu_folder_profile)) {
+                    onDismiss()
+                    onFolderProfile()
+                }
             }
         }
     }

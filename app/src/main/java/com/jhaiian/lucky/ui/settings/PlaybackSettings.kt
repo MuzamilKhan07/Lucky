@@ -2,9 +2,9 @@ package com.jhaiian.lucky.ui.settings
 
 import android.widget.Toast
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import com.jhaiian.lucky.ui.components.LuckySlider
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,6 +80,7 @@ import com.jhaiian.lucky.ui.components.SegmentedChoice
 import com.jhaiian.lucky.ui.components.SettingsRow
 import com.jhaiian.lucky.ui.components.SettingsSwitchRow
 import com.jhaiian.lucky.ui.components.SubPage
+import com.jhaiian.lucky.ui.components.settingsSpotlight
 import com.jhaiian.lucky.ui.components.rememberHaptics
 import com.jhaiian.lucky.ui.components.section
 import com.jhaiian.lucky.ui.findActivity
@@ -213,7 +214,7 @@ private fun FrameRateSlider(fps: Int, maxFps: Int, active: Boolean, onChange: (I
                 color = if (active) colors.primary else colors.secondaryText
             )
         }
-        Slider(
+        LuckySlider(
             value = value.toFloat(),
             onValueChange = { onChange(it.roundToInt().coerceIn(range)) },
             valueRange = range.first.toFloat()..range.last.toFloat(),
@@ -235,7 +236,9 @@ private fun SubHeader(text: String) {
         text = text,
         color = LocalLuckyColors.current.primary,
         style = MaterialTheme.typography.labelLarge,
-        modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp)
+        modifier = Modifier
+            .settingsSpotlight(text)
+            .padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp)
     )
 }
 

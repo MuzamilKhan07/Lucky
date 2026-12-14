@@ -26,8 +26,13 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldDecorator
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
@@ -56,11 +61,9 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
@@ -91,22 +94,23 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
         val context = LocalContext.current
         val colors = LocalLuckyColors.current
         val recent by NetworkStreams.recent(context).collectAsState()
-        var link by remember { mutableStateOf(TextFieldValue()) }
-        var userAgent by rememberSaveable { mutableStateOf("") }
-        var referer by rememberSaveable { mutableStateOf("") }
-        var headers by rememberSaveable { mutableStateOf("") }
+        val link = rememberTextFieldState()
+        val userAgent = rememberTextFieldState()
+        val referer = rememberTextFieldState()
+        val headers = rememberTextFieldState()
         var showOptions by rememberSaveable { mutableStateOf(false) }
-        var attempted by remember { mutableStateOf(false) }
-        val normalized = remember(link.text) { NetworkStreams.normalize(link.text) }
-        val invalid = attempted && link.text.isNotBlank() && normalized == null
+        val linkText = link.text.toString()
+        var attemptedFor by remember { mutableStateOf<String?>(null) }
+        val normalized = remember(linkText) { NetworkStreams.normalize(linkText) }
+        val invalid = attemptedFor == linkText && linkText.isNotBlank() && normalized == null
         val focus = remember { FocusRequester() }
         val chevron by animateFloatAsState(if (showOptions) 180f else 0f, label = "chevron")
         LaunchedEffect(Unit) {
             delay(150)
-            runCatching { focus.requestFocus() }
+            focus.requestFocus()
         }
         val submit: () -> Unit = {
-            attempted = true
+            attemptedFor = linkText
             val target = normalized
             if (target != null) {
                 val saved = recent.firstOrNull { it.url == target }
@@ -114,9 +118,9 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
                     NetworkStream(
                         url = target,
                         title = saved?.title ?: NetworkStreams.titleFor(target),
-                        userAgent = userAgent.orNullIfBlank(),
-                        referer = referer.orNullIfBlank(),
-                        headers = headers.orNullIfBlank()
+                        userAgent = userAgent.text.toString().orNullIfBlank(),
+                        referer = referer.text.toString().orNullIfBlank(),
+                        headers = headers.text.toString().orNullIfBlank()
                     )
                 )
             }
@@ -142,8 +146,8 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
                         LuckyIconButton(
                             onClick = {
                                 val pasted = clipboardText(context) ?: return@LuckyIconButton
-                                link = TextFieldValue(pasted, TextRange(pasted.length))
-                                attempted = false
+                                link.setTextAndPlaceCursorAtEnd(pasted)
+                                attemptedFor = null
                             }
                         ) {
                             Icon(
@@ -156,17 +160,13 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
                     }
                 ) {
                     BasicTextField(
-                        value = link,
-                        onValueChange = {
-                            link = it
-                            attempted = false
-                        },
-                        singleLine = true,
+                        state = link,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
                         cursorBrush = SolidColor(colors.primary),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Go, autoCorrectEnabled = false),
-                        keyboardActions = KeyboardActions(onGo = { submit() }),
-                        decorationBox = { inner -> FieldPlaceholder(link.text.isEmpty(), stringResource(R.string.stream_url_hint), inner) },
+                        onKeyboardAction = KeyboardActionHandler { submit() },
+                        decorator = TextFieldDecorator { inner -> FieldPlaceholder(linkText.isEmpty(), stringResource(R.string.stream_url_hint), inner) },
                         modifier = Modifier
                             .weight(1f)
                             .padding(vertical = 14.dp)
@@ -221,23 +221,20 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
                     Column {
                         StreamField(label = stringResource(R.string.stream_user_agent_label)) {
                             OptionText(
-                                value = userAgent,
-                                onValueChange = { userAgent = it },
+                                state = userAgent,
                                 placeholder = NetworkStreams.defaultUserAgent()
                             )
                         }
                         StreamField(label = stringResource(R.string.stream_referer_label)) {
                             OptionText(
-                                value = referer,
-                                onValueChange = { referer = it },
+                                state = referer,
                                 placeholder = stringResource(R.string.stream_referer_hint),
                                 keyboardType = KeyboardType.Uri
                             )
                         }
                         StreamField(label = stringResource(R.string.stream_headers_label)) {
                             OptionText(
-                                value = headers,
-                                onValueChange = { headers = it },
+                                state = headers,
                                 placeholder = stringResource(R.string.stream_headers_hint),
                                 singleLine = false
                             )
@@ -280,7 +277,7 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
                 LuckyTextButton(
                     label = stringResource(R.string.stream_play),
                     onClick = submit,
-                    enabled = link.text.isNotBlank()
+                    enabled = linkText.isNotBlank()
                 )
             }
         }
@@ -288,7 +285,7 @@ fun NetworkStreamDialog(visible: Boolean, onDismiss: () -> Unit, onPlay: (Networ
 }
 
 @Composable
-private fun StreamField(
+internal fun StreamField(
     label: String,
     error: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
@@ -336,18 +333,15 @@ private fun FieldPlaceholder(empty: Boolean, placeholder: String, inner: @Compos
 
 @Composable
 private fun RowScope.OptionText(
-    value: String,
-    onValueChange: (String) -> Unit,
+    state: TextFieldState,
     placeholder: String,
     singleLine: Boolean = true,
     keyboardType: KeyboardType = KeyboardType.Text
 ) {
     val colors = LocalLuckyColors.current
     BasicTextField(
-        value = value,
-        onValueChange = onValueChange,
-        singleLine = singleLine,
-        minLines = if (singleLine) 1 else 3,
+        state = state,
+        lineLimits = if (singleLine) TextFieldLineLimits.SingleLine else TextFieldLineLimits.MultiLine(minHeightInLines = 3),
         textStyle = MaterialTheme.typography.bodyMedium.copy(color = colors.onSurface),
         cursorBrush = SolidColor(colors.primary),
         keyboardOptions = KeyboardOptions(
@@ -355,7 +349,7 @@ private fun RowScope.OptionText(
             imeAction = if (singleLine) ImeAction.Next else ImeAction.Default,
             autoCorrectEnabled = false
         ),
-        decorationBox = { inner -> FieldPlaceholder(value.isEmpty(), placeholder, inner) },
+        decorator = TextFieldDecorator { inner -> FieldPlaceholder(state.text.isEmpty(), placeholder, inner) },
         modifier = Modifier
             .weight(1f)
             .heightIn(min = 24.dp)

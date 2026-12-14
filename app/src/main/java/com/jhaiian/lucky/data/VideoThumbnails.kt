@@ -72,7 +72,7 @@ object VideoThumbnails {
         } catch (_: Exception) {
             null
         } finally {
-            runCatching { retriever.release() }
+            retriever.release()
         }
     }
 

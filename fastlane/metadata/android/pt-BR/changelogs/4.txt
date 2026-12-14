@@ -1,0 +1,7 @@
+• Busca nas configurações que destaca o que você encontra
+• Temas personalizados com pré-visualização ao vivo
+• Perfis que salvam ajustes de reprodução, por pasta ou como padrão
+• Gestos, teclas de volume e atalhos de teclado reconfiguráveis
+• Fontes de legenda, cor da caixa e espaçamento entre linhas
+• Backup e restauração das configurações, e onze ícones do app
+• Botões de anterior e próximo no picture-in-picture, e detalhes completos de mídia para streams

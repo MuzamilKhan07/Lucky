@@ -4,6 +4,8 @@ import android.content.Context
 import android.text.format.Formatter
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.engine.HdrFormat
+import com.jhaiian.lucky.engine.MediaInfo
+import com.jhaiian.lucky.engine.StreamInfo
 import com.jhaiian.lucky.engine.StreamKind
 import com.jhaiian.lucky.engine.VideoInfo
 import java.util.Locale
@@ -73,6 +75,23 @@ fun formatBitRate(context: Context, bitsPerSecond: Long): String {
     } else {
         context.getString(R.string.value_bitrate_kbps, (bitsPerSecond / 1000).toString())
     }
+}
+
+fun MediaInfo.overallBitRate(): Long? {
+    bitRate?.takeIf { it > 0L }?.let { return it }
+    val size = sizeBytes?.takeIf { it > 0L } ?: return null
+    val duration = durationMs?.takeIf { it > 0L } ?: return null
+    return size * 8000L / duration
+}
+
+fun formatStreamBitRate(context: Context, media: MediaInfo, stream: StreamInfo): String? {
+    stream.bitRate?.takeIf { it > 0L }?.let { return formatBitRate(context, it) }
+    if (stream.kind != StreamKind.VIDEO) return null
+    if (media.streams.count { it.kind == StreamKind.VIDEO && !it.isCoverArt } != 1) return null
+    val total = media.overallBitRate() ?: return null
+    val estimate = total - media.streams.filter { it !== stream }.sumOf { it.bitRate ?: 0L }
+    if (estimate <= 0L) return null
+    return context.getString(R.string.value_bitrate_estimated, formatBitRate(context, estimate))
 }
 
 fun formatFrameRate(context: Context, fps: Double): String {

@@ -45,6 +45,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.res.stringResource
@@ -62,11 +63,14 @@ import kotlin.math.roundToInt
 
 enum class SwipeKind { SEEK, BRIGHTNESS, VOLUME }
 
+private const val TWO_FINGER_TAP_MS = 250L
+
 interface PlayerGestureHandler {
     fun onTap()
     fun onDoubleTap(zone: Int)
     fun onHoldStart()
     fun onHoldEnd()
+    fun onTwoFingerTap()
     fun onSwipeStart(kind: SwipeKind)
     fun onSwipe(kind: SwipeKind, delta: Float, extent: Float)
     fun onSwipeEnd(kind: SwipeKind)
@@ -78,6 +82,7 @@ data class GestureOptions(
     val locked: Boolean,
     val doubleTap: Boolean,
     val hold: Boolean,
+    val twoFinger: Boolean,
     val swipeSeek: Boolean,
     val swipeBrightness: Boolean,
     val swipeVolume: Boolean,
@@ -133,20 +138,37 @@ fun Modifier.playerGestures(options: GestureOptions, handler: PlayerGestureHandl
                 var mode = 0
                 var kind: SwipeKind? = null
                 var travel = Offset.Zero
+                var pinchStart = 0L
+                var pinchBase = emptyMap<PointerId, Offset>()
+                var pinchCommitted = false
+                var lastUp = 0L
                 val slop = viewConfiguration.touchSlop
                 while (true) {
                     val event = awaitPointerEvent()
                     val pressed = event.changes.count { it.pressed }
-                    if (pressed == 0) break
-                    if (pressed >= 2 && options.pinch && (mode == 0 || mode == 4 || mode == -1)) {
+                    if (pressed == 0) {
+                        lastUp = event.changes.maxOf { it.uptimeMillis }
+                        break
+                    }
+                    if (pressed >= 2 && (options.pinch || options.twoFinger) && (mode == 0 || mode == -1)) {
                         mode = 4
-                        val zoom = event.calculateZoom()
-                        val pan = event.calculatePan()
-                        if (zoom != 1f || pan != Offset.Zero) current.onTransform(zoom, pan.x, pan.y)
-                        event.changes.forEach { it.consume() }
-                        continue
+                        pinchStart = event.changes.maxOf { it.uptimeMillis }
+                        pinchBase = event.changes.associate { it.id to it.position }
+                        pinchCommitted = !options.twoFinger
                     }
                     if (mode == 4) {
+                        if (!pinchCommitted) {
+                            val moved = event.changes.any { change ->
+                                pinchBase[change.id]?.let { (change.position - it).getDistance() > slop } ?: true
+                            }
+                            val late = event.changes.maxOf { it.uptimeMillis } - pinchStart > TWO_FINGER_TAP_MS
+                            if (pressed > 2 || moved || late) pinchCommitted = true
+                        }
+                        if (pinchCommitted && options.pinch && pressed >= 2) {
+                            val zoom = event.calculateZoom()
+                            val pan = event.calculatePan()
+                            if (zoom != 1f || pan != Offset.Zero) current.onTransform(zoom, pan.x, pan.y)
+                        }
                         event.changes.forEach { it.consume() }
                         continue
                     }
@@ -195,7 +217,10 @@ fun Modifier.playerGestures(options: GestureOptions, handler: PlayerGestureHandl
                 }
                 when (mode) {
                     1 -> kind?.let { current.onSwipeEnd(it) }
-                    4 -> current.onTransformEnd()
+                    4 -> when {
+                        options.twoFinger && !pinchCommitted && lastUp - pinchStart <= TWO_FINGER_TAP_MS -> current.onTwoFingerTap()
+                        pinchCommitted && options.pinch -> current.onTransformEnd()
+                    }
                 }
             }
         }

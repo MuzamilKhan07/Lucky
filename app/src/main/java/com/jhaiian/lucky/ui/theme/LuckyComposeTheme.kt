@@ -5,6 +5,7 @@ import com.jhaiian.lucky.customtheme.isCustomAccent
 import com.jhaiian.lucky.customtheme.resolveCustomPalette
 import com.jhaiian.lucky.customtheme.toLuckyColors
 import android.content.Context
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
@@ -92,23 +93,29 @@ fun LuckyComposeTheme(theme: String, content: @Composable () -> Unit) {
         resolveLuckyColors(context, isLightTheme, accent, intensity)
     }
 
-    val isLight = luckyColors.isLight
-    val base = if (isLight) lightColorScheme() else darkColorScheme()
-    val colorScheme = base.copy(
-        primary = luckyColors.primary,
-        onPrimary = luckyColors.onPrimary,
-        background = luckyColors.background,
-        onBackground = luckyColors.onSurface,
-        surface = luckyColors.cardBackground,
-        onSurface = luckyColors.onSurface,
-        surfaceVariant = luckyColors.surfaceVariant,
-        onSurfaceVariant = luckyColors.secondaryText,
-        error = luckyColors.colorError,
-        errorContainer = luckyColors.colorErrorContainer,
-        onErrorContainer = luckyColors.colorOnErrorContainer
-    )
+    ProvideLuckyColors(luckyColors, content)
+}
 
-    CompositionLocalProvider(LocalLuckyColors provides luckyColors) {
-        MaterialTheme(colorScheme = colorScheme, content = content)
+private fun luckyColorScheme(colors: LuckyColors): ColorScheme {
+    val base = if (colors.isLight) lightColorScheme() else darkColorScheme()
+    return base.copy(
+        primary = colors.primary,
+        onPrimary = colors.onPrimary,
+        background = colors.background,
+        onBackground = colors.onSurface,
+        surface = colors.cardBackground,
+        onSurface = colors.onSurface,
+        surfaceVariant = colors.surfaceVariant,
+        onSurfaceVariant = colors.secondaryText,
+        error = colors.colorError,
+        errorContainer = colors.colorErrorContainer,
+        onErrorContainer = colors.colorOnErrorContainer
+    )
+}
+
+@Composable
+fun ProvideLuckyColors(colors: LuckyColors, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalLuckyColors provides colors) {
+        MaterialTheme(colorScheme = luckyColorScheme(colors), content = content)
     }
 }

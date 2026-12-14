@@ -34,8 +34,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.KeyboardActionHandler
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Delete
@@ -73,7 +75,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
@@ -85,9 +86,8 @@ import com.jhaiian.lucky.data.VideoFiles
 import com.jhaiian.lucky.data.VideoItem
 import com.jhaiian.lucky.data.VideoViewMemory
 import com.jhaiian.lucky.data.WatchHistory
-import com.jhaiian.lucky.engine.LuckyEngine
 import com.jhaiian.lucky.engine.MediaInfo
-import com.jhaiian.lucky.engine.ProbeResult
+import com.jhaiian.lucky.engine.probeMedia
 import com.jhaiian.lucky.engine.StreamInfo
 import com.jhaiian.lucky.engine.StreamKind
 import com.jhaiian.lucky.ui.components.DialogButtonRole
@@ -102,8 +102,10 @@ import com.jhaiian.lucky.ui.home.formatDuration
 import com.jhaiian.lucky.ui.home.formatFrameRate
 import com.jhaiian.lucky.ui.home.formatSampleRate
 import com.jhaiian.lucky.ui.home.formatSize
+import com.jhaiian.lucky.ui.home.formatStreamBitRate
 import com.jhaiian.lucky.ui.home.hdrLabel
 import com.jhaiian.lucky.ui.home.languageDisplayName
+import com.jhaiian.lucky.ui.home.overallBitRate
 import com.jhaiian.lucky.ui.home.streamKindLabel
 import com.jhaiian.lucky.ui.settings.DialogActions
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
@@ -185,15 +187,8 @@ private fun applyChange(context: Context, change: VideoChange, newUri: String) {
 private fun systemConfirmsDelete(item: VideoItem): Boolean =
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && Uri.parse(item.uri).authority == MediaStore.AUTHORITY
 
-private fun probeVideo(context: Context, uri: String): ProbeState {
-    if (!LuckyEngine.isAvailable) return ProbeState.Unavailable
-    val descriptor = runCatching { context.contentResolver.openFileDescriptor(Uri.parse(uri), "r") }.getOrNull()
-        ?: return ProbeState.Unavailable
-    return when (val result = LuckyEngine.probe(descriptor.detachFd())) {
-        is ProbeResult.Success -> ProbeState.Ready(result.media)
-        is ProbeResult.Failure -> ProbeState.Unavailable
-    }
-}
+private fun probeVideo(context: Context, uri: String): ProbeState =
+    probeMedia(context, uri)?.let(ProbeState::Ready) ?: ProbeState.Unavailable
 
 @Composable
 fun VideoActionsHost(target: VideoItem?, onDismiss: () -> Unit, onPlay: (VideoItem) -> Unit) {
@@ -378,17 +373,41 @@ fun VideoActionsHost(target: VideoItem?, onDismiss: () -> Unit, onPlay: (VideoIt
 @Composable
 private fun ActionMenu(item: VideoItem, progress: Float, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val colors = LocalLuckyColors.current
-    val shape = RoundedCornerShape(28.dp)
     val meta = listOfNotNull(
         item.durationMs.takeIf { it > 0L }?.let { formatDuration(it) },
         item.resolutionLabel,
         item.size.takeIf { it > 0L }?.let { formatSize(context, it) }
     ).joinToString(" • ")
-    Column(
-        Modifier
+    VideoActionMenuCard(
+        title = item.title,
+        meta = meta,
+        modifier = Modifier
             .windowInsetsPadding(WindowInsets.systemBars)
-            .padding(horizontal = 32.dp, vertical = 16.dp)
+            .padding(horizontal = 32.dp, vertical = 16.dp),
+        thumbnail = { thumbModifier ->
+            VideoThumbnail(
+                uri = item.uri,
+                corner = 12.dp,
+                progress = progress,
+                modifier = thumbModifier
+            )
+        },
+        content = content
+    )
+}
+
+@Composable
+internal fun VideoActionMenuCard(
+    title: String,
+    meta: String,
+    modifier: Modifier = Modifier,
+    thumbnail: @Composable (Modifier) -> Unit,
+    content: @Composable () -> Unit
+) {
+    val colors = LocalLuckyColors.current
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        modifier
             .widthIn(max = 360.dp)
             .clip(shape)
             .background(colors.cardBackground)
@@ -401,11 +420,8 @@ private fun ActionMenu(item: VideoItem, progress: Float, content: @Composable ()
             Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            VideoThumbnail(
-                uri = item.uri,
-                corner = 12.dp,
-                progress = progress,
-                modifier = Modifier
+            thumbnail(
+                Modifier
                     .width(96.dp)
                     .aspectRatio(THUMB_ASPECT)
             )
@@ -415,7 +431,7 @@ private fun ActionMenu(item: VideoItem, progress: Float, content: @Composable ()
                     .padding(start = 14.dp)
             ) {
                 Text(
-                    item.title,
+                    title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                     color = colors.onSurface,
@@ -446,7 +462,7 @@ private fun ActionMenu(item: VideoItem, progress: Float, content: @Composable ()
 }
 
 @Composable
-private fun ActionRow(icon: ImageVector, label: String, destructive: Boolean = false, onClick: () -> Unit) {
+internal fun ActionRow(icon: ImageVector, label: String, destructive: Boolean = false, onClick: () -> Unit) {
     val colors = LocalLuckyColors.current
     val tint = if (destructive) colors.colorError else colors.primary
     Row(
@@ -473,13 +489,13 @@ private fun RenameDialog(visible: Boolean, item: VideoItem?, onDismiss: () -> Un
             val colors = LocalLuckyColors.current
             val extension = remember(item.name) { VideoFiles.extensionOf(item.name) }
             val base = remember(item.name) { VideoFiles.baseNameOf(item.name) }
-            var field by remember(item.uri) { mutableStateOf(TextFieldValue(base, TextRange(0, base.length))) }
-            val cleaned = VideoFiles.cleanName(field.text)
+            val field = remember(item.uri) { TextFieldState(base, TextRange(0, base.length)) }
+            val cleaned = VideoFiles.cleanName(field.text.toString())
             val valid = cleaned.isNotEmpty() && cleaned != base
             val focus = remember { FocusRequester() }
             LaunchedEffect(item.uri) {
                 delay(150)
-                runCatching { focus.requestFocus() }
+                focus.requestFocus()
             }
             val submit: () -> Unit = { if (valid) onConfirm(cleaned + extension) }
             DialogCard(
@@ -500,13 +516,12 @@ private fun RenameDialog(visible: Boolean, item: VideoItem?, onDismiss: () -> Un
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     BasicTextField(
-                        value = field,
-                        onValueChange = { field = it },
-                        singleLine = true,
+                        state = field,
+                        lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
                         cursorBrush = SolidColor(colors.primary),
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { submit() }),
+                        onKeyboardAction = KeyboardActionHandler { submit() },
                         modifier = Modifier
                             .weight(1f)
                             .focusRequester(focus)
@@ -604,7 +619,8 @@ private fun PropertiesDialog(visible: Boolean, item: VideoItem?, onDismiss: () -
 private fun MediaDetails(media: MediaInfo) {
     val context = LocalContext.current
     InfoRow(stringResource(R.string.video_info_format), media.containerLong ?: media.container.uppercase(Locale.ROOT))
-    media.bitRate?.takeIf { it > 0L }?.let { InfoRow(stringResource(R.string.video_info_bitrate), formatBitRate(context, it)) }
+    media.overallBitRate()?.let { InfoRow(stringResource(R.string.video_info_overall_bitrate), formatBitRate(context, it)) }
+    if (media.chapters > 0) InfoRow(stringResource(R.string.video_info_chapters), media.chapters.toString())
     val visible = media.streams.filter { !it.isCoverArt && it.kind in DetailKinds }
     DetailKinds.forEach { kind ->
         val group = visible.filter { it.kind == kind }
@@ -612,7 +628,7 @@ private fun MediaDetails(media: MediaInfo) {
             val heading = streamKindLabel(context, kind, false).let { label ->
                 if (group.size > 1) "$label · ${stringResource(R.string.track_number, index + 1)}" else label
             }
-            StreamDetails(heading, stream)
+            StreamDetails(heading, media, stream)
         }
     }
 }
@@ -620,7 +636,7 @@ private fun MediaDetails(media: MediaInfo) {
 private val DetailKinds = listOf(StreamKind.VIDEO, StreamKind.AUDIO, StreamKind.SUBTITLE)
 
 @Composable
-private fun StreamDetails(heading: String, stream: StreamInfo) {
+private fun StreamDetails(heading: String, media: MediaInfo, stream: StreamInfo) {
     val context = LocalContext.current
     val colors = LocalLuckyColors.current
     Text(
@@ -638,8 +654,16 @@ private fun StreamDetails(heading: String, stream: StreamInfo) {
             InfoRow(stringResource(R.string.label_resolution), stringResource(R.string.value_resolution, video.width, video.height))
         }
         video.frameRate?.takeIf { it > 0.0 }?.let { InfoRow(stringResource(R.string.label_frame_rate), formatFrameRate(context, it)) }
-        hdrLabel(context, video)?.let { InfoRow(stringResource(R.string.stats_hdr_format), it) }
+        formatStreamBitRate(context, media, stream)?.let { InfoRow(stringResource(R.string.video_info_bitrate), it) }
+        video.pixelFormat?.let { InfoRow(stringResource(R.string.label_pixel_format), it) }
         video.bitDepth?.takeIf { it > 0 }?.let { InfoRow(stringResource(R.string.video_info_bit_depth), stringResource(R.string.value_bit_depth, it)) }
+        hdrLabel(context, video)?.let { InfoRow(stringResource(R.string.stats_hdr_format), it) }
+        video.colorSpace?.let { InfoRow(stringResource(R.string.video_info_color_space), it) }
+        video.colorPrimaries?.let { InfoRow(stringResource(R.string.video_info_color_primaries), it) }
+        video.colorTransfer?.let { InfoRow(stringResource(R.string.video_info_color_transfer), it) }
+        video.colorRange?.let { InfoRow(stringResource(R.string.video_info_color_range), it) }
+        if (video.rotation != 0) InfoRow(stringResource(R.string.video_info_rotation), stringResource(R.string.value_rotation_degrees, video.rotation))
+        if (video.interlaced) InfoRow(stringResource(R.string.video_info_scan_type), stringResource(R.string.value_scan_interlaced))
     }
     stream.audio?.let { audio ->
         if (audio.channels > 0) {
@@ -647,11 +671,17 @@ private fun StreamDetails(heading: String, stream: StreamInfo) {
             InfoRow(stringResource(R.string.video_info_channels), audio.channelLayout?.let { "$channels · $it" } ?: channels)
         }
         if (audio.sampleRate > 0) InfoRow(stringResource(R.string.video_info_sample_rate), formatSampleRate(context, audio.sampleRate))
+        audio.sampleFormat?.let { InfoRow(stringResource(R.string.video_info_sample_format), it) }
+        formatStreamBitRate(context, media, stream)?.let { InfoRow(stringResource(R.string.video_info_bitrate), it) }
     }
     stream.language?.takeIf { it.isNotBlank() && !it.equals("und", ignoreCase = true) }?.let {
         InfoRow(stringResource(R.string.video_info_language), languageDisplayName(it))
     }
-    stream.bitRate?.takeIf { it > 0L }?.let { InfoRow(stringResource(R.string.video_info_bitrate), formatBitRate(context, it)) }
+    val flags = listOfNotNull(
+        stringResource(R.string.badge_default).takeIf { stream.isDefault },
+        stringResource(R.string.badge_forced).takeIf { stream.isForced }
+    )
+    if (flags.isNotEmpty()) InfoRow(stringResource(R.string.video_info_track_flags), flags.joinToString(" · "))
 }
 
 @Composable

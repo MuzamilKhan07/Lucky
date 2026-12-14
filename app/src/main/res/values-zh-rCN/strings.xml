@@ -32,6 +32,64 @@
     <string name="custom_theme_slot_status_bar">状态栏</string>
     <string name="custom_theme_slot_surface">顶栏与面板</string>
     <string name="custom_theme_slot_surface_variant">标签胶囊与输入框</string>
+    <string name="custom_themes_title">自定义主题</string>
+    <string name="custom_themes_row_summary">为浅色和深色模式配置专属配色</string>
+    <string name="custom_themes_row_active">正在使用：%1$s</string>
+    <string name="custom_themes_intro">为浅色和深色模式分别设置你喜欢的配色。点按主题即可使用，也可以进入编辑，逐项微调每种颜色。</string>
+    <string name="custom_themes_list_title">我的主题</string>
+    <string name="custom_theme_create">创建主题</string>
+    <string name="custom_theme_create_hint">从当前配色开始</string>
+    <string name="custom_theme_empty_title">还没有自定义主题</string>
+    <string name="custom_theme_empty_message">创建一个主题，为媒体库、播放器、菜单和对话框选择你自己的颜色。</string>
+    <string name="custom_theme_active">使用中</string>
+    <string name="custom_theme_tap_to_apply">点按即可使用</string>
+    <string name="custom_theme_edit">编辑</string>
+    <string name="custom_theme_duplicate">复制</string>
+    <string name="custom_theme_delete">删除</string>
+    <string name="custom_theme_more">更多选项</string>
+    <string name="custom_theme_copy_name">%1$s（副本）</string>
+    <string name="custom_theme_default_name">我的主题 %1$d</string>
+    <string name="custom_theme_delete_title">删除此主题？</string>
+    <string name="custom_theme_delete_message">“%1$s”将被永久删除。</string>
+    <string name="custom_theme_discard_title">放弃修改？</string>
+    <string name="custom_theme_discard_message">这个主题的修改还没有保存。</string>
+    <string name="custom_theme_discard_action">放弃</string>
+    <string name="custom_theme_editor_new_title">新建主题</string>
+    <string name="custom_theme_editor_edit_title">编辑主题</string>
+    <string name="custom_theme_name_label">主题名称</string>
+    <string name="custom_theme_name_required">请为主题起个名字。</string>
+    <string name="custom_theme_name_duplicate">已经有同名的主题了。</string>
+    <string name="custom_theme_description_label">描述（选填）</string>
+    <string name="custom_theme_tab_colors">颜色</string>
+    <string name="custom_theme_tab_preview">预览</string>
+    <string name="custom_theme_reset">撤销修改</string>
+    <string name="custom_theme_save">保存</string>
+    <string name="custom_theme_color_restore">恢复原色</string>
+    <string name="custom_theme_palette_hint">浅色和深色各有独立的配色。在上方切换模式即可编辑另一套。</string>
+    <string name="color_hex_label">十六进制色值</string>
+    <string name="color_hue">色相</string>
+    <string name="color_saturation">饱和度</string>
+    <string name="color_brightness">亮度</string>
+    <string name="color_apply">应用</string>
+    <string name="custom_theme_preview_title">实时预览</string>
+    <string name="custom_theme_preview_subtitle">用你正在编辑的颜色渲染的 Lucky 真实界面。</string>
+    <string name="custom_theme_preview_screen_player">播放器</string>
+    <string name="custom_theme_preview_screen_menu">视频菜单</string>
+    <string name="custom_theme_preview_screen_dialog">对话框</string>
+    <string name="custom_theme_preview_screen_error">错误</string>
+    <string name="custom_theme_preview_video_second">山间公路之旅</string>
+    <string name="custom_theme_preview_video_third">城市灯火延时摄影</string>
+    <string name="custom_theme_contrast_title">可读性</string>
+    <string name="custom_theme_contrast_subtitle">文字的对比度至少达到 4.5:1，才能清晰易读。</string>
+    <string name="custom_theme_contrast_text_background">背景上的文字</string>
+    <string name="custom_theme_contrast_secondary_background">背景上的次要文字</string>
+    <string name="custom_theme_contrast_text_card">卡片上的文字</string>
+    <string name="custom_theme_contrast_on_primary">强调色上的文字</string>
+    <string name="custom_theme_contrast_button">按钮文字</string>
+    <string name="custom_theme_contrast_popup">菜单和对话框文字</string>
+    <string name="custom_theme_contrast_error">错误提示文字</string>
+    <string name="custom_theme_contrast_good">良好</string>
+    <string name="custom_theme_contrast_low">对比度偏低</string>
     <string name="engine_section_title">引擎</string>
     <string name="engine_label_version">Lucky 引擎</string>
     <string name="engine_label_abi">架构</string>
@@ -292,6 +350,19 @@
     <string name="settings_section_language">语言设置</string>
     <string name="settings_language">应用语言</string>
     <string name="settings_language_system">跟随系统</string>
+    <string name="settings_section_launcher_icon">应用图标</string>
+    <string name="settings_launcher_icon_note">桌面启动器可能需要几秒钟才会显示新图标。部分启动器还会从主屏幕移除旧的快捷方式，你可能需要重新添加。</string>
+    <string name="launcher_icon_classic">经典</string>
+    <string name="launcher_icon_daylight">日光</string>
+    <string name="launcher_icon_violet">紫罗兰</string>
+    <string name="launcher_icon_ocean">海洋</string>
+    <string name="launcher_icon_forest">森林</string>
+    <string name="launcher_icon_sunset">日落</string>
+    <string name="launcher_icon_rose">玫瑰</string>
+    <string name="launcher_icon_midnight">午夜</string>
+    <string name="launcher_icon_noir">纯黑</string>
+    <string name="launcher_icon_christmas">圣诞</string>
+    <string name="launcher_icon_doomsday">末日审判</string>
     <string name="settings_section_system_bars">系统栏</string>
     <string name="settings_hide_status_bar">隐藏状态栏</string>
     <string name="settings_hide_status_bar_summary">从顶部向下滑动即可临时显示</string>
@@ -371,6 +442,12 @@
     <string name="settings_about_lib_glow_usage">使用 OpenGL ES 绘制视频。</string>
     <string name="settings_about_lib_compose_usage">整个界面，从媒体库到播放器。</string>
     <string name="settings_link_failed">未找到可打开此链接的应用</string>
+    <string name="settings_support_title">支持 Lucky</string>
+    <string name="settings_support_summary">助力 Lucky 永久免费。欢迎向 Lucky 的开发者捐赠。</string>
+    <string name="settings_support_heading">助力 Lucky 永久免费</string>
+    <string name="settings_support_text">Lucky 是一个独立的开源项目，由一位开发者独自打造。他相信每个人都应该拥有一款没有广告、没有付费墙、没有功能限制的好用视频播放器。\n\n你的捐赠将用于持续开发、日常维护和后续改进。每一份心意，无论多少，都意义重大。\n\nLucky 将永远免费。感谢你的陪伴与支持。</string>
+    <string name="settings_support_section_donate">捐赠</string>
+    <string name="settings_support_instapay_summary">仅限菲律宾</string>
     <string name="player_aspect_auto">自动</string>
     <string name="player_button_aspect">视频尺寸</string>
     <string name="player_button_lock">锁定屏幕</string>
@@ -398,8 +475,6 @@
     <string name="player_screenshot_permission">保存截图需要存储权限</string>
     <string name="player_button_rotate">旋转屏幕</string>
     <string name="player_button_speed">倍速</string>
-    <string name="player_double_tap_play_pause">播放或暂停</string>
-    <string name="player_double_tap_seek">快退与快进</string>
     <string name="player_fit_fill">裁剪填充</string>
     <string name="player_fit_fit">适应屏幕</string>
     <string name="player_fit_original">原始尺寸</string>
@@ -474,10 +549,59 @@
     <string name="settings_player_controls_timeout">自动隐藏控件的时间</string>
     <string name="settings_player_default_fit">默认视频尺寸</string>
     <string name="settings_player_display">显示</string>
-    <string name="settings_player_double_tap_action">双击</string>
-    <string name="settings_player_double_tap_hint">快进快退时，请双击屏幕左侧或右侧；双击中间则播放或暂停。</string>
-    <string name="settings_player_gestures">手势</string>
     <string name="settings_player_gestures_note">滑动手势不会从屏幕最顶部或最底部边缘开始，因此不会与系统手势冲突。</string>
+    <string name="settings_player_gestures_page">手势与按键</string>
+    <string name="settings_player_gestures_page_summary">点按、滑动、音量键和键盘</string>
+    <string name="gestures_section_touch">点按与长按</string>
+    <string name="gestures_section_touch_note">快进快退的幅度在“播放”中设置。双指轻点需要快速且手指不移动，这样捏合缩放才能正常使用。</string>
+    <string name="gestures_section_swipes">滑动与缩放</string>
+    <string name="gestures_section_volume_keys">音量键</string>
+    <string name="gestures_section_volume_keys_note">更改后，观看时将不再显示系统音量面板。</string>
+    <string name="gestures_section_keyboard">键盘</string>
+    <string name="gestures_section_keyboard_note">在已连接的键盘上按下按键即可执行对应操作。每个按键只能执行一项操作。</string>
+    <string name="control_double_tap_left">左侧双击</string>
+    <string name="control_double_tap_center">中间双击</string>
+    <string name="control_double_tap_right">右侧双击</string>
+    <string name="control_long_press">长按</string>
+    <string name="control_two_finger_tap">双指轻点</string>
+    <string name="control_volume_up_key">音量加键</string>
+    <string name="control_volume_down_key">音量减键</string>
+    <string name="keys_add">添加按键</string>
+    <string name="keys_reset">恢复默认按键</string>
+    <string name="keys_remove">移除按键</string>
+    <string name="keys_empty">尚未设置按键。添加按键后即可用键盘控制播放器。</string>
+    <string name="keys_capture_hint">请按下要使用的按键。</string>
+    <string name="keys_capture_waiting">等待按键…</string>
+    <string name="keys_conflict">此按键已用于“%1$s”。在此选择其他操作会将其替换。</string>
+    <string name="key_space">空格键</string>
+    <string name="action_none">不执行任何操作</string>
+    <string name="action_play_pause">播放或暂停</string>
+    <string name="action_seek_back">快退</string>
+    <string name="action_seek_forward">快进</string>
+    <string name="action_seek_back_5">快退 5 秒</string>
+    <string name="action_seek_forward_5">快进 5 秒</string>
+    <string name="action_seek_back_30">快退 30 秒</string>
+    <string name="action_seek_forward_30">快进 30 秒</string>
+    <string name="action_previous">上一个视频</string>
+    <string name="action_next">下一个视频</string>
+    <string name="action_speed_down">减速</string>
+    <string name="action_speed_up">加速</string>
+    <string name="action_hold_speed">按住加速</string>
+    <string name="action_screenshot">截图</string>
+    <string name="action_cycle_subtitles">切换字幕</string>
+    <string name="action_cycle_audio">切换音轨</string>
+    <string name="action_toggle_fit">切换画面适配方式</string>
+    <string name="action_toggle_lock">锁定或解锁控件</string>
+    <string name="action_mute">静音或取消静音</string>
+    <string name="action_quick_settings">打开快速设置</string>
+    <string name="action_frame_back">上一帧</string>
+    <string name="action_frame_forward">下一帧</string>
+    <string name="action_ab_loop">设置 A-B 循环</string>
+    <string name="action_volume_down">调低音量</string>
+    <string name="action_volume_up">调高音量</string>
+    <string name="player_hint_subtitles_off">字幕已关闭</string>
+    <string name="player_hint_subtitles_track">字幕：%1$s</string>
+    <string name="player_hint_audio_track">音频：%1$s</string>
     <string name="settings_player_hold_speed">长按加速</string>
     <string name="settings_player_hold_speed_hint">在视频上任意位置长按即可加速播放，松手后恢复。</string>
     <string name="settings_player_left_side">在左侧上下滑动</string>
@@ -500,6 +624,20 @@
     <string name="settings_player_show_remaining">显示剩余时间</string>
     <string name="settings_player_show_remaining_summary">显示剩余时间，而不是总时长</string>
     <string name="settings_player_subtitle_bold">粗体文字</string>
+    <string name="settings_player_subtitle_font">字体</string>
+    <string name="settings_player_subtitle_font_default">默认</string>
+    <string name="settings_player_subtitle_font_unavailable">开启 libass 并使用自定义字幕样式后可用</string>
+    <string name="settings_player_subtitle_font_hint">字体仅作用于由 libass 渲染的文本字幕。导入的字体只保存在此设备上。</string>
+    <string name="settings_player_subtitle_font_import">导入字体</string>
+    <string name="settings_player_subtitle_font_remove">移除%1$s</string>
+    <string name="settings_player_subtitle_font_added">已添加字体</string>
+    <string name="settings_player_subtitle_font_too_large">该字体超过 20 MB，请选择更小的文件</string>
+    <string name="settings_player_subtitle_font_too_many">最多可保存 20 个字体，请先移除一个再试</string>
+    <string name="settings_player_subtitle_font_unreadable">无法读取该字体，请选择 .ttf、.otf 或 .ttc 文件</string>
+    <string name="settings_player_subtitle_edge_strength">描边与投影粗细</string>
+    <string name="settings_player_subtitle_box_color">底框颜色</string>
+    <string name="settings_player_subtitle_box_opacity">底框不透明度</string>
+    <string name="settings_player_subtitle_line_spacing">行距</string>
     <string name="settings_player_subtitle_color">文字颜色</string>
     <string name="settings_player_subtitle_edge">文字样式</string>
     <string name="settings_player_subtitle_libass">使用 libass 渲染文本字幕</string>
@@ -516,6 +654,10 @@
     <string name="settings_player_swipe_seek">滑动快进快退</string>
     <string name="settings_player_swipe_seek_summary">左右滑动即可在视频中前后跳转</string>
     <string name="settings_player_swipe_volume">音量</string>
+    <string name="subtitle_box_black">黑色</string>
+    <string name="subtitle_box_gray">灰色</string>
+    <string name="subtitle_box_navy">藏青色</string>
+    <string name="subtitle_box_wine">酒红色</string>
     <string name="subtitle_color_cyan">青色</string>
     <string name="subtitle_color_green">绿色</string>
     <string name="subtitle_color_pink">粉色</string>
@@ -1014,6 +1156,19 @@
     <string name="video_info_language">语言</string>
     <string name="video_info_bit_depth">位深</string>
     <string name="value_bit_depth">%1$d 位</string>
+    <string name="video_info_overall_bitrate">总码率</string>
+    <string name="video_info_chapters">章节</string>
+    <string name="video_info_color_space">色彩空间</string>
+    <string name="video_info_color_primaries">色彩原色</string>
+    <string name="video_info_color_transfer">传输特性</string>
+    <string name="video_info_color_range">色彩范围</string>
+    <string name="video_info_rotation">旋转</string>
+    <string name="video_info_scan_type">扫描方式</string>
+    <string name="value_scan_interlaced">隔行扫描</string>
+    <string name="video_info_sample_format">采样格式</string>
+    <string name="video_info_track_flags">标记</string>
+    <string name="stats_video_bitrate">视频码率</string>
+    <string name="stats_audio_bitrate">音频码率</string>
     <string name="video_info_reading">正在读取文件信息…</string>
     <string name="video_info_unreadable">Lucky 无法从此文件读取更多信息。</string>
     <string name="library_stream_button">打开网络串流</string>
@@ -1033,4 +1188,122 @@
     <string name="stream_recent_remove">从最近记录中移除</string>
     <string name="stream_play">播放</string>
     <string name="stream_error_message">无法连接到此串流。请检查链接和网络连接，然后重试。</string>
+    <string name="settings_search_hint">搜索设置</string>
+    <string name="settings_search_empty">没有匹配的设置</string>
+    <string name="settings_search_empty_hint">试试更短的词，或换个说法</string>
+    <string name="settings_search_closest">没有完全匹配的结果，以下是最接近的设置</string>
+    <plurals name="settings_search_results">
+        <item quantity="other">%1$d 条结果</item>
+    </plurals>
+    <string name="settings_profiles_page">配置方案</string>
+    <string name="settings_profiles_summary">在已保存的播放设置组合之间切换</string>
+    <string name="profiles_intro">配置方案会保存您勾选的每项设置的当前值。之后想修改时，可在播放视频时调整，然后在播放器设置中点按“更新配置方案”。</string>
+    <string name="profiles_create">创建配置方案</string>
+    <string name="profiles_count">已创建 %1$d / %2$d 个配置方案</string>
+    <string name="profiles_full">已创建 %1$d / %2$d 个配置方案。请先删除一个再创建</string>
+    <string name="profiles_empty_title">还没有配置方案</string>
+    <string name="profiles_empty_message">保存字幕样式、播放速度等设置，只需轻点一下即可切换。</string>
+    <string name="profiles_list_title">已保存的配置方案</string>
+    <string name="profile_default_badge">默认</string>
+    <string name="profile_editor_create_title">创建配置方案</string>
+    <string name="profile_editor_edit_title">编辑配置方案</string>
+    <string name="profile_name_label">名称</string>
+    <string name="profile_name_taken">已有同名配置方案</string>
+    <string name="profile_fields_label">要保存的设置</string>
+    <string name="profile_fields_note">硬件解码、渲染器和音频直通不会保存到配置方案中。</string>
+    <string name="profile_save">保存</string>
+    <string name="profile_field_brightness">亮度</string>
+    <string name="profile_field_subtitle_style">字幕样式</string>
+    <string name="profile_field_subtitle_layout">字幕大小和位置</string>
+    <string name="profile_action_edit">编辑配置方案</string>
+    <string name="profile_action_folders">文件夹</string>
+    <string name="profile_action_default">设为默认</string>
+    <string name="profile_action_default_off">取消默认</string>
+    <string name="profile_action_delete">删除配置方案</string>
+    <string name="profile_delete_title">删除此配置方案？</string>
+    <string name="profile_delete_message">“%1$s”将被删除，并从其文件夹中移除。您的其他设置不受影响。</string>
+    <string name="profile_folders_title">配置方案的文件夹</string>
+    <string name="profile_folders_header">所选文件夹中的视频将使用“%1$s”。子文件夹也会使用，除非它们有自己的配置方案。</string>
+    <string name="profile_folders_empty">您的媒体库中还没有文件夹。</string>
+    <string name="profile_folder_used_by">使用 %1$s</string>
+    <string name="library_menu_folder_profile">文件夹配置方案</string>
+    <string name="library_folder_profile_title">文件夹配置方案</string>
+    <string name="library_folder_profile_header">“%1$s”及其子文件夹中的视频将使用所选的配置方案。</string>
+    <string name="library_folder_profile_empty">您还没有配置方案。请先在设置中创建一个。</string>
+    <string name="library_folder_profile_none">无</string>
+    <string name="library_folder_profile_inherited">沿用上级文件夹的“%1$s”</string>
+    <string name="profile_section">配置方案</string>
+    <string name="profile_none">无</string>
+    <string name="profile_update">更新配置方案</string>
+    <string name="profile_updated">配置方案已更新</string>
+    <string name="profile_hint">对此配置方案中设置所做的更改会保留到您关闭播放器为止。点按“更新配置方案”可永久保留。</string>
+    <string name="settings_backup_section">备份</string>
+    <string name="settings_backup_note">将设置保存到文件，以便日后或在其他设备上恢复。媒体库文件夹、网络串流和观看历史不会包含在内。</string>
+    <string name="backup_export">导出设置</string>
+    <string name="backup_export_summary">将偏好设置、主题、配置方案和操控方式保存到文件</string>
+    <string name="backup_import">导入设置</string>
+    <string name="backup_import_summary">从 Lucky 设置文件恢复</string>
+    <string name="backup_exported">设置已导出</string>
+    <string name="backup_export_failed">无法保存文件。请选择其他位置后重试。</string>
+    <string name="backup_error_not_backup">这不是 Lucky 设置文件。</string>
+    <string name="backup_error_too_new">此文件由更新版本的 Lucky 创建。请更新应用后重试。</string>
+    <string name="backup_error_unreadable">无法读取此文件。</string>
+    <string name="backup_preview_title">导入设置</string>
+    <string name="backup_preview_intro">文件包含</string>
+    <string name="backup_mode_replace">替换</string>
+    <string name="backup_mode_replace_detail">使用文件中的设置、主题和配置方案，当前的会被移除。</string>
+    <string name="backup_mode_merge">合并</string>
+    <string name="backup_mode_merge_detail">保留当前设置，并添加文件中的主题和配置方案。重名项会加上编号。</string>
+    <string name="backup_missing_fonts">此设备上未安装以下字幕字体：%1$s。将改用默认字体。</string>
+    <string name="backup_import_action">导入</string>
+    <string name="backup_imported">设置已导入</string>
+    <plurals name="backup_count_settings">
+        <item quantity="other">%d 项设置</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="other">%d 个自定义主题</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="other">%d 个配置方案</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="other">设置已导入。因已达到 %2$d 个的上限，跳过了 %1$d 个配置方案。</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>深色, 暗色, 夜间, 黑色, amoled, oled, 浅色, 亮色, 主题, 外观, 模式</item>
+        <item>颜色, 色彩, 强调色, 调色板, 着色, 动态, monet, 壁纸, 表面</item>
+        <item>语言, 区域, 翻译, 地区</item>
+        <item>状态栏, 导航栏, 全屏, 沉浸, 隐藏, 系统栏</item>
+        <item>解码器, 解码, 硬件, 软件, mediacodec, 编解码器, 回退, gpu</item>
+        <item>渲染器, 渲染, opengl, vulkan, 图形, gpu</item>
+        <item>缩放, 放大, 缩小, 锐化, 分辨率, 滤镜, lanczos, bilinear, 振铃</item>
+        <item>流畅, 运动, 补帧, 插帧, fps, 帧率, 刷新率, 赫兹</item>
+        <item>hdr, hdr10, 杜比视界, 色调映射, sdr, 亮度, 色域, 广色域</item>
+        <item>校准, 校正, 伽马, 黑电平, 白电平, 屏幕, 显示</item>
+        <item>反交错, 去隔行, 隔行</item>
+        <item>音频, 声音, 均衡器, eq, 低音, 高音, 音量, 响度</item>
+        <item>夜间模式, 对白, 人声, 语音, 清晰度, 压缩, 动态范围</item>
+        <item>直通, 比特流, bitstream, dts, 杜比全景声, atmos, hdmi, 功放, spdif, 环绕声</item>
+        <item>声道, 立体声, 单声道, 平衡, 下混, 环绕</item>
+        <item>标准化, 归一化, 响度, replaygain, 电平</item>
+        <item>字幕, 副标题, cc, srt, ass, libass, 字体, 文字, 背景, 底框, 描边, 投影, 行距</item>
+        <item>手势, 滑动, 点按, 双击, 捏合, 缩放, 长按, 快进, 键盘, 快捷键, 按键, 音量键, 双指</item>
+        <item>控件, 按钮, 超时, 浮层, 时钟, 剩余, 快捷</item>
+        <item>方向, 旋转, 横屏, 竖屏, 自动旋转</item>
+        <item>适应, 比例, 宽高比, 裁剪, 拉伸, 填充, 缩放</item>
+        <item>画中画, pip, 后台, 悬浮, 小窗, 仅音频</item>
+        <item>重复, 循环, 自动播放, 下一个, 队列, 播放列表</item>
+        <item>历史, 观看记录, 继续, 续播, 进度, 清除, 记住</item>
+        <item>媒体库, 文件夹, 目录, 扫描, 缩略图, 网格, 视频, 存储</item>
+        <item>更新, 升级, 版本, 测试版, 更新日志, 发布</item>
+        <item>崩溃, 闪退, 日志, 错误, 报告, 反馈</item>
+        <item>关于, 许可证, 协议, discord, reddit, 社区, 致谢, 开源库</item>
+        <item>速度, 倍速, 快, 慢, 节奏</item>
+        <item>外观, 布局, 样式, 形状, 进度条, 拖动条, 光晕</item>
+        <item>自定义, 主题, 配色, 颜色, 调色板, 个性化, 十六进制, 取色器, 对比度</item>
+        <item>配置方案, 配置文件, 预设, 已保存的设置, 切换, 按文件夹, 默认方案</item>
+        <item>备份, 恢复, 导出, 导入, 迁移, 转移, 保存设置, 设置文件</item>
+        <item>图标, 应用图标, 标志, 主屏幕, 快捷方式, 启动器, 外观</item>
+        <item>支持, 捐赠, 捐款, 赞助, 打赏, 咖啡, 请我喝咖啡, 贡献</item>
+    </string-array>
 </resources>

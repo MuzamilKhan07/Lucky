@@ -1,0 +1,7 @@
+• Búsqueda en los ajustes que resalta lo que encuentras
+• Temas personalizados con vista previa en vivo
+• Perfiles que guardan ajustes de reproducción, por carpeta o como predeterminado
+• Gestos, teclas de volumen y atajos de teclado reasignables
+• Fuentes de subtítulos, color del recuadro e interlineado
+• Copia de seguridad y restauración de ajustes, y once íconos de la app
+• Botones de anterior y siguiente en imagen en imagen, y datos completos del video también en transmisiones

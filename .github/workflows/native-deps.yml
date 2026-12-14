@@ -1,0 +1,26 @@
+name: Check native dependencies
+
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Check for native dependency updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/update-native-deps.sh

@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -117,12 +118,10 @@ object LibraryStore {
                     scheduleRefresh(context)
                 }
             }
-            runCatching {
-                context.contentResolver.registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, created)
-                observer = created
-            }
+            context.contentResolver.registerContentObserver(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, created)
+            observer = created
         } else if (!wanted && current != null) {
-            runCatching { context.contentResolver.unregisterContentObserver(current) }
+            context.contentResolver.unregisterContentObserver(current)
             observer = null
             refreshJob?.cancel()
         }
@@ -274,6 +273,8 @@ object LibraryStore {
                 target.writeText(array.toString())
                 temp.delete()
             }
+        }.onFailure {
+            Log.w("LibraryStore", "Could not write the video cache", it)
         }
     }
 }

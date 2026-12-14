@@ -768,13 +768,13 @@ private fun LibraryPage(metrics: PageMetrics) {
                         metrics = metrics,
                         folders = LibraryStore.folders,
                         volumes = volumes,
-                        onBrowse = { runCatching { treeLauncher.launch(null) } },
+                        onBrowse = { treeLauncher.launch(null) },
                         onVolume = { volume ->
                             val intent = volume.intent
                             if (intent != null) {
-                                runCatching { volumeLauncher.launch(intent) }.onFailure { runCatching { treeLauncher.launch(null) } }
+                                runCatching { volumeLauncher.launch(intent) }.onFailure { treeLauncher.launch(null) }
                             } else {
-                                runCatching { treeLauncher.launch(null) }
+                                treeLauncher.launch(null)
                             }
                         },
                         onRemove = { folder ->

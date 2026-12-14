@@ -88,11 +88,9 @@ internal fun rememberBatteryStatus(context: Context, active: Boolean): BatterySt
                 addAction(Intent.ACTION_POWER_DISCONNECTED)
                 addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
             }
-            val sticky = runCatching {
-                ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
-            }.getOrNull()
+            val sticky = ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
             status = readBattery(context, sticky)
-            onDispose { runCatching { context.unregisterReceiver(receiver) } }
+            onDispose { context.unregisterReceiver(receiver) }
         } else {
             onDispose { }
         }

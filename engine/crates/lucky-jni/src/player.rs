@@ -16,6 +16,8 @@ use lucky_render::{AutoPresenter, NativeWindow, RendererPreference};
 
 type AndroidPlayer = Player<NativeWindow>;
 
+const MAX_USER_FONT_BYTES: usize = 32 * 1024 * 1024;
+
 fn with_player<T: Default>(handle: jlong, action: impl FnOnce(&AndroidPlayer) -> T) -> T {
     if handle == 0 {
         return T::default();
@@ -314,6 +316,22 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerSta
         .with_env(|env| -> jni::errors::Result<_> {
             let json = with_player(handle, |player| serde_json::to_string(&player.status()).unwrap_or_default());
             env.new_string(if json.is_empty() { "{}".to_string() } else { json })
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerMedia<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+    handle: jlong,
+) -> JString<'caller> {
+    unowned_env
+        .with_env(|env| -> jni::errors::Result<_> {
+            let json = with_player(handle, |player| {
+                player.media().and_then(|media| serde_json::to_string(&media).ok()).unwrap_or_default()
+            });
+            env.new_string(json)
         })
         .resolve::<ThrowRuntimeExAndDefault>()
 }
@@ -784,6 +802,7 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerSet
     shadow: jfloat,
     margin: jfloat,
     boxed: jboolean,
+    line_spacing: jfloat,
 ) {
     unowned_env
         .with_env(|env| -> jni::errors::Result<_> {
@@ -797,6 +816,7 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerSet
                 shadow: shadow as f64,
                 margin: margin as f64,
                 boxed,
+                line_spacing: line_spacing as f64,
                 ..SubtitleStyle::default()
             };
             if !font.as_raw().is_null() {
@@ -804,6 +824,33 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerSet
             }
             with_player(handle, |player| player.set_subtitle_style(style));
             Ok(())
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerAddSubtitleFont<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+    handle: jlong,
+    name: JString<'caller>,
+    path: JString<'caller>,
+) -> jboolean {
+    unowned_env
+        .with_env(|env| -> jni::errors::Result<_> {
+            if name.as_raw().is_null() || path.as_raw().is_null() {
+                return Ok(false);
+            }
+            let name = name.try_to_string(env)?;
+            let path = path.try_to_string(env)?;
+            let Ok(data) = std::fs::read(&path) else {
+                return Ok(false);
+            };
+            if data.is_empty() || data.len() > MAX_USER_FONT_BYTES {
+                return Ok(false);
+            }
+            with_player(handle, |player| player.add_subtitle_font(name, data));
+            Ok(true)
         })
         .resolve::<ThrowRuntimeExAndDefault>()
 }

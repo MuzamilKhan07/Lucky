@@ -35,14 +35,12 @@ fun rememberVideoAccessRequest(onResult: (VideoAccessLevel) -> Unit = {}): Video
     val currentlyBlocked = blocked && LibraryStore.access == VideoAccessLevel.NONE
     return VideoAccessRequest(currentlyBlocked) {
         if (currentlyBlocked) {
-            runCatching {
-                context.startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                )
-            }
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
         } else {
-            runCatching { launcher.launch(VideoAccess.permissions) }
+            launcher.launch(VideoAccess.permissions)
         }
     }
 }

@@ -59,11 +59,14 @@ import androidx.compose.material3.Surface as MaterialSurface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -85,19 +88,26 @@ import com.jhaiian.lucky.engine.AudioOutputKind
 import com.jhaiian.lucky.engine.DisplayOutput
 import com.jhaiian.lucky.engine.Downscaler
 import com.jhaiian.lucky.engine.MotionQuality
+import com.jhaiian.lucky.engine.MediaInfo
 import com.jhaiian.lucky.engine.PlaybackState
 import com.jhaiian.lucky.engine.PlayerStatus
 import com.jhaiian.lucky.engine.RendererPreference
 import com.jhaiian.lucky.engine.ScaleFilter
+import com.jhaiian.lucky.engine.StreamKind
 import com.jhaiian.lucky.engine.Upscaler
 import com.jhaiian.lucky.ui.findActivity
+import com.jhaiian.lucky.ui.home.formatBitRate
 import com.jhaiian.lucky.ui.home.formatDuration
 import com.jhaiian.lucky.ui.home.formatSampleRate
+import com.jhaiian.lucky.ui.home.formatSize
+import com.jhaiian.lucky.ui.home.formatStreamBitRate
+import com.jhaiian.lucky.ui.home.overallBitRate
 import com.jhaiian.lucky.ui.settings.downscalerLabel
 import com.jhaiian.lucky.ui.settings.motionQualityLabel
 import com.jhaiian.lucky.ui.settings.scaleFilterLabel
 import com.jhaiian.lucky.ui.settings.upscalerLabel
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
+import kotlinx.coroutines.flow.drop
 
 internal fun seekIcons(stepMs: Long): Pair<ImageVector, ImageVector> = when (stepMs) {
     5_000L -> Icons.Rounded.Replay5 to Icons.Rounded.Forward5
@@ -556,6 +566,7 @@ internal fun PlayerChip(label: String, selected: Boolean, onClick: () -> Unit) {
 @Composable
 internal fun StatsPanel(
     status: PlayerStatus,
+    media: MediaInfo?,
     speed: Float,
     upscaler: Upscaler,
     downscaler: Downscaler,
@@ -563,10 +574,18 @@ internal fun StatsPanel(
     onDecoderChange: (Boolean) -> Unit,
     renderer: RendererPreference,
     onRendererChange: (RendererPreference) -> Unit,
+    onScroll: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val colors = LocalLuckyColors.current
     val context = LocalContext.current
+    val scrollState = rememberScrollState()
+    val currentOnScroll by rememberUpdatedState(onScroll)
+    LaunchedEffect(scrollState) {
+        snapshotFlow { scrollState.value }
+            .drop(1)
+            .collect { currentOnScroll() }
+    }
     val decoderKind = when (status.decoderKind) {
         "hardware" -> stringResource(R.string.decoder_hardware)
         "software" -> stringResource(R.string.decoder_software)
@@ -579,10 +598,10 @@ internal fun StatsPanel(
     ) {
         Column(
             Modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(14.dp)
         ) {
-            val decoder = listOfNotNull(status.videoDecoder, decoderKind).joinToString(" · ")
+            val decoder =listOfNotNull(status.videoDecoder, decoderKind).joinToString(" · ")
             if (decoder.isNotEmpty()) StatRow(stringResource(R.string.stats_decoder), decoder)
             if (status.hasVideo && status.deinterlaced) {
                 StatRow(stringResource(R.string.settings_deinterlace), stringResource(R.string.stats_deinterlace_active))
@@ -624,7 +643,26 @@ internal fun StatsPanel(
             } else if (status.smoothBlending) {
                 StatRow(stringResource(R.string.settings_smooth_motion), stringResource(R.string.stats_smooth_active))
             }
+            if (media != null) {
+                StatRow(stringResource(R.string.video_info_format), media.containerLong ?: media.container.uppercase(java.util.Locale.ROOT))
+                media.sizeBytes?.takeIf { it > 0L }?.let { StatRow(stringResource(R.string.video_info_size), formatSize(context, it)) }
+                media.overallBitRate()?.let { StatRow(stringResource(R.string.video_info_overall_bitrate), formatBitRate(context, it)) }
+                val streams = media.streams.filter { !it.isCoverArt }
+                streams.firstOrNull { it.kind == StreamKind.VIDEO }?.let { stream ->
+                    formatStreamBitRate(context, media, stream)?.let { StatRow(stringResource(R.string.stats_video_bitrate), it) }
+                }
+                streams.firstOrNull { it.kind == StreamKind.AUDIO }?.let { stream ->
+                    formatStreamBitRate(context, media, stream)?.let { StatRow(stringResource(R.string.stats_audio_bitrate), it) }
+                }
+            }
             status.pixelFormat?.let { StatRow(stringResource(R.string.label_pixel_format), it) }
+            media?.streams?.firstOrNull { it.kind == StreamKind.VIDEO && !it.isCoverArt }?.video?.let { video ->
+                video.bitDepth?.takeIf { it > 0 }?.let { StatRow(stringResource(R.string.video_info_bit_depth), stringResource(R.string.value_bit_depth, it)) }
+                video.colorSpace?.let { StatRow(stringResource(R.string.video_info_color_space), it) }
+                video.colorPrimaries?.let { StatRow(stringResource(R.string.video_info_color_primaries), it) }
+                video.colorTransfer?.let { StatRow(stringResource(R.string.video_info_color_transfer), it) }
+                video.colorRange?.let { StatRow(stringResource(R.string.video_info_color_range), it) }
+            }
             if (status.hasVideo) {
                 val dolbyVision = DolbyVision.parse(status.hdrFormat)
                 val hdrName = when {

@@ -23,7 +23,7 @@ object LuckyEngine {
 
     fun probe(detachedFd: Int): ProbeResult {
         if (!isAvailable) {
-            runCatching { ParcelFileDescriptor.adoptFd(detachedFd).close() }
+            ParcelFileDescriptor.adoptFd(detachedFd).close()
             return ProbeResult.Failure(null)
         }
         return runCatching {
@@ -39,7 +39,7 @@ object LuckyEngine {
 
     internal fun createPlayer(detachedFd: Int, sink: AudioSink?, preferHardware: Boolean, renderer: Int, autoplay: Boolean, preload: Boolean): Long {
         if (!isAvailable) {
-            runCatching { ParcelFileDescriptor.adoptFd(detachedFd).close() }
+            ParcelFileDescriptor.adoptFd(detachedFd).close()
             return 0L
         }
         return nativePlayerCreate(detachedFd, sink, preferHardware, renderer, autoplay, preload)
@@ -63,7 +63,7 @@ object LuckyEngine {
 
     internal fun createThumbnailer(detachedFd: Int): Long {
         if (!isAvailable) {
-            runCatching { ParcelFileDescriptor.adoptFd(detachedFd).close() }
+            ParcelFileDescriptor.adoptFd(detachedFd).close()
             return 0L
         }
         return nativeThumbnailerCreate(detachedFd)
@@ -97,6 +97,8 @@ object LuckyEngine {
     internal fun redraw(handle: Long) = nativePlayerRedraw(handle)
 
     internal fun status(handle: Long): String = nativePlayerStatus(handle)
+
+    internal fun media(handle: Long): String = nativePlayerMedia(handle)
 
     internal fun release(handle: Long) = nativePlayerRelease(handle)
 
@@ -191,8 +193,11 @@ object LuckyEngine {
         outlineWidth: Float,
         shadow: Float,
         margin: Float,
-        boxed: Boolean
-    ) = nativePlayerSetSubtitleStyle(handle, font, size, primary, outline, back, bold, outlineWidth, shadow, margin, boxed)
+        boxed: Boolean,
+        lineSpacing: Float
+    ) = nativePlayerSetSubtitleStyle(handle, font, size, primary, outline, back, bold, outlineWidth, shadow, margin, boxed, lineSpacing)
+
+    internal fun addSubtitleFont(handle: Long, name: String, path: String): Boolean = nativePlayerAddSubtitleFont(handle, name, path)
 
     internal fun setTextSubtitles(handle: Long, libass: Boolean) = nativePlayerSetTextSubtitles(handle, libass)
 
@@ -254,6 +259,9 @@ object LuckyEngine {
 
     @JvmStatic
     private external fun nativePlayerStatus(handle: Long): String
+
+    @JvmStatic
+    private external fun nativePlayerMedia(handle: Long): String
 
     @JvmStatic
     private external fun nativePlayerRelease(handle: Long)
@@ -372,8 +380,12 @@ object LuckyEngine {
         outlineWidth: Float,
         shadow: Float,
         margin: Float,
-        boxed: Boolean
+        boxed: Boolean,
+        lineSpacing: Float
     )
+
+    @JvmStatic
+    private external fun nativePlayerAddSubtitleFont(handle: Long, name: String, path: String): Boolean
 
     @JvmStatic
     private external fun nativePlayerSetTextSubtitles(handle: Long, libass: Boolean)

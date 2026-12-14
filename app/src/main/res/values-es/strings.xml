@@ -31,6 +31,64 @@
     <string name="custom_theme_slot_status_bar">Barra de estado</string>
     <string name="custom_theme_slot_surface">Barras superiores y paneles</string>
     <string name="custom_theme_slot_surface_variant">Chips y campos</string>
+    <string name="custom_themes_title">Temas personalizados</string>
+    <string name="custom_themes_row_summary">Crea tus propios colores para claro y oscuro</string>
+    <string name="custom_themes_row_active">Usando %1$s</string>
+    <string name="custom_themes_intro">Crea un tema con tus propios colores para el modo claro y el oscuro. Toca un tema para usarlo o edítalo para ajustar cada color.</string>
+    <string name="custom_themes_list_title">Tus temas</string>
+    <string name="custom_theme_create">Crear tema</string>
+    <string name="custom_theme_create_hint">Empieza con tus colores actuales</string>
+    <string name="custom_theme_empty_title">Aún no hay temas personalizados</string>
+    <string name="custom_theme_empty_message">Crea uno para elegir tus colores en la biblioteca, el reproductor, los menús y los diálogos.</string>
+    <string name="custom_theme_active">En uso</string>
+    <string name="custom_theme_tap_to_apply">Toca para usar</string>
+    <string name="custom_theme_edit">Editar</string>
+    <string name="custom_theme_duplicate">Duplicar</string>
+    <string name="custom_theme_delete">Eliminar</string>
+    <string name="custom_theme_more">Más opciones</string>
+    <string name="custom_theme_copy_name">%1$s (copia)</string>
+    <string name="custom_theme_default_name">Mi tema %1$d</string>
+    <string name="custom_theme_delete_title">¿Eliminar este tema?</string>
+    <string name="custom_theme_delete_message">%1$s se eliminará para siempre.</string>
+    <string name="custom_theme_discard_title">¿Descartar los cambios?</string>
+    <string name="custom_theme_discard_message">Los cambios de este tema aún no se han guardado.</string>
+    <string name="custom_theme_discard_action">Descartar</string>
+    <string name="custom_theme_editor_new_title">Tema nuevo</string>
+    <string name="custom_theme_editor_edit_title">Editar tema</string>
+    <string name="custom_theme_name_label">Nombre del tema</string>
+    <string name="custom_theme_name_required">Ponle un nombre a tu tema.</string>
+    <string name="custom_theme_name_duplicate">Ya tienes un tema con este nombre.</string>
+    <string name="custom_theme_description_label">Descripción (opcional)</string>
+    <string name="custom_theme_tab_colors">Colores</string>
+    <string name="custom_theme_tab_preview">Vista previa</string>
+    <string name="custom_theme_reset">Deshacer cambios</string>
+    <string name="custom_theme_save">Guardar</string>
+    <string name="custom_theme_color_restore">Restaurar color original</string>
+    <string name="custom_theme_palette_hint">El modo claro y el oscuro tienen sus propios colores. Cambia el modo arriba para editar el otro.</string>
+    <string name="color_hex_label">Código hex</string>
+    <string name="color_hue">Tono</string>
+    <string name="color_saturation">Saturación</string>
+    <string name="color_brightness">Brillo</string>
+    <string name="color_apply">Aplicar</string>
+    <string name="custom_theme_preview_title">Vista previa en vivo</string>
+    <string name="custom_theme_preview_subtitle">Pantallas reales de Lucky dibujadas con los colores que estás editando.</string>
+    <string name="custom_theme_preview_screen_player">Reproductor</string>
+    <string name="custom_theme_preview_screen_menu">Menú del video</string>
+    <string name="custom_theme_preview_screen_dialog">Diálogo</string>
+    <string name="custom_theme_preview_screen_error">Error</string>
+    <string name="custom_theme_preview_video_second">Viaje por la montaña</string>
+    <string name="custom_theme_preview_video_third">Timelapse de las luces de la ciudad</string>
+    <string name="custom_theme_contrast_title">Legibilidad</string>
+    <string name="custom_theme_contrast_subtitle">El texto debería alcanzar un contraste de al menos 4,5:1 para leerse con facilidad.</string>
+    <string name="custom_theme_contrast_text_background">Texto sobre el fondo</string>
+    <string name="custom_theme_contrast_secondary_background">Texto secundario sobre el fondo</string>
+    <string name="custom_theme_contrast_text_card">Texto sobre tarjetas</string>
+    <string name="custom_theme_contrast_on_primary">Texto sobre el acento</string>
+    <string name="custom_theme_contrast_button">Texto de los botones</string>
+    <string name="custom_theme_contrast_popup">Texto de menús y diálogos</string>
+    <string name="custom_theme_contrast_error">Texto de los mensajes de error</string>
+    <string name="custom_theme_contrast_good">Bien</string>
+    <string name="custom_theme_contrast_low">Poco contraste</string>
     <string name="engine_section_title">Motor</string>
     <string name="engine_label_version">Motor de Lucky</string>
     <string name="engine_label_abi">Arquitectura</string>
@@ -305,6 +363,19 @@
     <string name="settings_section_language">Idioma</string>
     <string name="settings_language">Idioma de la app</string>
     <string name="settings_language_system">Predeterminado del sistema</string>
+    <string name="settings_section_launcher_icon">Icono de la app</string>
+    <string name="settings_launcher_icon_note">Tu launcher puede tardar unos segundos en mostrar el icono nuevo. Algunos también quitan el acceso directo anterior de la pantalla de inicio, así que quizá tengas que volver a añadirlo.</string>
+    <string name="launcher_icon_classic">Clásico</string>
+    <string name="launcher_icon_daylight">Diurno</string>
+    <string name="launcher_icon_violet">Violeta</string>
+    <string name="launcher_icon_ocean">Océano</string>
+    <string name="launcher_icon_forest">Bosque</string>
+    <string name="launcher_icon_sunset">Atardecer</string>
+    <string name="launcher_icon_rose">Rosa</string>
+    <string name="launcher_icon_midnight">Medianoche</string>
+    <string name="launcher_icon_noir">Negro</string>
+    <string name="launcher_icon_christmas">Navidad</string>
+    <string name="launcher_icon_doomsday">Doomsday</string>
     <string name="settings_section_system_bars">Barras del sistema</string>
     <string name="settings_hide_status_bar">Ocultar barra de estado</string>
     <string name="settings_hide_status_bar_summary">Desliza hacia abajo desde arriba para verla</string>
@@ -388,6 +459,12 @@
     <string name="settings_about_lib_glow_usage">Dibuja el video con OpenGL ES.</string>
     <string name="settings_about_lib_compose_usage">Toda la interfaz, desde tu biblioteca hasta el reproductor.</string>
     <string name="settings_link_failed">No hay ninguna app para abrir este enlace</string>
+    <string name="settings_support_title">Apoya a Lucky</string>
+    <string name="settings_support_summary">Ayuda a que Lucky siga siendo gratis para siempre. Considera hacer una donación al desarrollador de Lucky.</string>
+    <string name="settings_support_heading">Ayuda a que Lucky siga siendo gratis para siempre</string>
+    <string name="settings_support_text">Lucky es un proyecto independiente y de código abierto creado por un solo desarrollador que cree que todos merecen un gran reproductor de video sin anuncios, muros de pago ni funciones bloqueadas.\n\nTus donaciones ayudan a mantener el desarrollo, el mantenimiento y las mejoras futuras. Cada aporte, por pequeño que sea, significa mucho.\n\nLucky siempre será gratis. Gracias por ser parte de este camino.</string>
+    <string name="settings_support_section_donate">Donar</string>
+    <string name="settings_support_instapay_summary">Solo Filipinas</string>
     <string name="player_aspect_auto">Auto</string>
     <string name="player_button_aspect">Tamaño del video</string>
     <string name="player_button_lock">Bloquear pantalla</string>
@@ -415,8 +492,6 @@
     <string name="player_screenshot_permission">Se necesita permiso de almacenamiento para guardar capturas</string>
     <string name="player_button_rotate">Girar pantalla</string>
     <string name="player_button_speed">Velocidad</string>
-    <string name="player_double_tap_play_pause">Reproducir o pausar</string>
-    <string name="player_double_tap_seek">Adelantar y retroceder</string>
     <string name="player_fit_fill">Recortar para llenar</string>
     <string name="player_fit_fit">Ajustar a la pantalla</string>
     <string name="player_fit_original">Tamaño original</string>
@@ -491,10 +566,59 @@
     <string name="settings_player_controls_timeout">Ocultar controles después de</string>
     <string name="settings_player_default_fit">Tamaño de video predeterminado</string>
     <string name="settings_player_display">Pantalla</string>
-    <string name="settings_player_double_tap_action">Doble toque</string>
-    <string name="settings_player_double_tap_hint">Para adelantar o retroceder, toca el lado izquierdo o derecho de la pantalla. Toca dos veces en el centro para reproducir o pausar.</string>
-    <string name="settings_player_gestures">Gestos</string>
     <string name="settings_player_gestures_note">Los deslizamientos no empiezan en el borde superior ni inferior, así que no chocan con los gestos del sistema.</string>
+    <string name="settings_player_gestures_page">Gestos y teclas</string>
+    <string name="settings_player_gestures_page_summary">Toques, deslizamientos, teclas de volumen y teclado</string>
+    <string name="gestures_section_touch">Toques y pulsaciones</string>
+    <string name="gestures_section_touch_note">Adelantar y retroceder usa el tiempo definido en Reproducción. El toque con dos dedos debe ser rápido y sin mover los dedos, para que el zoom con pellizco siga funcionando.</string>
+    <string name="gestures_section_swipes">Deslizamientos y zoom</string>
+    <string name="gestures_section_volume_keys">Teclas de volumen</string>
+    <string name="gestures_section_volume_keys_note">Si cambias estas teclas, el panel de volumen del sistema no aparecerá mientras ves un video.</string>
+    <string name="gestures_section_keyboard">Teclado</string>
+    <string name="gestures_section_keyboard_note">Pulsa una tecla de un teclado conectado para ejecutar su acción. Cada tecla ejecuta una sola acción.</string>
+    <string name="control_double_tap_left">Doble toque a la izquierda</string>
+    <string name="control_double_tap_center">Doble toque en el centro</string>
+    <string name="control_double_tap_right">Doble toque a la derecha</string>
+    <string name="control_long_press">Mantener presionado</string>
+    <string name="control_two_finger_tap">Toque con dos dedos</string>
+    <string name="control_volume_up_key">Tecla de subir volumen</string>
+    <string name="control_volume_down_key">Tecla de bajar volumen</string>
+    <string name="keys_add">Agregar tecla</string>
+    <string name="keys_reset">Restaurar teclas predeterminadas</string>
+    <string name="keys_remove">Quitar tecla</string>
+    <string name="keys_empty">No hay teclas asignadas. Agrega una para controlar el reproductor desde un teclado.</string>
+    <string name="keys_capture_hint">Pulsa la tecla que quieras usar.</string>
+    <string name="keys_capture_waiting">Esperando una tecla…</string>
+    <string name="keys_conflict">Esta tecla ya ejecuta «%1$s». Si eliges una acción aquí, la reemplazas.</string>
+    <string name="key_space">Espacio</string>
+    <string name="action_none">No hacer nada</string>
+    <string name="action_play_pause">Reproducir o pausar</string>
+    <string name="action_seek_back">Retroceder</string>
+    <string name="action_seek_forward">Adelantar</string>
+    <string name="action_seek_back_5">Retroceder 5 segundos</string>
+    <string name="action_seek_forward_5">Adelantar 5 segundos</string>
+    <string name="action_seek_back_30">Retroceder 30 segundos</string>
+    <string name="action_seek_forward_30">Adelantar 30 segundos</string>
+    <string name="action_previous">Video anterior</string>
+    <string name="action_next">Video siguiente</string>
+    <string name="action_speed_down">Más lento</string>
+    <string name="action_speed_up">Más rápido</string>
+    <string name="action_hold_speed">Mantener para acelerar</string>
+    <string name="action_screenshot">Tomar captura de pantalla</string>
+    <string name="action_cycle_subtitles">Cambiar subtítulos</string>
+    <string name="action_cycle_audio">Cambiar pista de audio</string>
+    <string name="action_toggle_fit">Cambiar ajuste de imagen</string>
+    <string name="action_toggle_lock">Bloquear o desbloquear controles</string>
+    <string name="action_mute">Silenciar o activar sonido</string>
+    <string name="action_quick_settings">Abrir ajustes rápidos</string>
+    <string name="action_frame_back">Fotograma anterior</string>
+    <string name="action_frame_forward">Fotograma siguiente</string>
+    <string name="action_ab_loop">Definir repetición A-B</string>
+    <string name="action_volume_down">Bajar volumen</string>
+    <string name="action_volume_up">Subir volumen</string>
+    <string name="player_hint_subtitles_off">Subtítulos desactivados</string>
+    <string name="player_hint_subtitles_track">Subtítulos: %1$s</string>
+    <string name="player_hint_audio_track">Audio: %1$s</string>
     <string name="settings_player_hold_speed">Mantener para acelerar</string>
     <string name="settings_player_hold_speed_hint">Mantén presionado en cualquier parte del video para reproducirlo más rápido hasta que lo sueltes.</string>
     <string name="settings_player_left_side">Deslizar hacia arriba o abajo en el lado izquierdo</string>
@@ -517,6 +641,20 @@
     <string name="settings_player_show_remaining">Mostrar tiempo restante</string>
     <string name="settings_player_show_remaining_summary">Muestra el tiempo restante en lugar de la duración total</string>
     <string name="settings_player_subtitle_bold">Texto en negrita</string>
+    <string name="settings_player_subtitle_font">Fuente</string>
+    <string name="settings_player_subtitle_font_default">Predeterminada</string>
+    <string name="settings_player_subtitle_font_unavailable">Disponible con libass y tu propio estilo de subtítulos</string>
+    <string name="settings_player_subtitle_font_hint">Las fuentes se aplican a los subtítulos de texto que dibuja libass. Las fuentes importadas se quedan en este dispositivo.</string>
+    <string name="settings_player_subtitle_font_import">Importar fuente</string>
+    <string name="settings_player_subtitle_font_remove">Quitar %1$s</string>
+    <string name="settings_player_subtitle_font_added">Fuente añadida</string>
+    <string name="settings_player_subtitle_font_too_large">La fuente pesa más de 20 MB. Elige un archivo más pequeño</string>
+    <string name="settings_player_subtitle_font_too_many">Puedes guardar hasta 20 fuentes. Quita una e inténtalo de nuevo</string>
+    <string name="settings_player_subtitle_font_unreadable">No se pudo leer la fuente. Elige un archivo .ttf, .otf o .ttc</string>
+    <string name="settings_player_subtitle_edge_strength">Grosor del contorno y la sombra</string>
+    <string name="settings_player_subtitle_box_color">Color del fondo</string>
+    <string name="settings_player_subtitle_box_opacity">Opacidad del fondo</string>
+    <string name="settings_player_subtitle_line_spacing">Interlineado</string>
     <string name="settings_player_subtitle_color">Color del texto</string>
     <string name="settings_player_subtitle_edge">Estilo del texto</string>
     <string name="settings_player_subtitle_libass">Renderizar subtítulos de texto con libass</string>
@@ -533,6 +671,10 @@
     <string name="settings_player_swipe_seek">Deslizar para avanzar</string>
     <string name="settings_player_swipe_seek_summary">Desliza a la izquierda o derecha para moverte por el video</string>
     <string name="settings_player_swipe_volume">Volumen</string>
+    <string name="subtitle_box_black">Negro</string>
+    <string name="subtitle_box_gray">Gris</string>
+    <string name="subtitle_box_navy">Azul marino</string>
+    <string name="subtitle_box_wine">Granate</string>
     <string name="subtitle_color_cyan">Cian</string>
     <string name="subtitle_color_green">Verde</string>
     <string name="subtitle_color_pink">Rosa</string>
@@ -1043,6 +1185,19 @@
     <string name="video_info_language">Idioma</string>
     <string name="video_info_bit_depth">Profundidad de bits</string>
     <string name="value_bit_depth">%1$d bits</string>
+    <string name="video_info_overall_bitrate">Tasa de bits total</string>
+    <string name="video_info_chapters">Capítulos</string>
+    <string name="video_info_color_space">Espacio de color</string>
+    <string name="video_info_color_primaries">Primarios de color</string>
+    <string name="video_info_color_transfer">Curva de transferencia</string>
+    <string name="video_info_color_range">Rango de color</string>
+    <string name="video_info_rotation">Rotación</string>
+    <string name="video_info_scan_type">Tipo de escaneo</string>
+    <string name="value_scan_interlaced">Entrelazado</string>
+    <string name="video_info_sample_format">Formato de muestra</string>
+    <string name="video_info_track_flags">Indicadores</string>
+    <string name="stats_video_bitrate">Tasa de bits del video</string>
+    <string name="stats_audio_bitrate">Tasa de bits del audio</string>
     <string name="video_info_reading">Leyendo los detalles del archivo…</string>
     <string name="video_info_unreadable">Lucky no pudo leer más detalles de este archivo.</string>
     <string name="library_stream_button">Abrir una transmisión en línea</string>
@@ -1062,4 +1217,132 @@
     <string name="stream_recent_remove">Quitar de las recientes</string>
     <string name="stream_play">Reproducir</string>
     <string name="stream_error_message">No se pudo conectar con esta transmisión. Revisa el enlace y tu conexión a internet, y vuelve a intentarlo.</string>
+    <string name="settings_search_hint">Buscar ajustes</string>
+    <string name="settings_search_empty">Ningún ajuste coincide</string>
+    <string name="settings_search_empty_hint">Prueba con una palabra más corta o con otro término</string>
+    <string name="settings_search_closest">No hay coincidencias exactas. Estos son los ajustes más cercanos</string>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d resultado</item>
+        <item quantity="many">%1$d de resultados</item>
+        <item quantity="other">%1$d resultados</item>
+    </plurals>
+    <string name="settings_profiles_page">Perfiles</string>
+    <string name="settings_profiles_summary">Alterna entre conjuntos de ajustes de reproducción guardados</string>
+    <string name="profiles_intro">Un perfil guarda el valor actual de cada ajuste que marques. Para cambiarlo después, modifícalo mientras se reproduce un video y toca «Actualizar perfil» en los ajustes del reproductor.</string>
+    <string name="profiles_create">Crear perfil</string>
+    <string name="profiles_count">%1$d de %2$d perfiles</string>
+    <string name="profiles_full">%1$d de %2$d perfiles. Elimina uno para crear otro</string>
+    <string name="profiles_empty_title">Aún no hay perfiles</string>
+    <string name="profiles_empty_message">Guarda ajustes como el estilo de los subtítulos y la velocidad, y cambia entre ellos con un toque.</string>
+    <string name="profiles_list_title">Perfiles guardados</string>
+    <string name="profile_default_badge">Predeterminado</string>
+    <string name="profile_editor_create_title">Crear perfil</string>
+    <string name="profile_editor_edit_title">Editar perfil</string>
+    <string name="profile_name_label">Nombre</string>
+    <string name="profile_name_taken">Ya existe un perfil con este nombre</string>
+    <string name="profile_fields_label">Ajustes que se guardan</string>
+    <string name="profile_fields_note">La decodificación por hardware, el renderizador y el passthrough de audio nunca se guardan en un perfil.</string>
+    <string name="profile_save">Guardar</string>
+    <string name="profile_field_brightness">Brillo</string>
+    <string name="profile_field_subtitle_style">Estilo de los subtítulos</string>
+    <string name="profile_field_subtitle_layout">Tamaño y posición de los subtítulos</string>
+    <string name="profile_action_edit">Editar perfil</string>
+    <string name="profile_action_folders">Carpetas</string>
+    <string name="profile_action_default">Usar como predeterminado</string>
+    <string name="profile_action_default_off">Dejar de usar como predeterminado</string>
+    <string name="profile_action_delete">Eliminar perfil</string>
+    <string name="profile_delete_title">¿Eliminar este perfil?</string>
+    <string name="profile_delete_message">«%1$s» se eliminará y dejará de aplicarse a sus carpetas. El resto de tus ajustes no cambia.</string>
+    <string name="profile_folders_title">Carpetas del perfil</string>
+    <string name="profile_folders_header">Los videos de las carpetas que elijas usan «%1$s». Las subcarpetas también, salvo que tengan su propio perfil.</string>
+    <string name="profile_folders_empty">Tu biblioteca aún no tiene carpetas.</string>
+    <string name="profile_folder_used_by">Usa %1$s</string>
+    <string name="library_menu_folder_profile">Perfil de la carpeta</string>
+    <string name="library_folder_profile_title">Perfil de la carpeta</string>
+    <string name="library_folder_profile_header">Los videos de «%1$s» y de sus subcarpetas usan el perfil que elijas.</string>
+    <string name="library_folder_profile_empty">Aún no tienes perfiles. Crea uno primero en Ajustes.</string>
+    <string name="library_folder_profile_none">Ninguno</string>
+    <string name="library_folder_profile_inherited">Usa %1$s de una carpeta superior</string>
+    <string name="profile_section">Perfil</string>
+    <string name="profile_none">Ninguno</string>
+    <string name="profile_update">Actualizar perfil</string>
+    <string name="profile_updated">Perfil actualizado</string>
+    <string name="profile_hint">Los cambios en los ajustes de este perfil duran hasta que cierres el reproductor. Toca «Actualizar perfil» para conservarlos.</string>
+    <string name="settings_backup_section">Copia de seguridad</string>
+    <string name="settings_backup_note">Guarda tus ajustes en un archivo para restaurarlos más adelante o en otro dispositivo. No se incluyen las carpetas de la biblioteca, las transmisiones en línea ni el historial de reproducción.</string>
+    <string name="backup_export">Exportar ajustes</string>
+    <string name="backup_export_summary">Guarda preferencias, temas, perfiles y controles en un archivo</string>
+    <string name="backup_import">Importar ajustes</string>
+    <string name="backup_import_summary">Restaura desde un archivo de ajustes de Lucky</string>
+    <string name="backup_exported">Ajustes exportados</string>
+    <string name="backup_export_failed">No se pudo guardar el archivo. Elige otra ubicación e inténtalo de nuevo.</string>
+    <string name="backup_error_not_backup">Este no es un archivo de ajustes de Lucky.</string>
+    <string name="backup_error_too_new">Este archivo lo creó una versión más reciente de Lucky. Actualiza la app e inténtalo de nuevo.</string>
+    <string name="backup_error_unreadable">No se pudo leer este archivo.</string>
+    <string name="backup_preview_title">Importar ajustes</string>
+    <string name="backup_preview_intro">El archivo contiene</string>
+    <string name="backup_mode_replace">Reemplazar</string>
+    <string name="backup_mode_replace_detail">Se usan los ajustes, temas y perfiles del archivo. Se eliminan los tuyos.</string>
+    <string name="backup_mode_merge">Combinar</string>
+    <string name="backup_mode_merge_detail">Conserva tus ajustes y añade los temas y perfiles del archivo. Los nombres repetidos llevan un número.</string>
+    <string name="backup_missing_fonts">Fuentes de subtítulos no instaladas en este dispositivo: %1$s. Se usa la fuente predeterminada.</string>
+    <string name="backup_import_action">Importar</string>
+    <string name="backup_imported">Ajustes importados</string>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d ajuste</item>
+        <item quantity="many">%d de ajustes</item>
+        <item quantity="other">%d ajustes</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="one">%d tema personalizado</item>
+        <item quantity="many">%d de temas personalizados</item>
+        <item quantity="other">%d temas personalizados</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="one">%d perfil</item>
+        <item quantity="many">%d de perfiles</item>
+        <item quantity="other">%d perfiles</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="one">Ajustes importados. Se omitió %1$d perfil porque el límite es %2$d.</item>
+        <item quantity="many">Ajustes importados. Se omitieron %1$d de perfiles porque el límite es %2$d.</item>
+        <item quantity="other">Ajustes importados. Se omitieron %1$d perfiles porque el límite es %2$d.</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>oscuro, noche, negro, amoled, oled, claro, tema, apariencia, modo</item>
+        <item>color, acento, paleta, tinte, dinámico, monet, fondo, superficie</item>
+        <item>idioma, lengua, traducción, región</item>
+        <item>barra de estado, barra de navegación, pantalla completa, inmersivo, ocultar, barras</item>
+        <item>decodificador, decodificación, hardware, software, mediacodec, códec, respaldo, gpu</item>
+        <item>renderizador, renderizado, opengl, vulkan, gráficos, gpu</item>
+        <item>escalado, escalar, ampliar, reducir, nitidez, resolución, filtro, lanczos, bilineal</item>
+        <item>fluidez, movimiento, interpolación, fps, fotogramas, cuadros por segundo, tasa de refresco, hercios</item>
+        <item>hdr, hdr10, dolby vision, mapeo de tonos, sdr, brillo, gama, color amplio</item>
+        <item>calibración, calibrar, gamma, nivel de negro, nivel de blanco, pantalla</item>
+        <item>desentrelazado, desentrelazar, entrelazado</item>
+        <item>audio, sonido, ecualizador, eq, graves, agudos, volumen, sonoridad</item>
+        <item>modo nocturno, diálogo, voz, habla, claridad, compresión, rango dinámico</item>
+        <item>passthrough, bitstream, dts, atmos, hdmi, receptor, spdif, envolvente</item>
+        <item>canales, estéreo, mono, balance, mezcla, envolvente</item>
+        <item>normalizar, normalización, sonoridad, replaygain, nivel</item>
+        <item>subtítulos, subtitulos, cc, srt, ass, libass, fuente, texto, fondo, caja, contorno, sombra, interlineado, tipografía</item>
+        <item>gestos, deslizar, toque, doble toque, pellizcar, zoom, mantener, avanzar, teclado, atajos, teclas, botones de volumen, dos dedos</item>
+        <item>controles, botones, tiempo de espera, superposición, reloj, restante, rápidos</item>
+        <item>orientación, girar, rotación, horizontal, vertical, rotación automática</item>
+        <item>ajuste, aspecto, relación, recortar, estirar, rellenar, zoom</item>
+        <item>pip, imagen en imagen, segundo plano, flotante, ventana, solo audio</item>
+        <item>repetir, bucle, reproducción automática, siguiente, cola, lista</item>
+        <item>historial, visto, reanudar, continuar, progreso, borrar, recordar</item>
+        <item>biblioteca, carpetas, carpeta, escanear, miniaturas, cuadrícula, videos, almacenamiento</item>
+        <item>actualización, actualizaciones, actualizar, versión, beta, novedades, registro de cambios</item>
+        <item>fallo, fallos, cierre inesperado, registros, registro, error, informe</item>
+        <item>acerca de, licencia, discord, reddit, comunidad, créditos, bibliotecas</item>
+        <item>velocidad, tempo, ritmo, rápido, lento</item>
+        <item>apariencia, diseño, estilo, forma, barra de progreso, brillo, resplandor</item>
+        <item>personalizado, personalizar, tema, colores, paleta, hex, selector de color, editor, contraste</item>
+        <item>perfiles, perfil, preajustes, ajustes guardados, cambiar, por carpeta, perfil predeterminado</item>
+        <item>copia de seguridad, respaldo, restaurar, exportar, importar, transferir, migrar, mover ajustes, guardar ajustes, archivo de ajustes</item>
+        <item>icono, icono de la app, logo, pantalla de inicio, acceso directo, launcher, apariencia</item>
+        <item>apoyar, apoyo, donar, donación, café, invítame un café, propina, contribuir, patrocinar</item>
+    </string-array>
 </resources>

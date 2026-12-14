@@ -215,8 +215,8 @@ build_libass() {
     -Dlibunibreak=disabled \
     -Drequire-system-font-provider=false \
     -Dasm=$asm \
-    -Dtest=false \
-    -Dprofile=false
+    -Dtest=disabled \
+    -Dprofile=disabled
 }
 
 build_dav1d() {

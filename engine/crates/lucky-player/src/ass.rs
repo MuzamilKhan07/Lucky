@@ -4,7 +4,7 @@ use std::hash::{Hash, Hasher};
 use std::sync::MutexGuard;
 
 use lucky_ass::{AssEngine, RenderOutcome, SubtitleStyle};
-use lucky_ffmpeg::DecodedSubtitle;
+use lucky_ffmpeg::{Attachment, DecodedSubtitle};
 
 use crate::shared::Shared;
 
@@ -109,6 +109,13 @@ fn start(slot: &mut AssSlot, shared: &Shared, header: &[u8]) -> bool {
     }
     drop(fonts);
     slot.fonts_added = total;
+    let user_fonts = shared.user_fonts.lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(engine) = slot.engine.as_mut() {
+        for font in user_fonts.iter() {
+            engine.add_font(&font.name, &font.data);
+        }
+    }
+    drop(user_fonts);
     slot.engine.as_mut().is_some_and(|engine| engine.start_track(header))
 }
 
@@ -188,14 +195,27 @@ pub fn text_event_for(shared: &Shared, serial: u64, decoded: &DecodedSubtitle, o
     true
 }
 
+pub fn add_user_font(shared: &Shared, name: String, data: Vec<u8>) {
+    if shared.user_fonts.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|font| font.name == name) {
+        return;
+    }
+    if let Some(engine) = slot(shared).engine.as_mut() {
+        engine.add_font(&name, &data);
+    }
+    shared.user_fonts.lock().unwrap_or_else(|e| e.into_inner()).push(Attachment { name, data });
+    restyle(shared);
+}
+
 pub fn render(shared: &Shared, time_ms: i64, width: i32, height: i32, scale: f64, lift: f64, force: bool) -> RenderOutcome {
     let (storage_width, storage_height, pixel_aspect) = video_layout(shared);
+    let line_spacing = shared.subtitle_style.lock().unwrap_or_else(|e| e.into_inner()).line_spacing;
     let mut slot = slot(shared);
     let styled = slot.text.is_some();
     match slot.engine.as_mut() {
         Some(engine) if engine.has_track() => {
             engine.set_layout(storage_width, storage_height, pixel_aspect);
             engine.set_line_position(if styled { lift } else { 0.0 });
+            engine.set_line_spacing(if styled { line_spacing * height as f64 } else { 0.0 });
             engine.render(time_ms, width, height, if styled { 1.0 } else { scale }, force)
         }
         _ => RenderOutcome::Empty,

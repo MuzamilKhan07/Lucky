@@ -13,6 +13,8 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.os.SystemClock
+import android.provider.DocumentsContract
+import android.view.KeyEvent
 import android.view.Surface
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -43,6 +45,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AspectRatio
 import androidx.compose.material.icons.rounded.AutoAwesomeMotion
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.ClosedCaption
 import androidx.compose.material.icons.rounded.ClosedCaptionDisabled
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Lock
@@ -68,6 +71,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
@@ -100,8 +104,11 @@ import com.jhaiian.lucky.base.LuckyActivity
 import com.jhaiian.lucky.data.LuckyPrefs
 import com.jhaiian.lucky.data.NetworkStreams
 import com.jhaiian.lucky.data.PlayQueue
+import com.jhaiian.lucky.data.ProfileOverlay
+import com.jhaiian.lucky.data.Profiles
 import com.jhaiian.lucky.data.RememberedTracks
 import com.jhaiian.lucky.data.SavedSubtitle
+import com.jhaiian.lucky.data.SubtitleFonts
 import com.jhaiian.lucky.data.ShowMemory
 import com.jhaiian.lucky.data.ScreenshotStore
 import com.jhaiian.lucky.data.TrackChoice
@@ -117,6 +124,7 @@ import com.jhaiian.lucky.engine.BarDetection
 import com.jhaiian.lucky.engine.BlackBarDetector
 import com.jhaiian.lucky.engine.FitMode
 import com.jhaiian.lucky.engine.LuckyPlayer
+import com.jhaiian.lucky.engine.MediaInfo
 import com.jhaiian.lucky.engine.PlaybackState
 import com.jhaiian.lucky.playback.NowPlaying
 import com.jhaiian.lucky.playback.NowPlayingState
@@ -126,12 +134,15 @@ import com.jhaiian.lucky.engine.RefreshMatch
 import com.jhaiian.lucky.engine.RendererPreference
 import com.jhaiian.lucky.engine.SeekPreview
 import com.jhaiian.lucky.engine.VideoTransform
+import com.jhaiian.lucky.engine.probeMedia
 import com.jhaiian.lucky.engine.SmoothMotion
 import com.jhaiian.lucky.engine.SubtitleCue
 import com.jhaiian.lucky.engine.SubtitleFrame
+import com.jhaiian.lucky.engine.TrackInfo
 import com.jhaiian.lucky.engine.Upscaler
 import com.jhaiian.lucky.ui.findActivity
 import com.jhaiian.lucky.ui.home.formatDuration
+import com.jhaiian.lucky.ui.home.languageDisplayName
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -202,16 +213,19 @@ fun PlayerScreen(
 ) {
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() as? ComponentActivity }
-    val config = rememberPlayerConfig()
-    val inPip = rememberInPictureInPicture(activity)
     val prefs = remember { LuckyPrefs.get(context) }
+    val profiles = remember { ProfileSession(prefs, initialProfileId(prefs, uri.toString())) }
+    val config = rememberPlayerConfig(profiles.values)
+    val inPip = rememberInPictureInPicture(activity)
     val ui = remember {
         PlayerUiState(
             fit = config.defaultFit,
-            speed = if (config.rememberSpeed) prefs.getFloat(LuckyPrefs.PLAYER_SPEED, 1f).coerceIn(0.25f, 4f) else 1f,
+            speed = config.profileSpeed?.coerceIn(0.25f, 4f)
+                ?: if (config.rememberSpeed) prefs.getFloat(LuckyPrefs.PLAYER_SPEED, 1f).coerceIn(0.25f, 4f) else 1f,
             repeat = config.repeat,
             orientation = config.orientation,
-            brightness = if (config.rememberBrightness) prefs.getFloat(LuckyPrefs.PLAYER_BRIGHTNESS, -1f) else -1f,
+            brightness = config.profileBrightness
+                ?: if (config.rememberBrightness) prefs.getFloat(LuckyPrefs.PLAYER_BRIGHTNESS, -1f) else -1f,
             upscaler = Upscaler.parse(prefs.getString(LuckyPrefs.UPSCALER, null)),
             downscaler = Downscaler.parse(prefs.getString(LuckyPrefs.DOWNSCALER, null)),
             smoothMotion = config.smoothMotion,
@@ -227,6 +241,43 @@ fun PlayerScreen(
     }
     val pipAvailable = remember { Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && pipSupported(context) }
     val latestConfig by rememberUpdatedState(config)
+    val applyProfile: (String?) -> Unit = { id ->
+        val before = profiles.values.keys
+        profiles.select(id)
+        val after = profiles.values
+        val applied = PlayerConfig.from(prefs, after)
+        val touched = before + after.keys
+        if (LuckyPrefs.PLAYER_SPEED in touched) {
+            ui.speed = applied.profileSpeed?.coerceIn(0.25f, 4f)
+                ?: if (applied.rememberSpeed) prefs.getFloat(LuckyPrefs.PLAYER_SPEED, 1f).coerceIn(0.25f, 4f) else 1f
+        }
+        if (LuckyPrefs.PLAYER_BRIGHTNESS in touched) {
+            ui.brightness = applied.profileBrightness
+                ?: if (applied.rememberBrightness) prefs.getFloat(LuckyPrefs.PLAYER_BRIGHTNESS, -1f) else -1f
+        }
+        if (LuckyPrefs.PLAYER_DEFAULT_FIT in touched) ui.fit = applied.defaultFit
+        if (LuckyPrefs.SMOOTH_MOTION in touched) ui.smoothMotion = applied.smoothMotion
+    }
+    val selectProfile: (String?) -> Unit = { id ->
+        applyProfile(id)
+        Profiles.setActive(prefs, id)
+    }
+    val updateProfile: () -> Unit = {
+        profiles.profile?.let { active ->
+            val live = mapOf<String, Any>(
+                LuckyPrefs.PLAYER_SPEED to ui.speed,
+                LuckyPrefs.PLAYER_BRIGHTNESS to ui.brightness,
+                LuckyPrefs.PLAYER_DEFAULT_FIT to ui.fit.name,
+                LuckyPrefs.SMOOTH_MOTION to ui.smoothMotion.name
+            )
+            Profiles.update(context, active.id, values = Profiles.snapshot(ProfileOverlay(prefs, profiles.values), active.fields, live))
+            profiles.clearTweaks()
+        }
+    }
+    LaunchedEffect(uri) {
+        val next = folderProfileFor(uri.toString())
+        if (next != null && next.id != profiles.profileId) applyProfile(next.id)
+    }
     DisposableEffect(Unit) {
         onDispose { NowPlaying.release() }
     }
@@ -268,32 +319,38 @@ fun PlayerScreen(
         onDispose {
             applyColorMode(activity, DisplayOutput.SRGB)
             applyWindowBrightness(activity, -1f)
-            if (latestConfig.rememberBrightness) prefs.edit().putFloat(LuckyPrefs.PLAYER_BRIGHTNESS, ui.brightness).apply()
+            if (latestConfig.rememberBrightness && latestConfig.profileBrightness == null) prefs.edit().putFloat(LuckyPrefs.PLAYER_BRIGHTNESS, ui.brightness).apply()
         }
     }
     LaunchedEffect(ui.speed) {
-        if (latestConfig.rememberSpeed) prefs.edit().putFloat(LuckyPrefs.PLAYER_SPEED, ui.speed).apply()
+        if (latestConfig.rememberSpeed && latestConfig.profileSpeed == null) prefs.edit().putFloat(LuckyPrefs.PLAYER_SPEED, ui.speed).apply()
     }
     LaunchedEffect(ui.volumeBoost) {
         if (latestConfig.rememberVolume) prefs.edit().putFloat(LuckyPrefs.PLAYER_VOLUME_BOOST, ui.volumeBoost).apply()
     }
 
     var sourceHint by remember { mutableStateOf<android.graphics.Rect?>(null) }
+    var pipHasPrevious by remember { mutableStateOf(false) }
+    var pipHasNext by remember { mutableStateOf(false) }
     val autoEnter = config.autoPip && ui.playing && ui.hasVideo && !ui.locked && !minimized && !ui.backgroundSession
     if (pipAvailable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        LaunchedEffect(ui.videoShape, ui.playing, autoEnter, sourceHint) {
+        LaunchedEffect(ui.videoShape, ui.playing, autoEnter, sourceHint, pipHasPrevious, pipHasNext) {
             delay(250)
-            runCatching { activity?.setPictureInPictureParams(buildPipParams(context, ui.videoShape, ui.playing, autoEnter, sourceHint)) }
+            activity?.setPictureInPictureParams(
+                buildPipParams(context, ui.videoShape, ui.playing, autoEnter, sourceHint, pipHasPrevious, pipHasNext)
+            )
         }
         DisposableEffect(activity) {
             onDispose {
-                runCatching { activity?.setPictureInPictureParams(buildPipParams(context, null, false, false, null)) }
+                activity?.setPictureInPictureParams(buildPipParams(context, null, false, false, null))
             }
         }
     }
     val enterPip: () -> Unit = {
-        if (pipAvailable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            runCatching { activity?.enterPictureInPictureMode(buildPipParams(context, ui.videoShape, ui.playing, autoEnter, sourceHint)) }
+        if (pipAvailable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && activity?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.RESUMED) == true) {
+            activity.enterPictureInPictureMode(
+                buildPipParams(context, ui.videoShape, ui.playing, autoEnter, sourceHint, pipHasPrevious, pipHasNext)
+            )
         }
     }
     val latestAutoEnter by rememberUpdatedState(autoEnter)
@@ -305,16 +362,6 @@ fun PlayerScreen(
         activity?.addOnUserLeaveHintListener(listener)
         onDispose { activity?.removeOnUserLeaveHintListener(listener) }
     }
-    DisposableEffect(context) {
-        val receiver = object : BroadcastReceiver() {
-            override fun onReceive(receiverContext: Context?, intent: Intent?) {
-                if (intent?.action == ACTION_PIP_TOGGLE) ui.togglePlayback()
-            }
-        }
-        ContextCompat.registerReceiver(context, receiver, IntentFilter(ACTION_PIP_TOGGLE), ContextCompat.RECEIVER_NOT_EXPORTED)
-        onDispose { runCatching { context.unregisterReceiver(receiver) } }
-    }
-
     val scope = rememberCoroutineScope()
     val slot = remember { SurfaceSlot() }
     val preloader = remember { NextItemPreloader(context.applicationContext, scope) }
@@ -356,6 +403,9 @@ fun PlayerScreen(
                 startPositionMs = startPositionMs,
                 ui = ui,
                 config = config,
+                profiles = profiles,
+                onSelectProfile = selectProfile,
+                onUpdateProfile = updateProfile,
                 inPip = inPip,
                 pipAvailable = pipAvailable,
                 slot = slot,
@@ -365,7 +415,11 @@ fun PlayerScreen(
                 onClose = onClose,
                 onOpen = onOpen,
                 onEnterPip = enterPip,
-                onSourceHint = { sourceHint = it }
+                onSourceHint = { sourceHint = it },
+                onPipSkipChange = { hasPrevious, hasNext ->
+                    pipHasPrevious = hasPrevious
+                    pipHasNext = hasNext
+                }
             )
         }
     }
@@ -379,6 +433,9 @@ private fun PlayerSession(
     startPositionMs: Long?,
     ui: PlayerUiState,
     config: PlayerConfig,
+    profiles: ProfileSession,
+    onSelectProfile: (String?) -> Unit,
+    onUpdateProfile: () -> Unit,
     inPip: Boolean,
     pipAvailable: Boolean,
     slot: SurfaceSlot,
@@ -388,7 +445,8 @@ private fun PlayerSession(
     onClose: () -> Unit,
     onOpen: (String, String?) -> Unit,
     onEnterPip: () -> Unit,
-    onSourceHint: (android.graphics.Rect?) -> Unit
+    onSourceHint: (android.graphics.Rect?) -> Unit,
+    onPipSkipChange: (hasPrevious: Boolean, hasNext: Boolean) -> Unit
 ) {
     val context = LocalContext.current
     val colors = LocalLuckyColors.current
@@ -454,31 +512,6 @@ private fun PlayerSession(
         }
     }
     val keyActivity = remember(context) { context.findActivity() as? LuckyActivity }
-    DisposableEffect(keyActivity, minimized, inPip) {
-        val handler: (Boolean) -> Boolean = handler@{ raise ->
-            if (!volume.adjustable) return@handler false
-            if (raise) {
-                if (volume.atMax()) {
-                    ui.volumeBoost = ((ui.volumeBoost + VOLUME_BOOST_STEP) * 10f).roundToInt().div(10f).coerceAtMost(VOLUME_BOOST_MAX)
-                } else {
-                    volume.step(raise = true)
-                }
-            } else if (ui.volumeBoost > 1f) {
-                ui.volumeBoost = ((ui.volumeBoost - VOLUME_BOOST_STEP) * 10f).roundToInt().div(10f).coerceAtLeast(1f)
-            } else {
-                volume.step(raise = false)
-            }
-            val level = volume.level()
-            if (volumeConfig.rememberVolume) prefs.edit().putFloat(LuckyPrefs.PLAYER_VOLUME, level).apply()
-            volumeIndicator = VolumeIndicator(level, ui.volumeBoost)
-            volumeStamp++
-            true
-        }
-        if (keyActivity != null && !minimized && !inPip) keyActivity.volumeKeyHandler = handler
-        onDispose {
-            if (keyActivity?.volumeKeyHandler === handler) keyActivity.volumeKeyHandler = null
-        }
-    }
     var preferHardware by remember { mutableStateOf(prefs.getBoolean(LuckyPrefs.HARDWARE_DECODING, true)) }
     var renderer by remember { mutableStateOf(RendererPreference.parse(prefs.getString(LuckyPrefs.RENDERER, null))) }
     val power = rememberPowerState()
@@ -503,7 +536,13 @@ private fun PlayerSession(
     val latestAudio by rememberUpdatedState(audioEffects)
     val audioOutput = config.audioOutput
     val latestAudioOutput by rememberUpdatedState(audioOutput)
-    val subtitleStyle = remember(config.subtitles, ui.subtitleScale) { nativeSubtitleStyle(context, config.subtitles, ui.subtitleScale) }
+    val subtitleFontKey = if (config.subtitles.followSystem || !config.textSubtitlesLibass) SubtitleFonts.DEFAULT_KEY else config.subtitles.fontKey
+    val subtitleFont by produceState<SubtitleFonts.Entry?>(null, subtitleFontKey) {
+        value = if (subtitleFontKey.isEmpty()) null else withContext(Dispatchers.IO) { SubtitleFonts.find(context, subtitleFontKey) }
+    }
+    val subtitleStyle = remember(config.subtitles, ui.subtitleScale, subtitleFont) {
+        nativeSubtitleStyle(context, config.subtitles, ui.subtitleScale, subtitleFont?.family)
+    }
     val latestSubtitleStyle by rememberUpdatedState(subtitleStyle)
     val configuration = LocalConfiguration.current
     val caps = remember(context, configuration) { displayCaps(context.findActivity()) }
@@ -530,6 +569,19 @@ private fun PlayerSession(
     var showRemaining by remember { mutableStateOf(config.showRemaining) }
     val uriKey = remember(uri) { uri.toString() }
     val isStream = remember(uriKey) { NetworkStreams.isNetwork(uriKey) }
+    var mediaInfo by remember(uriKey) { mutableStateOf<MediaInfo?>(null) }
+    LaunchedEffect(uriKey, showStats, player) {
+        if (!showStats || mediaInfo != null) return@LaunchedEffect
+        if (!isStream) {
+            mediaInfo = withContext(Dispatchers.IO) { probeMedia(context.applicationContext, uriKey) }
+            return@LaunchedEffect
+        }
+        val active = player ?: return@LaunchedEffect
+        while (mediaInfo == null) {
+            mediaInfo = withContext(Dispatchers.IO) { active.media() }
+            if (mediaInfo == null) delay(400)
+        }
+    }
     val autoSubtitles = remember { LuckyPrefs.autoSubtitles(context) }
     val autoBlackBars = remember { LuckyPrefs.autoBlackBars(context) }
     val historyEnabled = remember { LuckyPrefs.watchHistoryEnabled(context) && recordHistory }
@@ -772,6 +824,10 @@ private fun PlayerSession(
     LaunchedEffect(config.motionQuality) { ui.motionQuality = config.motionQuality }
     LaunchedEffect(player, audioEffects) { player?.setAudioEffects(audioEffects) }
     LaunchedEffect(player, audioOutput) { player?.setAudioOutput(audioOutput) }
+    LaunchedEffect(player, subtitleFont) {
+        val font = subtitleFont ?: return@LaunchedEffect
+        withContext(Dispatchers.IO) { player?.addSubtitleFont(font.family, font.file.path) }
+    }
     LaunchedEffect(player, subtitleStyle) { player?.setSubtitleStyle(subtitleStyle) }
     LaunchedEffect(player, config.textSubtitlesLibass) { player?.setTextSubtitles(config.textSubtitlesLibass) }
     LaunchedEffect(player, ui.loopStartMs, ui.loopEndMs) {
@@ -921,7 +977,7 @@ private fun PlayerSession(
             IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
             ContextCompat.RECEIVER_NOT_EXPORTED
         )
-        onDispose { runCatching { context.unregisterReceiver(receiver) } }
+        onDispose { context.unregisterReceiver(receiver) }
     }
 
     val latestStatus by rememberUpdatedState(status)
@@ -1097,6 +1153,27 @@ private fun PlayerSession(
 
     val latestGoNext by rememberUpdatedState(goNext)
     val latestGoPrevious by rememberUpdatedState(goPrevious)
+    LaunchedEffect(goNext != null, goPrevious != null) {
+        onPipSkipChange(goPrevious != null, goNext != null)
+    }
+    DisposableEffect(context) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(receiverContext: Context?, intent: Intent?) {
+                when (intent?.action) {
+                    ACTION_PIP_TOGGLE -> ui.togglePlayback()
+                    ACTION_PIP_PREVIOUS -> latestGoPrevious?.invoke()
+                    ACTION_PIP_NEXT -> latestGoNext?.invoke()
+                }
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(ACTION_PIP_TOGGLE)
+            addAction(ACTION_PIP_PREVIOUS)
+            addAction(ACTION_PIP_NEXT)
+        }
+        ContextCompat.registerReceiver(context, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
+        onDispose { context.unregisterReceiver(receiver) }
+    }
     DisposableEffect(Unit) {
         val controls = object : PlaybackControls {
             override fun play() {
@@ -1230,7 +1307,7 @@ private fun PlayerSession(
         flash(GestureHint.Message(sleepStopped, Icons.Rounded.Bedtime))
     }
 
-    BackHandler(enabled = !minimized) {
+    PlayerBackHandler(minimized) {
         val minimize = onMinimize
         when {
             ui.locked -> {
@@ -1264,7 +1341,9 @@ private fun PlayerSession(
                 val name = displayName(context, picked) ?: picked.lastPathSegment.orEmpty()
                 val id = withContext(Dispatchers.IO) { active.addSubtitle(context, picked, name) }
                 if (id != null) {
-                    runCatching { context.contentResolver.takePersistableUriPermission(picked, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
+                    if (DocumentsContract.isDocumentUri(context, picked)) {
+                        context.contentResolver.takePersistableUriPermission(picked, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
                     externalSubtitles[id] = SavedExternal(picked.toString(), name)
                     active.selectSubtitle(id)
                     rememberSubtitle(id)
@@ -1286,6 +1365,234 @@ private fun PlayerSession(
         ui.panY = clamped.translateY
     }
 
+    val loopPosition: () -> Long = {
+        extrapolatedPosition(anchorPosition, anchorUptime, status.state == PlaybackState.PLAYING, effectiveSpeed)
+            .coerceIn(0L, status.durationMs ?: Long.MAX_VALUE)
+    }
+    val startLoop: () -> Unit = {
+        val position = loopPosition()
+        ui.loopStartMs = position
+        if ((ui.loopEndMs ?: Long.MAX_VALUE) < position + LOOP_MIN_MS) ui.loopEndMs = null
+        flash(GestureHint.Message(context.getString(R.string.player_ab_a_set, formatDuration(position)), Icons.Rounded.Loop))
+    }
+    val endLoop: () -> Unit = {
+        val start = ui.loopStartMs
+        val position = loopPosition()
+        when {
+            start == null -> flash(GestureHint.Message(context.getString(R.string.player_ab_need_a), Icons.Rounded.Loop))
+            position < start + LOOP_MIN_MS -> flash(GestureHint.Message(context.getString(R.string.player_ab_b_after_a), Icons.Rounded.Loop))
+            else -> {
+                ui.loopEndMs = position
+                flash(GestureHint.Message(context.getString(R.string.player_ab_looping, formatDuration(start), formatDuration(position)), Icons.Rounded.Loop))
+            }
+        }
+    }
+    val clearLoop: () -> Unit = {
+        ui.loopStartMs = null
+        ui.loopEndMs = null
+        flash(GestureHint.Message(context.getString(R.string.player_ab_cleared), Icons.Rounded.Loop))
+    }
+    val cycleLoop: () -> Unit = {
+        when {
+            ui.loopStartMs == null -> startLoop()
+            ui.loopEndMs == null -> endLoop()
+            else -> clearLoop()
+        }
+        bump()
+    }
+
+    var screenshotNotice by remember { mutableStateOf<ScreenshotNotice?>(null) }
+    var screenshotBusy by remember { mutableStateOf(false) }
+    LaunchedEffect(screenshotNotice) {
+        if (screenshotNotice != null) {
+            delay(SCREENSHOT_NOTICE_MS)
+            screenshotNotice = null
+        }
+    }
+    fun takeScreenshot() {
+        val active = currentPlayer ?: return
+        if (screenshotBusy || !latestStatus.hasVideo) return
+        if (!ScreenshotStore.hasPermission(context)) {
+            val host = context.findActivity() as? LuckyActivity
+            val denied = { flash(GestureHint.Message(context.getString(R.string.player_screenshot_permission), Icons.Rounded.PhotoCamera)) }
+            if (host == null) {
+                denied()
+            } else {
+                host.requestLegacyStoragePermission { granted -> if (granted) takeScreenshot() else denied() }
+            }
+            return
+        }
+        screenshotBusy = true
+        view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+        scope.launch {
+            try {
+                val bitmap = active.screenshot()
+                val uri = bitmap?.let { withContext(Dispatchers.IO) { ScreenshotStore.save(context, it) } }
+                if (bitmap != null && uri != null) {
+                    screenshotNotice = ScreenshotNotice(uri, withContext(Dispatchers.Default) { screenshotPreview(bitmap) })
+                } else {
+                    flash(GestureHint.Message(context.getString(R.string.player_screenshot_failed), Icons.Rounded.PhotoCamera))
+                }
+            } finally {
+                screenshotBusy = false
+            }
+        }
+    }
+    val launchScreenshotIntent: (android.content.Intent) -> Unit = { intent ->
+        val host = context.findActivity() ?: context
+        runCatching { host.startActivity(intent) }
+            .onFailure { flash(GestureHint.Message(context.getString(R.string.player_screenshot_failed), Icons.Rounded.PhotoCamera)) }
+    }
+
+    val cycleFit: () -> Unit = {
+        val modes = FitMode.entries
+        val nextMode = modes[(modes.indexOf(ui.fit) + 1) % modes.size]
+        ui.fit = nextMode
+        ui.aspect = 0f
+        ui.resetZoom()
+        flash(GestureHint.Message(fitLabels.getValue(nextMode), Icons.Rounded.AspectRatio))
+        bump()
+    }
+    val toggleLock: () -> Unit = {
+        if (ui.locked) {
+            ui.locked = false
+            lockedHintVisible = false
+            bump()
+        } else {
+            ui.locked = true
+            controlsVisible = false
+            lockedHintVisible = true
+            interaction++
+            flash(GestureHint.Message(lockedText, Icons.Rounded.Lock))
+        }
+    }
+    val subtitlesOffText = stringResource(R.string.player_hint_subtitles_off)
+    val subtitlesTrackText = stringResource(R.string.player_hint_subtitles_track)
+    val audioTrackText = stringResource(R.string.player_hint_audio_track)
+    fun trackName(tracks: List<TrackInfo>, track: TrackInfo): String =
+        track.language?.let { languageDisplayName(it) } ?: context.getString(R.string.track_number, tracks.indexOf(track) + 1)
+
+    fun seekBy(deltaMs: Long) {
+        skip(deltaMs)
+        val zone = if (deltaMs < 0) -1 else 1
+        val now = SystemClock.uptimeMillis()
+        val step = (abs(deltaMs) / 1000).toInt()
+        val previousFeedback = tapFeedback
+        val seconds = if (previousFeedback != null && previousFeedback.zone == zone && now - previousFeedback.stamp < 1_000) {
+            previousFeedback.seconds + step
+        } else {
+            step
+        }
+        tapFeedback = TapSeekFeedback(zone, seconds, now)
+    }
+
+    fun stepSpeed(faster: Boolean) {
+        val current = ui.speed
+        val target = if (faster) SpeedPresets.firstOrNull { it > current + 0.001f } else SpeedPresets.lastOrNull { it < current - 0.001f }
+        if (target != null) {
+            ui.speed = target
+            flash(GestureHint.Speed(target))
+        }
+    }
+
+    fun cycleSubtitles() {
+        val active = currentPlayer ?: return
+        val tracks = latestStatus.subtitleTracks
+        if (tracks.isEmpty()) return
+        val choices = listOf<TrackInfo?>(null) + tracks
+        val position = choices.indexOfFirst { it?.index == latestStatus.selectedSubtitle }.coerceAtLeast(0)
+        val next = choices[(position + 1) % choices.size]
+        active.selectSubtitle(next?.index)
+        rememberSubtitle(next?.index)
+        val text = if (next == null) subtitlesOffText else subtitlesTrackText.format(trackName(tracks, next))
+        flash(GestureHint.Message(text, if (next == null) Icons.Rounded.ClosedCaptionDisabled else Icons.Rounded.ClosedCaption))
+    }
+
+    fun cycleAudio() {
+        val active = currentPlayer ?: return
+        val tracks = latestStatus.audioTracks
+        if (tracks.size < 2) return
+        val position = tracks.indexOfFirst { it.index == latestStatus.selectedAudio }.coerceAtLeast(0)
+        val next = tracks[(position + 1) % tracks.size]
+        active.selectAudio(next.index)
+        rememberAudio(next.index)
+        flash(GestureHint.Message(audioTrackText.format(trackName(tracks, next)), Icons.Rounded.MusicNote))
+    }
+
+    fun adjustVolume(raise: Boolean) {
+        if (raise) {
+            if (volume.atMax()) {
+                ui.volumeBoost = ((ui.volumeBoost + VOLUME_BOOST_STEP) * 10f).roundToInt().div(10f).coerceAtMost(VOLUME_BOOST_MAX)
+            } else {
+                volume.step(raise = true)
+            }
+        } else if (ui.volumeBoost > 1f) {
+            ui.volumeBoost = ((ui.volumeBoost - VOLUME_BOOST_STEP) * 10f).roundToInt().div(10f).coerceAtLeast(1f)
+        } else {
+            volume.step(raise = false)
+        }
+        val level = volume.level()
+        if (volumeConfig.rememberVolume) prefs.edit().putFloat(LuckyPrefs.PLAYER_VOLUME, level).apply()
+        volumeIndicator = VolumeIndicator(level, ui.volumeBoost)
+        volumeStamp++
+    }
+
+    fun toggleMute() {
+        volumeIndicator = VolumeIndicator(volume.toggleMute(), ui.volumeBoost)
+        volumeStamp++
+    }
+
+    fun startHold() {
+        if (config.holdSpeed > 0f && latestStatus.state == PlaybackState.PLAYING) {
+            holding = true
+            gestureActive = true
+            view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+            flash(GestureHint.Speed(config.holdSpeed))
+        }
+    }
+
+    fun endHold() {
+        holding = false
+        gestureActive = false
+    }
+
+    fun stepFrame(forward: Boolean) {
+        val active = currentPlayer ?: return
+        if (!latestStatus.hasVideo) return
+        if (latestStatus.state == PlaybackState.PLAYING) active.pause()
+        active.stepFrame(forward)
+    }
+
+    fun performAction(action: PlayerAction) {
+        action.seekMs(config.seekStepMs)?.let { delta ->
+            seekBy(delta)
+            return
+        }
+        when (action) {
+            PlayerAction.PLAY_PAUSE -> togglePlayback()
+            PlayerAction.PREVIOUS -> goPrevious?.invoke()
+            PlayerAction.NEXT -> goNext?.invoke()
+            PlayerAction.SPEED_DOWN -> stepSpeed(faster = false)
+            PlayerAction.SPEED_UP -> stepSpeed(faster = true)
+            PlayerAction.SCREENSHOT -> takeScreenshot()
+            PlayerAction.CYCLE_SUBTITLES -> cycleSubtitles()
+            PlayerAction.CYCLE_AUDIO -> cycleAudio()
+            PlayerAction.TOGGLE_FIT -> cycleFit()
+            PlayerAction.TOGGLE_LOCK -> toggleLock()
+            PlayerAction.MUTE -> toggleMute()
+            PlayerAction.QUICK_SETTINGS -> {
+                showQuick = true
+                bump()
+            }
+            PlayerAction.FRAME_BACK -> stepFrame(forward = false)
+            PlayerAction.FRAME_FORWARD -> stepFrame(forward = true)
+            PlayerAction.AB_LOOP -> cycleLoop()
+            PlayerAction.VOLUME_DOWN -> adjustVolume(raise = false)
+            PlayerAction.VOLUME_UP -> adjustVolume(raise = true)
+            else -> Unit
+        }
+    }
+
     val handler = object : PlayerGestureHandler {
         override fun onTap() {
             if (ui.locked) {
@@ -1298,40 +1605,31 @@ private fun PlayerSession(
         }
 
         override fun onDoubleTap(zone: Int) {
-            when (config.doubleTap) {
-                DoubleTapAction.PLAY_PAUSE -> togglePlayback()
-                DoubleTapAction.SEEK -> {
-                    if (zone == 0) {
-                        togglePlayback()
-                    } else {
-                        skip(zone * config.seekStepMs)
-                        val now = SystemClock.uptimeMillis()
-                        val step = (config.seekStepMs / 1000).toInt()
-                        val previousFeedback = tapFeedback
-                        val seconds = if (previousFeedback != null && previousFeedback.zone == zone && now - previousFeedback.stamp < 1_000) {
-                            previousFeedback.seconds + step
-                        } else {
-                            step
-                        }
-                        tapFeedback = TapSeekFeedback(zone, seconds, now)
-                    }
-                }
-                DoubleTapAction.OFF -> Unit
+            val slot = when {
+                zone < 0 -> ControlSlot.DOUBLE_TAP_LEFT
+                zone > 0 -> ControlSlot.DOUBLE_TAP_RIGHT
+                else -> ControlSlot.DOUBLE_TAP_CENTER
             }
+            val action = config.controls.action(slot)
+            if (action == PlayerAction.NONE) onTap() else performAction(action)
         }
 
         override fun onHoldStart() {
-            if (config.holdSpeed > 0f && latestStatus.state == PlaybackState.PLAYING) {
-                holding = true
-                gestureActive = true
+            val action = config.controls.action(ControlSlot.LONG_PRESS)
+            if (action.holds) {
+                startHold()
+            } else {
                 view.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
-                flash(GestureHint.Speed(config.holdSpeed))
+                performAction(action)
             }
         }
 
         override fun onHoldEnd() {
-            holding = false
-            gestureActive = false
+            if (config.controls.action(ControlSlot.LONG_PRESS).holds) endHold()
+        }
+
+        override fun onTwoFingerTap() {
+            performAction(config.controls.action(ControlSlot.TWO_FINGER_TAP))
         }
 
         override fun onSwipeStart(kind: SwipeKind) {
@@ -1431,83 +1729,36 @@ private fun PlayerSession(
         }
     }
 
-    val loopPosition: () -> Long = {
-        extrapolatedPosition(anchorPosition, anchorUptime, status.state == PlaybackState.PLAYING, effectiveSpeed)
-            .coerceIn(0L, status.durationMs ?: Long.MAX_VALUE)
-    }
-    val startLoop: () -> Unit = {
-        val position = loopPosition()
-        ui.loopStartMs = position
-        if ((ui.loopEndMs ?: Long.MAX_VALUE) < position + LOOP_MIN_MS) ui.loopEndMs = null
-        flash(GestureHint.Message(context.getString(R.string.player_ab_a_set, formatDuration(position)), Icons.Rounded.Loop))
-    }
-    val endLoop: () -> Unit = {
-        val start = ui.loopStartMs
-        val position = loopPosition()
-        when {
-            start == null -> flash(GestureHint.Message(context.getString(R.string.player_ab_need_a), Icons.Rounded.Loop))
-            position < start + LOOP_MIN_MS -> flash(GestureHint.Message(context.getString(R.string.player_ab_b_after_a), Icons.Rounded.Loop))
-            else -> {
-                ui.loopEndMs = position
-                flash(GestureHint.Message(context.getString(R.string.player_ab_looping, formatDuration(start), formatDuration(position)), Icons.Rounded.Loop))
-            }
-        }
-    }
-    val clearLoop: () -> Unit = {
-        ui.loopStartMs = null
-        ui.loopEndMs = null
-        flash(GestureHint.Message(context.getString(R.string.player_ab_cleared), Icons.Rounded.Loop))
-    }
-    val cycleLoop: () -> Unit = {
-        when {
-            ui.loopStartMs == null -> startLoop()
-            ui.loopEndMs == null -> endLoop()
-            else -> clearLoop()
-        }
-        bump()
-    }
-
-    var screenshotNotice by remember { mutableStateOf<ScreenshotNotice?>(null) }
-    var screenshotBusy by remember { mutableStateOf(false) }
-    LaunchedEffect(screenshotNotice) {
-        if (screenshotNotice != null) {
-            delay(SCREENSHOT_NOTICE_MS)
-            screenshotNotice = null
-        }
-    }
-    fun takeScreenshot() {
-        val active = currentPlayer ?: return
-        if (screenshotBusy || !latestStatus.hasVideo) return
-        if (!ScreenshotStore.hasPermission(context)) {
-            val host = context.findActivity() as? LuckyActivity
-            val denied = { flash(GestureHint.Message(context.getString(R.string.player_screenshot_permission), Icons.Rounded.PhotoCamera)) }
-            if (host == null) {
-                denied()
-            } else {
-                host.requestLegacyStoragePermission { granted -> if (granted) takeScreenshot() else denied() }
-            }
-            return
-        }
-        screenshotBusy = true
-        view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
-        scope.launch {
-            try {
-                val bitmap = active.screenshot()
-                val uri = bitmap?.let { withContext(Dispatchers.IO) { ScreenshotStore.save(context, it) } }
-                if (bitmap != null && uri != null) {
-                    screenshotNotice = ScreenshotNotice(uri, withContext(Dispatchers.Default) { screenshotPreview(bitmap) })
-                } else {
-                    flash(GestureHint.Message(context.getString(R.string.player_screenshot_failed), Icons.Rounded.PhotoCamera))
+    val latestKeysBlocked by rememberUpdatedState(showQuick || showSpeed || showSubtitles || showAudio || showEqualizer || showChapters)
+    DisposableEffect(keyActivity, minimized, inPip) {
+        val keyHandler: (KeyEvent) -> Boolean = keyHandler@{ event ->
+            val controls = volumeConfig.controls
+            val code = event.keyCode
+            val volumeKey = code == KeyEvent.KEYCODE_VOLUME_UP || code == KeyEvent.KEYCODE_VOLUME_DOWN
+            val action = when (code) {
+                KeyEvent.KEYCODE_VOLUME_UP -> controls.action(ControlSlot.VOLUME_UP_KEY)
+                KeyEvent.KEYCODE_VOLUME_DOWN -> controls.action(ControlSlot.VOLUME_DOWN_KEY)
+                else -> {
+                    if (latestKeysBlocked || event.isCtrlPressed || event.isAltPressed || event.isMetaPressed) return@keyHandler false
+                    controls.keys[code] ?: return@keyHandler false
                 }
-            } finally {
-                screenshotBusy = false
             }
+            val adjustsVolume = action == PlayerAction.VOLUME_UP || action == PlayerAction.VOLUME_DOWN
+            if (adjustsVolume && !volume.adjustable) return@keyHandler false
+            if (ui.locked && action !in PlayerAction.whenLocked) return@keyHandler volumeKey
+            when (event.action) {
+                KeyEvent.ACTION_DOWN -> when {
+                    action.holds -> if (event.repeatCount == 0) startHold()
+                    event.repeatCount == 0 || action.repeats -> performAction(action)
+                }
+                KeyEvent.ACTION_UP -> if (action.holds) endHold()
+            }
+            true
         }
-    }
-    val launchScreenshotIntent: (android.content.Intent) -> Unit = { intent ->
-        val host = context.findActivity() ?: context
-        runCatching { host.startActivity(intent) }
-            .onFailure { flash(GestureHint.Message(context.getString(R.string.player_screenshot_failed), Icons.Rounded.PhotoCamera)) }
+        if (keyActivity != null && !minimized && !inPip) keyActivity.keyHandler = keyHandler
+        onDispose {
+            if (keyActivity?.keyHandler === keyHandler) keyActivity.keyHandler = null
+        }
     }
 
     val barJob = remember { arrayOfNulls<Job>(1) }
@@ -1641,16 +1892,7 @@ private fun PlayerSession(
         look = config.subtitles,
         onDelay = { ui.subtitleDelayMs = it.coerceIn(-60_000L, 60_000L) },
         onScale = { ui.subtitleScale = it },
-        onLook = { look ->
-            prefs.edit()
-                .putInt(LuckyPrefs.SUBTITLE_SIZE, look.sizePercent)
-                .putString(LuckyPrefs.SUBTITLE_COLOR, look.color.key)
-                .putString(LuckyPrefs.SUBTITLE_EDGE, look.edge.key)
-                .putBoolean(LuckyPrefs.SUBTITLE_BOLD, look.bold)
-                .putString(LuckyPrefs.SUBTITLE_POSITION, look.position.key)
-                .putBoolean(LuckyPrefs.SUBTITLE_SYSTEM_STYLE, look.followSystem)
-                .apply()
-        }
+        onLook = profiles::saveSubtitleLook
     )
     val audioControls = AudioControlsState(
         delayMs = ui.audioDelayMs,
@@ -1663,8 +1905,8 @@ private fun PlayerSession(
         preset = config.equalizer.preset,
         onDelay = { ui.audioDelayMs = it },
         onBoost = { ui.volumeBoost = it.coerceIn(1f, VOLUME_BOOST_MAX) },
-        onNight = { prefs.edit().putBoolean(LuckyPrefs.AUDIO_NIGHT, it).apply() },
-        onDialogue = { prefs.edit().putBoolean(LuckyPrefs.AUDIO_DIALOGUE, it).apply() },
+        onNight = { profiles.set(LuckyPrefs.AUDIO_NIGHT, it) },
+        onDialogue = { profiles.set(LuckyPrefs.AUDIO_DIALOGUE, it) },
         onNormalize = { prefs.edit().putString(LuckyPrefs.AUDIO_NORMALIZE, (if (it) AudioNormalize.NORMALIZE else AudioNormalize.OFF).name).apply() },
         onChannels = { prefs.edit().putString(LuckyPrefs.AUDIO_CHANNELS, it.name).apply() },
         onBalance = { prefs.edit().putFloat(LuckyPrefs.AUDIO_BALANCE, it).apply() },
@@ -1762,8 +2004,9 @@ private fun PlayerSession(
                     .playerGestures(
                         GestureOptions(
                             locked = ui.locked,
-                            doubleTap = config.doubleTap != DoubleTapAction.OFF,
-                            hold = config.holdSpeed > 0f,
+                            doubleTap = config.controls.doubleTap,
+                            hold = config.controls.action(ControlSlot.LONG_PRESS).let { it != PlayerAction.NONE && (!it.holds || config.holdSpeed > 0f) },
+                            twoFinger = config.controls.action(ControlSlot.TWO_FINGER_TAP) != PlayerAction.NONE,
                             swipeSeek = config.swipeSeek,
                             swipeBrightness = config.swipeBrightness,
                             swipeVolume = config.swipeVolume,
@@ -1828,11 +2071,7 @@ private fun PlayerSession(
             CompositionLocalProvider(LocalPlayerPalette provides palette, LocalPlayerChromeStyle provides chromeStyle) {
                 LockedOverlay(
                     visible = lockedHintVisible,
-                    onUnlock = {
-                        ui.locked = false
-                        lockedHintVisible = false
-                        bump()
-                    },
+                    onUnlock = toggleLock,
                     modifier = Modifier
                         .align(Alignment.CenterStart)
                         .windowInsetsPadding(WindowInsets.safeDrawing)
@@ -1949,15 +2188,7 @@ private fun PlayerSession(
                                     flash(GestureHint.Message(if (enable) motionOnText else motionOffText, Icons.Rounded.AutoAwesomeMotion))
                                     bump()
                                 },
-                                onAspect = {
-                                    val modes = FitMode.entries
-                                    val nextMode = modes[(modes.indexOf(ui.fit) + 1) % modes.size]
-                                    ui.fit = nextMode
-                                    ui.aspect = 0f
-                                    ui.resetZoom()
-                                    flash(GestureHint.Message(fitLabels.getValue(nextMode), Icons.Rounded.AspectRatio))
-                                    bump()
-                                },
+                                onAspect = cycleFit,
                                 onRotate = {
                                     ui.manualOrientation = if (landscapeNow) {
                                         ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
@@ -2105,6 +2336,7 @@ private fun PlayerSession(
                                 if (showStats && player != null) {
                                     StatsPanel(
                                         status = status,
+                                        media = mediaInfo,
                                         speed = effectiveSpeed,
                                         upscaler = ui.upscaler,
                                         downscaler = ui.downscaler,
@@ -2126,6 +2358,7 @@ private fun PlayerSession(
                                             }
                                             bump()
                                         },
+                                        onScroll = { interaction++ },
                                         modifier = Modifier
                                             .align(Alignment.TopEnd)
                                             .padding(12.dp)
@@ -2205,13 +2438,7 @@ private fun PlayerSession(
                         }
                         if (chromeReady && QuickButton.LOCK.key in config.quickButtons) {
                             PlayerSideLock(
-                                onLock = {
-                                    ui.locked = true
-                                    controlsVisible = false
-                                    lockedHintVisible = true
-                                    interaction++
-                                    flash(GestureHint.Message(lockedText, Icons.Rounded.Lock))
-                                },
+                                onLock = toggleLock,
                                 modifier = Modifier
                                     .align(Alignment.CenterEnd)
                                     .padding(end = 16.dp)
@@ -2291,6 +2518,9 @@ private fun PlayerSession(
             panLimits = panLimitsFor(containerSize.width.toFloat(), containerSize.height.toFloat(), ui.videoShape, ui.transform),
             hdrSupported = caps.hdr10,
             actions = quickActions,
+            activeProfile = profiles.profileId,
+            onProfile = onSelectProfile,
+            onUpdateProfile = onUpdateProfile,
             tab = quickTab,
             onTab = { quickTab = it },
             scrollState = quickScrollState,
@@ -2300,7 +2530,7 @@ private fun PlayerSession(
     if (showEqualizer && !inPip) {
         EqualizerSheet(
             equalizer = config.equalizer,
-            onChange = { saveEqualizer(prefs, it) },
+            onChange = profiles::saveEqualizer,
             onDismiss = { showEqualizer = false }
         )
     }
@@ -2323,4 +2553,9 @@ private fun PlayerSession(
             onDismiss = { showSpeed = false }
         )
     }
+}
+
+@Composable
+private fun PlayerBackHandler(minimized: Boolean, onBack: () -> Unit) {
+    BackHandler(enabled = !minimized, onBack = onBack)
 }

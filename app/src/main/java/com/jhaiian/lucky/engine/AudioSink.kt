@@ -5,6 +5,7 @@ import android.media.AudioFormat
 import android.media.AudioTimestamp
 import android.media.AudioTrack
 import android.media.PlaybackParams
+import android.util.Log
 import androidx.annotation.Keep
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -71,6 +72,8 @@ class AudioSink internal constructor(private val route: AudioRoute) {
                 .setSpeed(speed)
                 .setPitch(1f)
                 .setAudioFallbackMode(PlaybackParams.AUDIO_FALLBACK_MODE_DEFAULT)
+        }.onFailure {
+            Log.w("AudioSink", "Could not apply playback speed", it)
         }
     }
 
@@ -161,7 +164,7 @@ class AudioSink internal constructor(private val route: AudioRoute) {
             timestampFrames = -1L
             lastPoll = 0L
             resumedAt = System.nanoTime()
-            runCatching { active.play() }
+            active.play()
         }
     }
 
@@ -170,7 +173,7 @@ class AudioSink internal constructor(private val route: AudioRoute) {
     fun pause() {
         val active = track ?: return
         if (active.playState == AudioTrack.PLAYSTATE_PLAYING) {
-            runCatching { active.pause() }
+            active.pause()
         }
         timestampFrames = -1L
     }
@@ -179,8 +182,8 @@ class AudioSink internal constructor(private val route: AudioRoute) {
     @Synchronized
     fun flush(): Boolean {
         val previous = track ?: return false
-        runCatching { previous.pause() }
-        runCatching { previous.flush() }
+        previous.pause()
+        previous.flush()
         previous.release()
         track = createTrack()
         return track != null
@@ -237,8 +240,8 @@ class AudioSink internal constructor(private val route: AudioRoute) {
     @Synchronized
     fun release() {
         track?.let {
-            runCatching { it.pause() }
-            runCatching { it.flush() }
+            it.pause()
+            it.flush()
             it.release()
         }
         track = null

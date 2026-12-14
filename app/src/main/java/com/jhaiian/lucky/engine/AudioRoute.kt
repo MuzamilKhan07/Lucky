@@ -109,13 +109,13 @@ internal class AudioRoute(context: Context) {
             override fun onAudioDevicesRemoved(removedDevices: Array<out AudioDeviceInfo>?) = schedule(notify)
         }
         callback = created
-        runCatching { manager.registerAudioDeviceCallback(created, handler) }
+        manager.registerAudioDeviceCallback(created, handler)
     }
 
     fun stopListening() {
         pending?.let { handler.removeCallbacks(it) }
         pending = null
-        callback?.let { runCatching { manager.unregisterAudioDeviceCallback(it) } }
+        callback?.let { manager.unregisterAudioDeviceCallback(it) }
         callback = null
     }
 

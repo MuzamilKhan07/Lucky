@@ -15,6 +15,7 @@ pub struct SubtitleStyle {
     pub shadow: f64,
     pub margin: f64,
     pub boxed: bool,
+    pub line_spacing: f64,
 }
 
 impl Default for SubtitleStyle {
@@ -30,6 +31,7 @@ impl Default for SubtitleStyle {
             shadow: 0.0,
             margin: 0.06,
             boxed: false,
+            line_spacing: 0.0,
         }
     }
 }

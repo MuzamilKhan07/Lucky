@@ -20,7 +20,6 @@ import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.engine.Chapter
+import com.jhaiian.lucky.ui.components.LuckySlider
 import com.jhaiian.lucky.ui.home.formatDuration
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import java.util.Locale
@@ -77,7 +77,7 @@ internal fun SpeedSection(speed: Float, onSpeed: (Float) -> Unit) {
             Text(formatSpeed(speed), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = colors.onSurface)
         }
     ) {
-        Slider(
+        LuckySlider(
             value = speed,
             onValueChange = { onSpeed(((it * 20).roundToInt() / 20f).coerceIn(0.25f, 4f)) },
             valueRange = 0.25f..4f,
@@ -109,7 +109,7 @@ internal fun ZoomAxisSection(title: String, value: Float, onChange: (Float) -> U
             )
         }
     ) {
-        Slider(
+        LuckySlider(
             value = value,
             onValueChange = { onChange((it * 100).roundToInt() / 100f) },
             valueRange = 0.5f..4f,
@@ -138,7 +138,7 @@ internal fun PanSection(title: String, value: Float, limit: Float, onChange: (Fl
             )
         }
     ) {
-        Slider(
+        LuckySlider(
             value = value.coerceIn(-bound, bound),
             onValueChange = { onChange(((it * 1000).roundToInt() / 1000f).coerceIn(-bound, bound)) },
             valueRange = -bound..bound,

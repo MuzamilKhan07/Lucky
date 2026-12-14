@@ -176,7 +176,7 @@ object VideoScanner {
         } catch (_: Exception) {
             Triple(0L, 0, 0)
         } finally {
-            runCatching { retriever.release() }
+            retriever.release()
         }
     }
 

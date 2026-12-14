@@ -31,6 +31,64 @@
     <string name="custom_theme_slot_status_bar">स्टेटस बार</string>
     <string name="custom_theme_slot_surface">ऊपरी बार और पैनल</string>
     <string name="custom_theme_slot_surface_variant">चिप और फ़ील्ड</string>
+    <string name="custom_themes_title">कस्टम थीम</string>
+    <string name="custom_themes_row_summary">लाइट और डार्क के लिए अपने रंग बनाएँ</string>
+    <string name="custom_themes_row_active">%1$s इस्तेमाल हो रही है</string>
+    <string name="custom_themes_intro">लाइट और डार्क मोड के लिए अपने रंगों वाली थीम बनाएँ। किसी थीम पर टैप करके उसे इस्तेमाल करें, या हर रंग को बारीकी से बदलने के लिए उसे एडिट करें।</string>
+    <string name="custom_themes_list_title">आपकी थीम</string>
+    <string name="custom_theme_create">थीम बनाएँ</string>
+    <string name="custom_theme_create_hint">अपने मौजूदा रंगों से शुरू करें</string>
+    <string name="custom_theme_empty_title">अभी कोई कस्टम थीम नहीं है</string>
+    <string name="custom_theme_empty_message">लाइब्रेरी, प्लेयर, मेन्यू और डायलॉग के लिए अपने रंग चुनने को एक थीम बनाएँ।</string>
+    <string name="custom_theme_active">इस्तेमाल में</string>
+    <string name="custom_theme_tap_to_apply">इस्तेमाल करने के लिए टैप करें</string>
+    <string name="custom_theme_edit">एडिट करें</string>
+    <string name="custom_theme_duplicate">डुप्लिकेट करें</string>
+    <string name="custom_theme_delete">हटाएँ</string>
+    <string name="custom_theme_more">और विकल्प</string>
+    <string name="custom_theme_copy_name">%1$s (कॉपी)</string>
+    <string name="custom_theme_default_name">मेरी थीम %1$d</string>
+    <string name="custom_theme_delete_title">यह थीम हटाएँ?</string>
+    <string name="custom_theme_delete_message">%1$s हमेशा के लिए हट जाएगी।</string>
+    <string name="custom_theme_discard_title">बदलाव छोड़ दें?</string>
+    <string name="custom_theme_discard_message">इस थीम में किए गए बदलाव अभी सेव नहीं हुए हैं।</string>
+    <string name="custom_theme_discard_action">छोड़ दें</string>
+    <string name="custom_theme_editor_new_title">नई थीम</string>
+    <string name="custom_theme_editor_edit_title">थीम एडिट करें</string>
+    <string name="custom_theme_name_label">थीम का नाम</string>
+    <string name="custom_theme_name_required">अपनी थीम को कोई नाम दें।</string>
+    <string name="custom_theme_name_duplicate">इस नाम की थीम पहले से मौजूद है।</string>
+    <string name="custom_theme_description_label">विवरण (वैकल्पिक)</string>
+    <string name="custom_theme_tab_colors">रंग</string>
+    <string name="custom_theme_tab_preview">प्रीव्यू</string>
+    <string name="custom_theme_reset">बदलाव पूर्ववत करें</string>
+    <string name="custom_theme_save">सेव करें</string>
+    <string name="custom_theme_color_restore">असली रंग वापस लाएँ</string>
+    <string name="custom_theme_palette_hint">लाइट और डार्क के रंग अलग-अलग होते हैं। दूसरे को बदलने के लिए ऊपर से मोड बदलें।</string>
+    <string name="color_hex_label">हेक्स कोड</string>
+    <string name="color_hue">ह्यू</string>
+    <string name="color_saturation">सैचुरेशन</string>
+    <string name="color_brightness">ब्राइटनेस</string>
+    <string name="color_apply">लागू करें</string>
+    <string name="custom_theme_preview_title">लाइव प्रीव्यू</string>
+    <string name="custom_theme_preview_subtitle">आप जो रंग बदल रहे हैं, उन्हीं से बनी Lucky की असली स्क्रीन।</string>
+    <string name="custom_theme_preview_screen_player">प्लेयर</string>
+    <string name="custom_theme_preview_screen_menu">वीडियो मेन्यू</string>
+    <string name="custom_theme_preview_screen_dialog">डायलॉग</string>
+    <string name="custom_theme_preview_screen_error">त्रुटि</string>
+    <string name="custom_theme_preview_video_second">पहाड़ों की सड़क यात्रा</string>
+    <string name="custom_theme_preview_video_third">शहर की रोशनी का टाइमलैप्स</string>
+    <string name="custom_theme_contrast_title">पढ़ने में आसानी</string>
+    <string name="custom_theme_contrast_subtitle">आसानी से पढ़ने के लिए टेक्स्ट का कंट्रास्ट अनुपात कम से कम 4.5:1 होना चाहिए।</string>
+    <string name="custom_theme_contrast_text_background">बैकग्राउंड पर टेक्स्ट</string>
+    <string name="custom_theme_contrast_secondary_background">बैकग्राउंड पर सेकेंडरी टेक्स्ट</string>
+    <string name="custom_theme_contrast_text_card">कार्ड पर टेक्स्ट</string>
+    <string name="custom_theme_contrast_on_primary">ऐक्सेंट पर टेक्स्ट</string>
+    <string name="custom_theme_contrast_button">बटन का टेक्स्ट</string>
+    <string name="custom_theme_contrast_popup">मेन्यू और डायलॉग का टेक्स्ट</string>
+    <string name="custom_theme_contrast_error">त्रुटि संदेश का टेक्स्ट</string>
+    <string name="custom_theme_contrast_good">अच्छा</string>
+    <string name="custom_theme_contrast_low">कम कंट्रास्ट</string>
     <string name="engine_section_title">इंजन</string>
     <string name="engine_label_version">Lucky इंजन</string>
     <string name="engine_label_abi">आर्किटेक्चर</string>
@@ -298,6 +356,19 @@
     <string name="settings_section_language">भाषा</string>
     <string name="settings_language">ऐप की भाषा</string>
     <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_section_launcher_icon">ऐप आइकन</string>
+    <string name="settings_launcher_icon_note">आपके लॉन्चर को नया आइकन दिखाने में कुछ सेकंड लग सकते हैं। कुछ लॉन्चर होम स्क्रीन से पुराना शॉर्टकट भी हटा देते हैं, इसलिए उसे दोबारा जोड़ना पड़ सकता है।</string>
+    <string name="launcher_icon_classic">क्लासिक</string>
+    <string name="launcher_icon_daylight">डेलाइट</string>
+    <string name="launcher_icon_violet">वायलेट</string>
+    <string name="launcher_icon_ocean">सागर</string>
+    <string name="launcher_icon_forest">जंगल</string>
+    <string name="launcher_icon_sunset">सूर्यास्त</string>
+    <string name="launcher_icon_rose">गुलाबी</string>
+    <string name="launcher_icon_midnight">मध्यरात्रि</string>
+    <string name="launcher_icon_noir">काला</string>
+    <string name="launcher_icon_christmas">क्रिसमस</string>
+    <string name="launcher_icon_doomsday">डूम्सडे</string>
     <string name="settings_section_system_bars">सिस्टम बार</string>
     <string name="settings_hide_status_bar">स्टेटस बार छिपाएं</string>
     <string name="settings_hide_status_bar_summary">देखने के लिए ऊपर से नीचे की ओर स्वाइप करें</string>
@@ -379,6 +450,12 @@
     <string name="settings_about_lib_glow_usage">OpenGL ES से वीडियो दिखाता है।</string>
     <string name="settings_about_lib_compose_usage">पूरा इंटरफ़ेस, आपकी लाइब्रेरी से लेकर प्लेयर तक।</string>
     <string name="settings_link_failed">इस लिंक को खोलने के लिए कोई ऐप नहीं मिला</string>
+    <string name="settings_support_title">Lucky को सपोर्ट करें</string>
+    <string name="settings_support_summary">Lucky को हमेशा मुफ़्त रखने में मदद करें। Lucky के डेवलपर को डोनेशन देने पर विचार करें।</string>
+    <string name="settings_support_heading">Lucky को हमेशा मुफ़्त रखने में मदद करें</string>
+    <string name="settings_support_text">Lucky एक स्वतंत्र, ओपन-सोर्स प्रोजेक्ट है, जिसे एक अकेले डेवलपर ने बनाया है। उनका मानना है कि हर किसी को बिना विज्ञापनों, पेवॉल या लॉक किए गए फ़ीचर्स के एक बेहतरीन वीडियो प्लेयर मिलना चाहिए।\n\nआपके डोनेशन से डेवलपमेंट, रखरखाव और आगे के सुधारों में मदद मिलती है। हर योगदान, चाहे कितना भी छोटा हो, बहुत मायने रखता है।\n\nLucky हमेशा मुफ़्त रहेगा। इस सफ़र का हिस्सा बनने के लिए धन्यवाद।</string>
+    <string name="settings_support_section_donate">डोनेट करें</string>
+    <string name="settings_support_instapay_summary">केवल फ़िलीपींस</string>
     <string name="player_aspect_auto">ऑटो</string>
     <string name="player_button_aspect">वीडियो साइज़</string>
     <string name="player_button_lock">स्क्रीन लॉक करें</string>
@@ -406,8 +483,6 @@
     <string name="player_screenshot_permission">स्क्रीनशॉट सेव करने के लिए स्टोरेज की अनुमति चाहिए</string>
     <string name="player_button_rotate">स्क्रीन घुमाएं</string>
     <string name="player_button_speed">स्पीड</string>
-    <string name="player_double_tap_play_pause">चलाएं या रोकें</string>
-    <string name="player_double_tap_seek">आगे-पीछे जाएं</string>
     <string name="player_fit_fill">काटकर भरें</string>
     <string name="player_fit_fit">स्क्रीन में फ़िट करें</string>
     <string name="player_fit_original">असली साइज़</string>
@@ -482,10 +557,59 @@
     <string name="settings_player_controls_timeout">कंट्रोल छिपाएं</string>
     <string name="settings_player_default_fit">डिफ़ॉल्ट वीडियो साइज़</string>
     <string name="settings_player_display">डिस्प्ले</string>
-    <string name="settings_player_double_tap_action">डबल टैप</string>
-    <string name="settings_player_double_tap_hint">आगे या पीछे जाने के लिए स्क्रीन के बाएं या दाएं हिस्से पर टैप करें। चलाने या रोकने के लिए बीच में डबल टैप करें।</string>
-    <string name="settings_player_gestures">जेस्चर</string>
     <string name="settings_player_gestures_note">स्वाइप स्क्रीन के सबसे ऊपरी या निचले किनारे से शुरू नहीं होते, इसलिए सिस्टम जेस्चर से नहीं टकराते।</string>
+    <string name="settings_player_gestures_page">जेस्चर और कुंजियां</string>
+    <string name="settings_player_gestures_page_summary">टैप, स्वाइप, वॉल्यूम कुंजियां और कीबोर्ड</string>
+    <string name="gestures_section_touch">टैप और दबाकर रखना</string>
+    <string name="gestures_section_touch_note">आगे-पीछे जाने की अवधि प्लेबैक में तय की जाती है। दो उंगलियों वाला टैप तेज़ और स्थिर होना चाहिए, ताकि पिंच ज़ूम काम करता रहे।</string>
+    <string name="gestures_section_swipes">स्वाइप और ज़ूम</string>
+    <string name="gestures_section_volume_keys">वॉल्यूम कुंजियां</string>
+    <string name="gestures_section_volume_keys_note">इन्हें बदलने पर वीडियो देखते समय सिस्टम का वॉल्यूम पैनल नहीं दिखेगा।</string>
+    <string name="gestures_section_keyboard">कीबोर्ड</string>
+    <string name="gestures_section_keyboard_note">जुड़े हुए कीबोर्ड पर कोई कुंजी दबाएं, उसकी क्रिया चलेगी। हर कुंजी एक ही क्रिया चलाती है।</string>
+    <string name="control_double_tap_left">बाईं ओर डबल टैप</string>
+    <string name="control_double_tap_center">बीच में डबल टैप</string>
+    <string name="control_double_tap_right">दाईं ओर डबल टैप</string>
+    <string name="control_long_press">दबाकर रखें</string>
+    <string name="control_two_finger_tap">दो उंगलियों से टैप</string>
+    <string name="control_volume_up_key">वॉल्यूम बढ़ाने की कुंजी</string>
+    <string name="control_volume_down_key">वॉल्यूम घटाने की कुंजी</string>
+    <string name="keys_add">कुंजी जोड़ें</string>
+    <string name="keys_reset">डिफ़ॉल्ट कुंजियां बहाल करें</string>
+    <string name="keys_remove">कुंजी हटाएं</string>
+    <string name="keys_empty">कोई कुंजी सेट नहीं है। कीबोर्ड से प्लेयर चलाने के लिए एक जोड़ें।</string>
+    <string name="keys_capture_hint">जिस कुंजी को इस्तेमाल करना है, उसे दबाएं।</string>
+    <string name="keys_capture_waiting">कुंजी दबाने का इंतज़ार है…</string>
+    <string name="keys_conflict">यह कुंजी पहले से “%1$s” चलाती है। यहां कोई क्रिया चुनने पर वह बदल जाएगी।</string>
+    <string name="key_space">स्पेस</string>
+    <string name="action_none">कुछ न करें</string>
+    <string name="action_play_pause">चलाएं या रोकें</string>
+    <string name="action_seek_back">पीछे जाएं</string>
+    <string name="action_seek_forward">आगे जाएं</string>
+    <string name="action_seek_back_5">5 सेकंड पीछे जाएं</string>
+    <string name="action_seek_forward_5">5 सेकंड आगे जाएं</string>
+    <string name="action_seek_back_30">30 सेकंड पीछे जाएं</string>
+    <string name="action_seek_forward_30">30 सेकंड आगे जाएं</string>
+    <string name="action_previous">पिछला वीडियो</string>
+    <string name="action_next">अगला वीडियो</string>
+    <string name="action_speed_down">धीमा करें</string>
+    <string name="action_speed_up">तेज़ करें</string>
+    <string name="action_hold_speed">दबाकर रखने पर तेज़ चलाएं</string>
+    <string name="action_screenshot">स्क्रीनशॉट लें</string>
+    <string name="action_cycle_subtitles">सबटाइटल बदलें</string>
+    <string name="action_cycle_audio">ऑडियो ट्रैक बदलें</string>
+    <string name="action_toggle_fit">तस्वीर का फ़िट बदलें</string>
+    <string name="action_toggle_lock">कंट्रोल लॉक या अनलॉक करें</string>
+    <string name="action_mute">म्यूट या अनम्यूट करें</string>
+    <string name="action_quick_settings">क्विक सेटिंग खोलें</string>
+    <string name="action_frame_back">पिछला फ़्रेम</string>
+    <string name="action_frame_forward">अगला फ़्रेम</string>
+    <string name="action_ab_loop">A-B लूप सेट करें</string>
+    <string name="action_volume_down">वॉल्यूम घटाएं</string>
+    <string name="action_volume_up">वॉल्यूम बढ़ाएं</string>
+    <string name="player_hint_subtitles_off">सबटाइटल बंद</string>
+    <string name="player_hint_subtitles_track">सबटाइटल: %1$s</string>
+    <string name="player_hint_audio_track">ऑडियो: %1$s</string>
     <string name="settings_player_hold_speed">दबाए रखकर तेज़ करें</string>
     <string name="settings_player_hold_speed_hint">वीडियो पर कहीं भी दबाए रखें, उंगली हटाने तक वीडियो तेज़ चलेगा।</string>
     <string name="settings_player_left_side">बाईं ओर ऊपर या नीचे स्वाइप करें</string>
@@ -508,6 +632,20 @@
     <string name="settings_player_show_remaining">बचा हुआ समय दिखाएं</string>
     <string name="settings_player_show_remaining_summary">कुल अवधि की जगह बचा हुआ समय दिखाएं</string>
     <string name="settings_player_subtitle_bold">बोल्ड टेक्स्ट</string>
+    <string name="settings_player_subtitle_font">फ़ॉन्ट</string>
+    <string name="settings_player_subtitle_font_default">डिफ़ॉल्ट</string>
+    <string name="settings_player_subtitle_font_unavailable">libass चालू होने और अपनी कैप्शन स्टाइल चुनने पर उपलब्ध</string>
+    <string name="settings_player_subtitle_font_hint">फ़ॉन्ट उन टेक्स्ट सबटाइटल पर लागू होते हैं जिन्हें libass दिखाता है। इंपोर्ट किए गए फ़ॉन्ट इसी डिवाइस पर रहते हैं।</string>
+    <string name="settings_player_subtitle_font_import">फ़ॉन्ट इंपोर्ट करें</string>
+    <string name="settings_player_subtitle_font_remove">%1$s हटाएँ</string>
+    <string name="settings_player_subtitle_font_added">फ़ॉन्ट जुड़ गया</string>
+    <string name="settings_player_subtitle_font_too_large">यह फ़ॉन्ट 20 MB से बड़ा है। कोई छोटी फ़ाइल चुनें</string>
+    <string name="settings_player_subtitle_font_too_many">आप ज़्यादा से ज़्यादा 20 फ़ॉन्ट रख सकते हैं। एक हटाकर दोबारा कोशिश करें</string>
+    <string name="settings_player_subtitle_font_unreadable">यह फ़ॉन्ट पढ़ा नहीं जा सका। .ttf, .otf या .ttc फ़ाइल चुनें</string>
+    <string name="settings_player_subtitle_edge_strength">आउटलाइन और शैडो की मोटाई</string>
+    <string name="settings_player_subtitle_box_color">बॉक्स का रंग</string>
+    <string name="settings_player_subtitle_box_opacity">बॉक्स की ओपेसिटी</string>
+    <string name="settings_player_subtitle_line_spacing">लाइनों के बीच की दूरी</string>
     <string name="settings_player_subtitle_color">टेक्स्ट का रंग</string>
     <string name="settings_player_subtitle_edge">टेक्स्ट स्टाइल</string>
     <string name="settings_player_subtitle_libass">टेक्स्ट सबटाइटल libass से दिखाएँ</string>
@@ -524,6 +662,10 @@
     <string name="settings_player_swipe_seek">स्वाइप करके आगे-पीछे जाएं</string>
     <string name="settings_player_swipe_seek_summary">वीडियो में आगे-पीछे जाने के लिए बाएं या दाएं स्लाइड करें</string>
     <string name="settings_player_swipe_volume">वॉल्यूम</string>
+    <string name="subtitle_box_black">काला</string>
+    <string name="subtitle_box_gray">स्लेटी</string>
+    <string name="subtitle_box_navy">गहरा नीला</string>
+    <string name="subtitle_box_wine">मैरून</string>
     <string name="subtitle_color_cyan">आसमानी</string>
     <string name="subtitle_color_green">हरा</string>
     <string name="subtitle_color_pink">गुलाबी</string>
@@ -1028,6 +1170,19 @@
     <string name="video_info_language">भाषा</string>
     <string name="video_info_bit_depth">बिट डेप्थ</string>
     <string name="value_bit_depth">%1$d-बिट</string>
+    <string name="video_info_overall_bitrate">कुल बिटरेट</string>
+    <string name="video_info_chapters">चैप्टर</string>
+    <string name="video_info_color_space">कलर स्पेस</string>
+    <string name="video_info_color_primaries">कलर प्राइमरी</string>
+    <string name="video_info_color_transfer">ट्रांसफ़र कर्व</string>
+    <string name="video_info_color_range">कलर रेंज</string>
+    <string name="video_info_rotation">रोटेशन</string>
+    <string name="video_info_scan_type">स्कैन का प्रकार</string>
+    <string name="value_scan_interlaced">इंटरलेस्ड</string>
+    <string name="video_info_sample_format">सैंपल फ़ॉर्मैट</string>
+    <string name="video_info_track_flags">फ़्लैग</string>
+    <string name="stats_video_bitrate">वीडियो बिटरेट</string>
+    <string name="stats_audio_bitrate">ऑडियो बिटरेट</string>
     <string name="video_info_reading">फ़ाइल की जानकारी पढ़ी जा रही है…</string>
     <string name="video_info_unreadable">Lucky इस फ़ाइल से और जानकारी नहीं पढ़ पाया।</string>
     <string name="library_stream_button">ऑनलाइन स्ट्रीम खोलें</string>
@@ -1047,4 +1202,127 @@
     <string name="stream_recent_remove">हाल की स्ट्रीम से हटाएं</string>
     <string name="stream_play">चलाएं</string>
     <string name="stream_error_message">इस स्ट्रीम से कनेक्ट नहीं हो सका। लिंक और अपना इंटरनेट कनेक्शन जांचें, फिर दोबारा कोशिश करें।</string>
+    <string name="settings_search_hint">सेटिंग खोजें</string>
+    <string name="settings_search_empty">कोई सेटिंग नहीं मिली</string>
+    <string name="settings_search_empty_hint">कोई छोटा शब्द या दूसरा शब्द आज़माकर देखें</string>
+    <string name="settings_search_closest">सटीक मिलान नहीं मिला। ये सबसे मिलती-जुलती सेटिंग हैं</string>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d नतीजा</item>
+        <item quantity="other">%1$d नतीजे</item>
+    </plurals>
+    <string name="settings_profiles_page">प्रोफ़ाइल</string>
+    <string name="settings_profiles_summary">सेव किए गए प्लेबैक सेटिंग के सेट के बीच बदलें</string>
+    <string name="profiles_intro">प्रोफ़ाइल में आपकी चुनी हुई हर सेटिंग की मौजूदा वैल्यू सेव होती है। इसे बाद में बदलने के लिए वीडियो चलते समय सेटिंग बदलें और प्लेयर सेटिंग में “प्रोफ़ाइल अपडेट करें” पर टैप करें।</string>
+    <string name="profiles_create">प्रोफ़ाइल बनाएं</string>
+    <string name="profiles_count">%2$d में से %1$d प्रोफ़ाइल</string>
+    <string name="profiles_full">%2$d में से %1$d प्रोफ़ाइल। नई बनाने के लिए कोई एक हटाएं</string>
+    <string name="profiles_empty_title">अभी कोई प्रोफ़ाइल नहीं है</string>
+    <string name="profiles_empty_message">सबटाइटल स्टाइल और स्पीड जैसी सेटिंग सेव करें और एक टैप में इनके बीच बदलें।</string>
+    <string name="profiles_list_title">सेव की गई प्रोफ़ाइल</string>
+    <string name="profile_default_badge">डिफ़ॉल्ट</string>
+    <string name="profile_editor_create_title">प्रोफ़ाइल बनाएं</string>
+    <string name="profile_editor_edit_title">प्रोफ़ाइल बदलें</string>
+    <string name="profile_name_label">नाम</string>
+    <string name="profile_name_taken">इस नाम की प्रोफ़ाइल पहले से मौजूद है</string>
+    <string name="profile_fields_label">सेव होने वाली सेटिंग</string>
+    <string name="profile_fields_note">हार्डवेयर डिकोडिंग, रेंडरर और ऑडियो पासथ्रू प्रोफ़ाइल में कभी सेव नहीं होते।</string>
+    <string name="profile_save">सेव करें</string>
+    <string name="profile_field_brightness">ब्राइटनेस</string>
+    <string name="profile_field_subtitle_style">सबटाइटल स्टाइल</string>
+    <string name="profile_field_subtitle_layout">सबटाइटल का साइज़ और जगह</string>
+    <string name="profile_action_edit">प्रोफ़ाइल बदलें</string>
+    <string name="profile_action_folders">फ़ोल्डर</string>
+    <string name="profile_action_default">डिफ़ॉल्ट के तौर पर इस्तेमाल करें</string>
+    <string name="profile_action_default_off">डिफ़ॉल्ट के तौर पर इस्तेमाल बंद करें</string>
+    <string name="profile_action_delete">प्रोफ़ाइल हटाएं</string>
+    <string name="profile_delete_title">यह प्रोफ़ाइल हटाएँ?</string>
+    <string name="profile_delete_message">“%1$s” हट जाएगी और उसके फ़ोल्डर से भी हटा दी जाएगी। आपकी बाकी सेटिंग वैसी ही रहेंगी।</string>
+    <string name="profile_folders_title">प्रोफ़ाइल के फ़ोल्डर</string>
+    <string name="profile_folders_header">आपके चुने फ़ोल्डर के वीडियो “%1$s” इस्तेमाल करेंगे। सबफ़ोल्डर भी यही इस्तेमाल करेंगे, जब तक उनकी अपनी प्रोफ़ाइल न हो।</string>
+    <string name="profile_folders_empty">आपकी लाइब्रेरी में अभी कोई फ़ोल्डर नहीं है।</string>
+    <string name="profile_folder_used_by">%1$s इस्तेमाल करता है</string>
+    <string name="library_menu_folder_profile">फ़ोल्डर की प्रोफ़ाइल</string>
+    <string name="library_folder_profile_title">फ़ोल्डर की प्रोफ़ाइल</string>
+    <string name="library_folder_profile_header">“%1$s” और उसके सबफ़ोल्डर के वीडियो आपकी चुनी हुई प्रोफ़ाइल इस्तेमाल करेंगे।</string>
+    <string name="library_folder_profile_empty">अभी आपकी कोई प्रोफ़ाइल नहीं है। पहले सेटिंग में जाकर एक बनाएं।</string>
+    <string name="library_folder_profile_none">कोई नहीं</string>
+    <string name="library_folder_profile_inherited">ऊपर के फ़ोल्डर से %1$s इस्तेमाल हो रही है</string>
+    <string name="profile_section">प्रोफ़ाइल</string>
+    <string name="profile_none">कोई नहीं</string>
+    <string name="profile_update">प्रोफ़ाइल अपडेट करें</string>
+    <string name="profile_updated">प्रोफ़ाइल अपडेट हो गई</string>
+    <string name="profile_hint">इस प्रोफ़ाइल की सेटिंग में किए बदलाव प्लेयर बंद करने तक रहते हैं। इन्हें रखने के लिए “प्रोफ़ाइल अपडेट करें” पर टैप करें।</string>
+    <string name="settings_backup_section">बैकअप</string>
+    <string name="settings_backup_note">अपनी सेटिंग एक फ़ाइल में सेव करें, ताकि बाद में या किसी दूसरे डिवाइस पर उन्हें वापस ला सकें। लाइब्रेरी फ़ोल्डर, ऑनलाइन स्ट्रीम और देखने का इतिहास इसमें शामिल नहीं हैं।</string>
+    <string name="backup_export">सेटिंग एक्सपोर्ट करें</string>
+    <string name="backup_export_summary">पसंद, थीम, प्रोफ़ाइल और नियंत्रण एक फ़ाइल में सेव करें</string>
+    <string name="backup_import">सेटिंग इंपोर्ट करें</string>
+    <string name="backup_import_summary">Lucky की सेटिंग फ़ाइल से वापस लाएँ</string>
+    <string name="backup_exported">सेटिंग एक्सपोर्ट हो गईं</string>
+    <string name="backup_export_failed">फ़ाइल सेव नहीं हो सकी। कोई दूसरी जगह चुनकर फिर कोशिश करें।</string>
+    <string name="backup_error_not_backup">यह Lucky की सेटिंग फ़ाइल नहीं है।</string>
+    <string name="backup_error_too_new">यह फ़ाइल Lucky के नए वर्शन से बनी है। ऐप अपडेट करें और फिर कोशिश करें।</string>
+    <string name="backup_error_unreadable">यह फ़ाइल पढ़ी नहीं जा सकी।</string>
+    <string name="backup_preview_title">सेटिंग इंपोर्ट करें</string>
+    <string name="backup_preview_intro">फ़ाइल में ये हैं</string>
+    <string name="backup_mode_replace">बदलें</string>
+    <string name="backup_mode_replace_detail">फ़ाइल की सेटिंग, थीम और प्रोफ़ाइल इस्तेमाल होंगी। आपकी मौजूदा हट जाएँगी।</string>
+    <string name="backup_mode_merge">जोड़ें</string>
+    <string name="backup_mode_merge_detail">आपकी सेटिंग वैसी ही रहेंगी और फ़ाइल की थीम और प्रोफ़ाइल जुड़ जाएँगी। जो नाम पहले से हैं, उनके आगे नंबर लग जाएगा।</string>
+    <string name="backup_missing_fonts">सबटाइटल के ये फ़ॉन्ट इस डिवाइस पर इंस्टॉल नहीं हैं: %1$s। इनकी जगह डिफ़ॉल्ट फ़ॉन्ट इस्तेमाल होगा।</string>
+    <string name="backup_import_action">इंपोर्ट करें</string>
+    <string name="backup_imported">सेटिंग इंपोर्ट हो गईं</string>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d सेटिंग</item>
+        <item quantity="other">%d सेटिंग</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="one">%d कस्टम थीम</item>
+        <item quantity="other">%d कस्टम थीम</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="one">%d प्रोफ़ाइल</item>
+        <item quantity="other">%d प्रोफ़ाइल</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="one">सेटिंग इंपोर्ट हो गईं। सीमा %2$d होने के कारण %1$d प्रोफ़ाइल छोड़ दी गई।</item>
+        <item quantity="other">सेटिंग इंपोर्ट हो गईं। सीमा %2$d होने के कारण %1$d प्रोफ़ाइल छोड़ दी गईं।</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>डार्क, अंधेरा, रात, काला, एमोलेड, amoled, oled, लाइट, थीम, रंग-रूप, मोड</item>
+        <item>रंग, कलर, एक्सेंट, पैलेट, टिंट, डायनामिक, मोनेट, वॉलपेपर</item>
+        <item>भाषा, लैंग्वेज, अनुवाद, क्षेत्र</item>
+        <item>स्टेटस बार, नेविगेशन बार, फ़ुलस्क्रीन, इमर्सिव, छिपाएं, बार</item>
+        <item>डिकोडर, डिकोडिंग, हार्डवेयर, सॉफ़्टवेयर, mediacodec, कोडेक, फ़ॉलबैक, gpu</item>
+        <item>रेंडरर, रेंडरिंग, opengl, vulkan, ग्राफ़िक्स, gpu</item>
+        <item>स्केलिंग, अपस्केल, डाउनस्केल, शार्प, रिज़ॉल्यूशन, फ़िल्टर, lanczos, bilinear</item>
+        <item>स्मूद, गति, मोशन, इंटरपोलेशन, fps, फ़्रेम रेट, रिफ़्रेश, हर्ट्ज़</item>
+        <item>hdr, hdr10, dolby vision, टोन मैपिंग, sdr, ब्राइटनेस, चमक, कलर गैमट</item>
+        <item>कैलिब्रेशन, कैलिब्रेट, गामा, ब्लैक लेवल, व्हाइट लेवल, डिस्प्ले, स्क्रीन</item>
+        <item>डीइंटरलेस, डीइंटरलेसिंग, इंटरलेस्ड</item>
+        <item>ऑडियो, आवाज़, ध्वनि, इक्वलाइज़र, eq, बास, ट्रेबल, वॉल्यूम</item>
+        <item>नाइट मोड, संवाद, डायलॉग, बोल, स्पष्टता, कंप्रेशन, डायनामिक रेंज</item>
+        <item>पासथ्रू, बिटस्ट्रीम, dts, atmos, hdmi, रिसीवर, spdif, सराउंड</item>
+        <item>चैनल, स्टीरियो, मोनो, बैलेंस, डाउनमिक्स, सराउंड</item>
+        <item>नॉर्मलाइज़, नॉर्मलाइज़ेशन, लाउडनेस, replaygain, स्तर</item>
+        <item>सबटाइटल, उपशीर्षक, कैप्शन, cc, srt, ass, libass, फ़ॉन्ट, टेक्स्ट, बैकग्राउंड, बॉक्स, आउटलाइन, शैडो, लाइन स्पेसिंग</item>
+        <item>जेस्चर, स्वाइप, टैप, डबल टैप, पिंच, ज़ूम, दबाए रखें, सीक, आगे-पीछे, कीबोर्ड, शॉर्टकट, कुंजी, वॉल्यूम बटन, दो उंगलियां</item>
+        <item>कंट्रोल, बटन, टाइमआउट, ओवरले, घड़ी, बचा हुआ, क्विक</item>
+        <item>ओरिएंटेशन, घुमाएं, रोटेट, रोटेशन, लैंडस्केप, पोर्ट्रेट, ऑटो रोटेट</item>
+        <item>फ़िट, आस्पेक्ट, अनुपात, क्रॉप, खींचें, फ़िल, ज़ूम</item>
+        <item>pip, पिक्चर इन पिक्चर, बैकग्राउंड, फ़्लोटिंग, पॉपअप, सिर्फ़ ऑडियो</item>
+        <item>दोहराएं, रिपीट, लूप, ऑटोप्ले, अगला, कतार, प्लेलिस्ट</item>
+        <item>इतिहास, हिस्ट्री, देखा हुआ, फिर से शुरू, जारी रखें, प्रगति, साफ़ करें, याद रखें</item>
+        <item>लाइब्रेरी, फ़ोल्डर, स्कैन, थंबनेल, ग्रिड, वीडियो, स्टोरेज</item>
+        <item>अपडेट, अपग्रेड, वर्शन, बीटा, चेंजलॉग, रिलीज़</item>
+        <item>क्रैश, लॉग, बग, गड़बड़ी, एरर, रिपोर्ट</item>
+        <item>जानकारी, लाइसेंस, discord, reddit, समुदाय, कम्युनिटी, क्रेडिट, लाइब्रेरी</item>
+        <item>स्पीड, गति, रफ़्तार, तेज़, धीमा, टेम्पो</item>
+        <item>रंग-रूप, लेआउट, स्टाइल, आकार, सीक बार, प्रोग्रेस बार, ग्लो</item>
+        <item>कस्टम, थीम, रंग, पैलेट, पर्सनलाइज़, कलर पिकर, हेक्स, एडिटर, कंट्रास्ट</item>
+        <item>प्रोफ़ाइल, प्रोफाइल, प्रीसेट, सेव की गई सेटिंग, बदलें, फ़ोल्डर के हिसाब से, डिफ़ॉल्ट प्रोफ़ाइल</item>
+        <item>बैकअप, रीस्टोर, वापस लाएँ, एक्सपोर्ट, इंपोर्ट, ट्रांसफ़र, सेटिंग सेव करें, सेटिंग फ़ाइल</item>
+        <item>आइकन, ऐप आइकन, लोगो, होम स्क्रीन, शॉर्टकट, लॉन्चर, दिखावट</item>
+        <item>सपोर्ट, डोनेट, डोनेशन, दान, कॉफ़ी, चंदा, योगदान, मदद, स्पॉन्सर</item>
+    </string-array>
 </resources>

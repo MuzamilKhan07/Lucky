@@ -85,7 +85,7 @@ internal fun rememberHdrHeadroom(activity: Activity?): Float {
                     display.registerHdrSdrRatioChangedListener(ContextCompat.getMainExecutor(activity), listener)
                 }.isSuccess
                 onDispose {
-                    if (registered) runCatching { display.unregisterHdrSdrRatioChangedListener(listener) }
+                    if (registered) display.unregisterHdrSdrRatioChangedListener(listener)
                 }
             }
         }
@@ -130,7 +130,7 @@ internal fun applyColorMode(activity: Activity?, output: DisplayOutput) {
         DisplayOutput.DISPLAY_P3 -> ActivityInfo.COLOR_MODE_WIDE_COLOR_GAMUT
         DisplayOutput.SRGB -> ActivityInfo.COLOR_MODE_DEFAULT
     }
-    if (window.colorMode != mode) runCatching { window.colorMode = mode }
+    if (window.colorMode != mode) window.colorMode = mode
 }
 
 data class DolbyVision(val profile: Int, val compatibility: Int) {
@@ -158,7 +158,7 @@ internal fun stripeThickness(activity: Activity?): Int {
     } else {
         val size = android.graphics.Point()
         @Suppress("DEPRECATION")
-        runCatching { display.getRealSize(size) }
+        display.getRealSize(size)
         maxOf(size.x, size.y)
     }
     return if (physical <= 0 || rendered <= 0 || physical == rendered) 1 else 3

@@ -32,6 +32,66 @@
     <string name="custom_theme_slot_status_bar">Status bar</string>
     <string name="custom_theme_slot_surface">Top bars and panels</string>
     <string name="custom_theme_slot_surface_variant">Chips and fields</string>
+    <string name="custom_themes_title">Custom themes</string>
+    <string name="custom_themes_row_summary">Build your own colors for light and dark</string>
+    <string name="custom_themes_row_active">Using %1$s</string>
+    <string name="custom_themes_intro">Make a theme with your own colors for light and dark mode. Tap a theme to use it, or edit it to fine-tune every color.</string>
+    <string name="custom_themes_list_title">Your themes</string>
+    <string name="custom_theme_create">Create theme</string>
+    <string name="custom_theme_create_hint">Start from your current colors</string>
+    <string name="custom_theme_empty_title">No custom themes yet</string>
+    <string name="custom_theme_empty_message">Create one to pick your own colors for the library, player, menus and dialogs.</string>
+    <string name="custom_theme_active">In use</string>
+    <string name="custom_theme_tap_to_apply">Tap to use</string>
+    <string name="custom_theme_edit">Edit</string>
+    <string name="custom_theme_duplicate">Duplicate</string>
+    <string name="custom_theme_delete">Delete</string>
+    <string name="custom_theme_more">More options</string>
+    <string name="custom_theme_copy_name">%1$s (copy)</string>
+    <string name="custom_theme_default_name">My theme %1$d</string>
+    <string name="custom_theme_delete_title">Delete this theme?</string>
+    <string name="custom_theme_delete_message">%1$s will be deleted for good.</string>
+    <string name="custom_theme_discard_title">Discard changes?</string>
+    <string name="custom_theme_discard_message">Your edits to this theme haven’t been saved yet.</string>
+    <string name="custom_theme_discard_action">Discard</string>
+    <string name="custom_theme_editor_new_title">New theme</string>
+    <string name="custom_theme_editor_edit_title">Edit theme</string>
+    <string name="custom_theme_name_label">Theme name</string>
+    <string name="custom_theme_name_required">Give your theme a name.</string>
+    <string name="custom_theme_name_duplicate">You already have a theme with this name.</string>
+    <string name="custom_theme_description_label">Description (optional)</string>
+    <string name="custom_theme_tab_colors">Colors</string>
+    <string name="custom_theme_tab_preview">Preview</string>
+    <string name="custom_theme_reset">Undo changes</string>
+    <string name="custom_theme_save">Save</string>
+    <string name="custom_theme_color_restore">Restore original color</string>
+    <string name="custom_theme_palette_hint">Light and dark each have their own colors. Switch the mode above to edit the other one.</string>
+    <string name="color_hex_label">Hex code</string>
+    <string name="color_hue">Hue</string>
+    <string name="color_saturation">Saturation</string>
+    <string name="color_brightness">Brightness</string>
+    <string name="color_apply">Apply</string>
+    <string name="custom_theme_preview_title">Live preview</string>
+    <string name="custom_theme_preview_subtitle">Real Lucky screens drawn with the colors you’re editing.</string>
+    <string name="custom_theme_preview_screen_player">Player</string>
+    <string name="custom_theme_preview_screen_menu">Video menu</string>
+    <string name="custom_theme_preview_screen_dialog">Dialog</string>
+    <string name="custom_theme_preview_screen_error">Error</string>
+    <string name="custom_theme_preview_video_second">Mountain road trip</string>
+    <string name="custom_theme_preview_video_third">City lights timelapse</string>
+    <string name="custom_theme_contrast_title">Readability</string>
+    <string name="custom_theme_contrast_subtitle">Text should reach a contrast ratio of at least 4.5:1 to stay easy to read.</string>
+    <string name="custom_theme_contrast_text_background">Text on background</string>
+    <string name="custom_theme_contrast_secondary_background">Secondary text on background</string>
+    <string name="custom_theme_contrast_text_card">Text on cards</string>
+    <string name="custom_theme_contrast_on_primary">Text on accent</string>
+    <string name="custom_theme_contrast_button">Button text</string>
+    <string name="custom_theme_contrast_popup">Menu and dialog text</string>
+    <string name="custom_theme_contrast_error">Error message text</string>
+    <string name="custom_theme_contrast_good">Good</string>
+    <string name="custom_theme_contrast_low">Low contrast</string>
+    <string name="custom_theme_preview_url_sample" translatable="false">htp://example.com/movie</string>
+    <string name="custom_theme_contrast_sample" translatable="false">Aa</string>
     <string name="engine_section_title">Engine</string>
     <string name="engine_label_version">Lucky engine</string>
     <string name="engine_label_abi">Architecture</string>
@@ -318,6 +378,19 @@
     <string name="language_name_portuguese_brazil" translatable="false">Português (Brasil)</string>
     <string name="language_name_russian" translatable="false">Русский</string>
     <string name="language_name_hindi" translatable="false">हिन्दी</string>
+    <string name="settings_section_launcher_icon">App icon</string>
+    <string name="settings_launcher_icon_note">Your launcher may take a few seconds to show the new icon. Some launchers also remove the old shortcut from your home screen, so you may need to add it again.</string>
+    <string name="launcher_icon_classic">Classic</string>
+    <string name="launcher_icon_daylight">Daylight</string>
+    <string name="launcher_icon_violet">Violet</string>
+    <string name="launcher_icon_ocean">Ocean</string>
+    <string name="launcher_icon_forest">Forest</string>
+    <string name="launcher_icon_sunset">Sunset</string>
+    <string name="launcher_icon_rose">Rose</string>
+    <string name="launcher_icon_midnight">Midnight</string>
+    <string name="launcher_icon_noir">Noir</string>
+    <string name="launcher_icon_christmas">Christmas</string>
+    <string name="launcher_icon_doomsday">Doomsday</string>
     <string name="settings_section_system_bars">System bars</string>
     <string name="settings_hide_status_bar">Hide status bar</string>
     <string name="settings_hide_status_bar_summary">Swipe down from the top to peek</string>
@@ -415,6 +488,21 @@
     <string name="settings_license_mit_apache" translatable="false">MIT / Apache-2.0</string>
     <string name="settings_license_apache" translatable="false">Apache-2.0</string>
     <string name="settings_link_failed">No app found to open this link</string>
+    <string name="settings_support_title">Support Lucky</string>
+    <string name="settings_support_summary">Help keep Lucky free forever. Consider making a donation to the Lucky developer.</string>
+    <string name="settings_support_heading">Help keep Lucky free forever</string>
+    <string name="settings_support_text">Lucky is an independent, open-source project built by one developer who believes everyone deserves a great video player without ads, paywalls, or locked features.\n\nYour donations support continued development, maintenance, and future improvements. Every contribution, no matter how small, means a lot.\n\nLucky will always remain free. Thank you for being part of this journey.</string>
+    <string name="settings_support_section_donate">Donate</string>
+    <string name="settings_support_instapay_summary">Philippines only</string>
+    <string name="settings_support_patreon" translatable="false">Patreon</string>
+    <string name="settings_support_patreon_url" translatable="false">patreon.com/Jhaiian</string>
+    <string name="settings_support_kofi" translatable="false">Ko-fi</string>
+    <string name="settings_support_kofi_url" translatable="false">ko-fi.com/jhaiian</string>
+    <string name="settings_support_paypal" translatable="false">PayPal</string>
+    <string name="settings_support_paypal_url" translatable="false">paypal.me/jhaiian</string>
+    <string name="settings_support_instapay" translatable="false">InstaPay QR</string>
+    <string name="settings_support_bmc" translatable="false">Buy Me a Coffee</string>
+    <string name="settings_support_bmc_url" translatable="false">buymeacoffee.com/jhaiian</string>
     <string name="player_aspect_auto">Auto</string>
     <string name="player_button_aspect">Video size</string>
     <string name="player_button_lock">Lock screen</string>
@@ -442,8 +530,6 @@
     <string name="player_screenshot_permission">Storage permission is needed to save screenshots</string>
     <string name="player_button_rotate">Rotate screen</string>
     <string name="player_button_speed">Speed</string>
-    <string name="player_double_tap_play_pause">Play or pause</string>
-    <string name="player_double_tap_seek">Skip back and forward</string>
     <string name="player_fit_fill">Crop to fill</string>
     <string name="player_fit_fit">Fit to screen</string>
     <string name="player_fit_original">Original size</string>
@@ -518,10 +604,59 @@
     <string name="settings_player_controls_timeout">Hide controls after</string>
     <string name="settings_player_default_fit">Default video size</string>
     <string name="settings_player_display">Display</string>
-    <string name="settings_player_double_tap_action">Double tap</string>
-    <string name="settings_player_double_tap_hint">When skipping, tap the left or right side of the screen. Double tap the middle to play or pause.</string>
-    <string name="settings_player_gestures">Gestures</string>
     <string name="settings_player_gestures_note">Swipes don’t start at the very top or bottom edge, so they won’t clash with system gestures.</string>
+    <string name="settings_player_gestures_page">Gestures and keys</string>
+    <string name="settings_player_gestures_page_summary">Taps, swipes, volume keys and keyboard</string>
+    <string name="gestures_section_touch">Taps and presses</string>
+    <string name="gestures_section_touch_note">Skipping uses the amount set under Playback. A two-finger tap has to be quick and still, so pinch zoom keeps working.</string>
+    <string name="gestures_section_swipes">Swipes and zoom</string>
+    <string name="gestures_section_volume_keys">Volume keys</string>
+    <string name="gestures_section_volume_keys_note">If you change these, the system volume panel won’t show while you watch.</string>
+    <string name="gestures_section_keyboard">Keyboard</string>
+    <string name="gestures_section_keyboard_note">Press a key on a connected keyboard to run its action. Each key runs one action.</string>
+    <string name="control_double_tap_left">Double tap on the left</string>
+    <string name="control_double_tap_center">Double tap in the middle</string>
+    <string name="control_double_tap_right">Double tap on the right</string>
+    <string name="control_long_press">Press and hold</string>
+    <string name="control_two_finger_tap">Two-finger tap</string>
+    <string name="control_volume_up_key">Volume up key</string>
+    <string name="control_volume_down_key">Volume down key</string>
+    <string name="keys_add">Add a key</string>
+    <string name="keys_reset">Restore default keys</string>
+    <string name="keys_remove">Remove key</string>
+    <string name="keys_empty">No keys set. Add one to control the player from a keyboard.</string>
+    <string name="keys_capture_hint">Press the key you want to use.</string>
+    <string name="keys_capture_waiting">Waiting for a key…</string>
+    <string name="keys_conflict">This key already runs “%1$s”. Choosing an action here replaces it.</string>
+    <string name="key_space">Space</string>
+    <string name="action_none">Do nothing</string>
+    <string name="action_play_pause">Play or pause</string>
+    <string name="action_seek_back">Skip back</string>
+    <string name="action_seek_forward">Skip forward</string>
+    <string name="action_seek_back_5">Skip back 5 seconds</string>
+    <string name="action_seek_forward_5">Skip forward 5 seconds</string>
+    <string name="action_seek_back_30">Skip back 30 seconds</string>
+    <string name="action_seek_forward_30">Skip forward 30 seconds</string>
+    <string name="action_previous">Previous video</string>
+    <string name="action_next">Next video</string>
+    <string name="action_speed_down">Slower</string>
+    <string name="action_speed_up">Faster</string>
+    <string name="action_hold_speed">Hold to speed up</string>
+    <string name="action_screenshot">Take a screenshot</string>
+    <string name="action_cycle_subtitles">Switch subtitles</string>
+    <string name="action_cycle_audio">Switch audio track</string>
+    <string name="action_toggle_fit">Change picture fit</string>
+    <string name="action_toggle_lock">Lock or unlock controls</string>
+    <string name="action_mute">Mute or unmute</string>
+    <string name="action_quick_settings">Open quick settings</string>
+    <string name="action_frame_back">Previous frame</string>
+    <string name="action_frame_forward">Next frame</string>
+    <string name="action_ab_loop">Set A-B loop</string>
+    <string name="action_volume_down">Volume down</string>
+    <string name="action_volume_up">Volume up</string>
+    <string name="player_hint_subtitles_off">Subtitles off</string>
+    <string name="player_hint_subtitles_track">Subtitles: %1$s</string>
+    <string name="player_hint_audio_track">Audio: %1$s</string>
     <string name="settings_player_hold_speed">Hold to speed up</string>
     <string name="settings_player_hold_speed_hint">Press and hold anywhere on the video to play faster until you let go.</string>
     <string name="settings_player_left_side">Swipe up or down on the left side</string>
@@ -544,6 +679,20 @@
     <string name="settings_player_show_remaining">Show time left</string>
     <string name="settings_player_show_remaining_summary">Show the remaining time instead of the total length</string>
     <string name="settings_player_subtitle_bold">Bold text</string>
+    <string name="settings_player_subtitle_font">Font</string>
+    <string name="settings_player_subtitle_font_default">Default</string>
+    <string name="settings_player_subtitle_font_unavailable">Available with libass and your own caption style</string>
+    <string name="settings_player_subtitle_font_hint">Fonts apply to text subtitles drawn with libass. Imported fonts stay on this device.</string>
+    <string name="settings_player_subtitle_font_import">Import font</string>
+    <string name="settings_player_subtitle_font_remove">Remove %1$s</string>
+    <string name="settings_player_subtitle_font_added">Font added</string>
+    <string name="settings_player_subtitle_font_too_large">That font is larger than 20 MB. Choose a smaller file</string>
+    <string name="settings_player_subtitle_font_too_many">You can keep up to 20 fonts. Remove one and try again</string>
+    <string name="settings_player_subtitle_font_unreadable">Couldn’t read that font. Choose a .ttf, .otf or .ttc file</string>
+    <string name="settings_player_subtitle_edge_strength">Outline and shadow thickness</string>
+    <string name="settings_player_subtitle_box_color">Box color</string>
+    <string name="settings_player_subtitle_box_opacity">Box opacity</string>
+    <string name="settings_player_subtitle_line_spacing">Line spacing</string>
     <string name="settings_player_subtitle_color">Text color</string>
     <string name="settings_player_subtitle_edge">Text style</string>
     <string name="settings_player_subtitle_libass">Render text subtitles with libass</string>
@@ -560,6 +709,10 @@
     <string name="settings_player_swipe_seek">Swipe to seek</string>
     <string name="settings_player_swipe_seek_summary">Slide left or right to move through the video</string>
     <string name="settings_player_swipe_volume">Volume</string>
+    <string name="subtitle_box_black">Black</string>
+    <string name="subtitle_box_gray">Gray</string>
+    <string name="subtitle_box_navy">Navy</string>
+    <string name="subtitle_box_wine">Wine</string>
     <string name="subtitle_color_cyan">Cyan</string>
     <string name="subtitle_color_green">Green</string>
     <string name="subtitle_color_pink">Pink</string>
@@ -1064,6 +1217,21 @@
     <string name="video_info_language">Language</string>
     <string name="video_info_bit_depth">Bit depth</string>
     <string name="value_bit_depth">%1$d-bit</string>
+    <string name="video_info_overall_bitrate">Overall bitrate</string>
+    <string name="video_info_chapters">Chapters</string>
+    <string name="video_info_color_space">Color space</string>
+    <string name="video_info_color_primaries">Color primaries</string>
+    <string name="video_info_color_transfer">Transfer curve</string>
+    <string name="video_info_color_range">Color range</string>
+    <string name="video_info_rotation">Rotation</string>
+    <string name="video_info_scan_type">Scan type</string>
+    <string name="value_scan_interlaced">Interlaced</string>
+    <string name="video_info_sample_format">Sample format</string>
+    <string name="video_info_track_flags">Flags</string>
+    <string name="stats_video_bitrate">Video bitrate</string>
+    <string name="stats_audio_bitrate">Audio bitrate</string>
+    <string name="value_bitrate_estimated" translatable="false">≈ %1$s</string>
+    <string name="value_rotation_degrees" translatable="false">%1$d°</string>
     <string name="video_info_reading">Reading file details…</string>
     <string name="video_info_unreadable">Lucky couldn’t read more details from this file.</string>
     <string name="stream_url_hint" translatable="false">https://example.com/video.m3u8</string>
@@ -1085,4 +1253,127 @@
     <string name="stream_recent_remove">Remove from recent streams</string>
     <string name="stream_play">Play</string>
     <string name="stream_error_message">Couldn’t connect to this stream. Check the link and your internet connection, then try again.</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_empty">No settings match</string>
+    <string name="settings_search_empty_hint">Try a shorter word or a different term</string>
+    <string name="settings_search_closest">No exact match. Here are the closest settings</string>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <string name="settings_profiles_page">Profiles</string>
+    <string name="settings_profiles_summary">Switch between saved sets of playback settings</string>
+    <string name="profiles_intro">A profile saves the current value of each setting you tick. To change one later, adjust it while a video plays, then tap Update profile in the player settings.</string>
+    <string name="profiles_create">Create profile</string>
+    <string name="profiles_count">%1$d of %2$d profiles</string>
+    <string name="profiles_full">%1$d of %2$d profiles. Delete one to create another</string>
+    <string name="profiles_empty_title">No profiles yet</string>
+    <string name="profiles_empty_message">Save settings like subtitle style and speed, then switch between them in one tap.</string>
+    <string name="profiles_list_title">Saved profiles</string>
+    <string name="profile_default_badge">Default</string>
+    <string name="profile_editor_create_title">Create profile</string>
+    <string name="profile_editor_edit_title">Edit profile</string>
+    <string name="profile_name_label">Name</string>
+    <string name="profile_name_taken">A profile with this name already exists</string>
+    <string name="profile_fields_label">Settings to save</string>
+    <string name="profile_fields_note">Hardware decoding, the renderer and audio passthrough are never saved in a profile.</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_field_brightness">Brightness</string>
+    <string name="profile_field_subtitle_style">Subtitle style</string>
+    <string name="profile_field_subtitle_layout">Subtitle size and position</string>
+    <string name="profile_action_edit">Edit profile</string>
+    <string name="profile_action_folders">Folders</string>
+    <string name="profile_action_default">Use as default</string>
+    <string name="profile_action_default_off">Stop using as default</string>
+    <string name="profile_action_delete">Delete profile</string>
+    <string name="profile_delete_title">Delete this profile?</string>
+    <string name="profile_delete_message">“%1$s” will be deleted and removed from its folders. Your other settings stay as they are.</string>
+    <string name="profile_folders_title">Profile folders</string>
+    <string name="profile_folders_header">Videos in the folders you choose use “%1$s”. Subfolders use it too unless they have their own profile.</string>
+    <string name="profile_folders_empty">Your library has no folders yet.</string>
+    <string name="profile_folder_used_by">Uses %1$s</string>
+    <string name="library_menu_folder_profile">Folder profile</string>
+    <string name="library_folder_profile_title">Folder profile</string>
+    <string name="library_folder_profile_header">Videos in “%1$s” and its subfolders use the profile you pick.</string>
+    <string name="library_folder_profile_empty">You have no profiles yet. Create one in Settings first.</string>
+    <string name="library_folder_profile_none">None</string>
+    <string name="library_folder_profile_inherited">Uses %1$s from a parent folder</string>
+    <string name="profile_section">Profile</string>
+    <string name="profile_none">None</string>
+    <string name="profile_update">Update profile</string>
+    <string name="profile_updated">Profile updated</string>
+    <string name="profile_hint">Changes to this profile’s settings last until you close the player. Tap Update profile to keep them.</string>
+    <string name="settings_backup_section">Backup</string>
+    <string name="settings_backup_note">Save your settings to a file to restore them later or on another device. Library folders, network streams and watch history aren’t included.</string>
+    <string name="backup_export">Export settings</string>
+    <string name="backup_export_summary">Save preferences, themes, profiles and controls to a file</string>
+    <string name="backup_import">Import settings</string>
+    <string name="backup_import_summary">Restore from a Lucky settings file</string>
+    <string name="backup_exported">Settings exported</string>
+    <string name="backup_export_failed">Couldn’t save the file. Choose another location and try again.</string>
+    <string name="backup_error_not_backup">This isn’t a Lucky settings file.</string>
+    <string name="backup_error_too_new">This file was made by a newer version of Lucky. Update the app and try again.</string>
+    <string name="backup_error_unreadable">Couldn’t read this file.</string>
+    <string name="backup_preview_title">Import settings</string>
+    <string name="backup_preview_intro">The file contains</string>
+    <string name="backup_mode_replace">Replace</string>
+    <string name="backup_mode_replace_detail">Use the settings, themes and profiles from the file. Yours are removed.</string>
+    <string name="backup_mode_merge">Merge</string>
+    <string name="backup_mode_merge_detail">Keep your settings and add the themes and profiles from the file. Names already in use get a number.</string>
+    <string name="backup_missing_fonts">Subtitle fonts not installed on this device: %1$s. The default font is used instead.</string>
+    <string name="backup_import_action">Import</string>
+    <string name="backup_imported">Settings imported</string>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d setting</item>
+        <item quantity="other">%d settings</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="one">%d custom theme</item>
+        <item quantity="other">%d custom themes</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="one">%d profile</item>
+        <item quantity="other">%d profiles</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="one">Settings imported. %1$d profile was skipped because the limit is %2$d.</item>
+        <item quantity="other">Settings imported. %1$d profiles were skipped because the limit is %2$d.</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>dark, night, black, amoled, oled, light, theme, appearance, mode</item>
+        <item>color, colour, accent, palette, tint, dynamic, monet, wallpaper, surface</item>
+        <item>language, locale, translation, region</item>
+        <item>status bar, navigation bar, fullscreen, immersive, hide, bars</item>
+        <item>decoder, decoding, hardware, software, mediacodec, codec, fallback, gpu</item>
+        <item>renderer, rendering, opengl, vulkan, graphics, gpu</item>
+        <item>scaling, scale, upscale, downscale, sharpen, resolution, filter, lanczos, bilinear, ringing</item>
+        <item>smooth, motion, interpolation, fps, frame rate, framerate, refresh, hertz, soap opera</item>
+        <item>hdr, hdr10, dolby vision, tone mapping, sdr, brightness, gamut, wide color</item>
+        <item>calibration, calibrate, gamma, black level, white level, display, screen</item>
+        <item>deinterlace, deinterlacing, interlaced</item>
+        <item>audio, sound, equalizer, eq, bass, treble, volume, loudness</item>
+        <item>night mode, dialogue, voice, speech, clarity, compression, dynamic range</item>
+        <item>passthrough, bitstream, dts, atmos, hdmi, receiver, spdif, surround</item>
+        <item>channels, stereo, mono, balance, downmix, surround</item>
+        <item>normalize, normalization, loudness, replaygain, level</item>
+        <item>subtitles, captions, cc, srt, ass, libass, font, text, background, box, outline, shadow, spacing, line spacing, typeface</item>
+        <item>gestures, swipe, tap, double tap, pinch, zoom, hold, seek, keyboard, shortcuts, keys, volume buttons, two finger, long press</item>
+        <item>controls, buttons, timeout, overlay, clock, remaining, quick</item>
+        <item>orientation, rotate, rotation, landscape, portrait, auto rotate</item>
+        <item>fit, aspect, ratio, crop, stretch, fill, zoom</item>
+        <item>pip, picture in picture, background, floating, popup, audio only</item>
+        <item>repeat, loop, autoplay, next, queue, playlist</item>
+        <item>history, watched, resume, continue, progress, clear, remember</item>
+        <item>library, folders, folder, scan, thumbnails, grid, videos, storage</item>
+        <item>update, updates, upgrade, version, beta, changelog, release</item>
+        <item>crash, crashes, logs, log, bug, error, report</item>
+        <item>about, license, discord, reddit, community, credits, libraries</item>
+        <item>speed, tempo, playback rate, fast, slow</item>
+        <item>look, layout, style, shape, seek bar, progress bar, glow</item>
+        <item>custom, theme, colors, palette, personalize, customize, hex, color picker, editor, contrast</item>
+        <item>profiles, profile, presets, preset, saved settings, switch, per folder, default profile</item>
+        <item>backup, restore, export, import, transfer, migrate, move settings, save settings, settings file</item>
+        <item>app icon, launcher icon, logo, home screen, shortcut, appearance</item>
+        <item>support, donate, donation, coffee, buy me a coffee, tip, sponsor, contribute, fund</item>
+    </string-array>
 </resources>

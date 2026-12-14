@@ -43,7 +43,7 @@ private fun matchSidecars(videoName: String, siblings: List<SidecarSubtitle>): L
 
 private fun treeSidecars(context: Context, video: Uri): List<SidecarSubtitle> {
     val documentId = runCatching { DocumentsContract.getDocumentId(video) }.getOrNull() ?: return emptyList()
-    runCatching { DocumentsContract.getTreeDocumentId(video) }.getOrNull() ?: return emptyList()
+    if (!DocumentsContract.isTreeUri(video)) return emptyList()
     val parentId = when {
         documentId.contains('/') -> documentId.substringBeforeLast('/')
         documentId.contains(':') -> documentId.substringBefore(':') + ":"
@@ -52,16 +52,17 @@ private fun treeSidecars(context: Context, video: Uri): List<SidecarSubtitle> {
     val videoName = displayName(context, video) ?: documentId.substringAfterLast('/').substringAfterLast(':')
     val children = runCatching { DocumentsContract.buildChildDocumentsUriUsingTree(video, parentId) }.getOrNull() ?: return emptyList()
     val projection = arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID, DocumentsContract.Document.COLUMN_DISPLAY_NAME)
-    val siblings = mutableListOf<SidecarSubtitle>()
-    runCatching {
+    val siblings = runCatching {
         context.contentResolver.query(children, projection, null, null, null)?.use { cursor ->
-            while (cursor.moveToNext()) {
-                val id = cursor.getString(0) ?: continue
-                val name = cursor.getString(1) ?: continue
-                siblings += SidecarSubtitle(DocumentsContract.buildDocumentUriUsingTree(video, id), name)
+            buildList {
+                while (cursor.moveToNext()) {
+                    val id = cursor.getString(0) ?: continue
+                    val name = cursor.getString(1) ?: continue
+                    add(SidecarSubtitle(DocumentsContract.buildDocumentUriUsingTree(video, id), name))
+                }
             }
         }
-    }
+    }.getOrNull().orEmpty()
     return matchSidecars(videoName, siblings)
 }
 
@@ -86,7 +87,6 @@ private fun mediaStoreSidecars(context: Context, video: Uri): List<SidecarSubtit
     val siblings = fromDisk.ifEmpty {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || bucket == null) return@ifEmpty emptyList()
         val files = MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL)
-        val found = mutableListOf<SidecarSubtitle>()
         runCatching {
             resolver.query(
                 files,
@@ -95,13 +95,14 @@ private fun mediaStoreSidecars(context: Context, video: Uri): List<SidecarSubtit
                 arrayOf(bucket),
                 null
             )?.use { cursor ->
-                while (cursor.moveToNext()) {
-                    val sibling = cursor.getString(1) ?: continue
-                    found += SidecarSubtitle(ContentUris.withAppendedId(files, cursor.getLong(0)), sibling)
+                buildList {
+                    while (cursor.moveToNext()) {
+                        val sibling = cursor.getString(1) ?: continue
+                        add(SidecarSubtitle(ContentUris.withAppendedId(files, cursor.getLong(0)), sibling))
+                    }
                 }
             }
-        }
-        found
+        }.getOrNull().orEmpty()
     }
     return matchSidecars(videoName, siblings)
 }

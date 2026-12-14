@@ -19,19 +19,21 @@ Lucky es un reproductor de video de código abierto para los videos que ya tiene
 
 <b>Subtítulos</b>
 • Renderizado con libass para subtítulos ASS y SSA con estilo
-• Carga archivos de subtítulos y cambia el retraso, el tamaño, el color y el estilo
+• Carga archivos de subtítulos, importa tus propias fuentes y cambia el retraso, el tamaño, el color y el estilo
 
 <b>Reproductor</b>
 • Desliza para el brillo, el volumen y avanzar, toca dos veces para saltar, pellizca para hacer zoom y mantén presionado para acelerar
 • Imagen en imagen, capítulos, repetición A–B, temporizador y avance cuadro por cuadro
 • Reproducción en segundo plano con minirreproductor, modo Solo audio, volumen amplificado hasta 500 % y botones para saltar la intro y los créditos
 • Quita las barras negras a mano o automáticamente, recorta, haz zoom, refleja o gira el video, y toma capturas
+• Reasigna gestos, teclas de volumen y atajos de teclado, y guarda ajustes de reproducción como perfiles para cualquier carpeta
 
 <b>Biblioteca y apariencia</b>
 • Encuentra tus videos por sí solo o busca solo en las carpetas que elijas
 • Seguir viendo, agregados recientemente, carpetas, historial y búsqueda
 • Abre videos desde otras apps y mantén presionado cualquier video para compartirlo, renombrarlo, borrarlo o ver sus detalles
-• Temas claro y oscuro, colores de acento y Material You
+• Temas claro y oscuro, temas personalizados, colores de acento y Material You
+• Búsqueda en los ajustes, copia de seguridad y restauración, y once íconos de la app
 • Diseño adaptable para teléfonos, tablets, plegables y pantallas anchas
 
 Lucky necesita Android 8.0 o posterior.

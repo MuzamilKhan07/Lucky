@@ -151,7 +151,9 @@ private data class CaptionLook(
     val edgeType: Int,
     val edgeColor: Color,
     val fontScale: Float,
-    val bold: Boolean
+    val bold: Boolean,
+    val edgeStrength: Float,
+    val lineSpacing: Float
 )
 
 private fun captionLook(context: Context, look: SubtitleLook, scale: Float): CaptionLook =
@@ -164,12 +166,14 @@ private fun captionLook(context: Context, look: SubtitleLook, scale: Float): Cap
             edgeType = style?.takeIf { it.hasEdgeType() }?.edgeType ?: CaptioningManager.CaptionStyle.EDGE_TYPE_OUTLINE,
             edgeColor = style?.takeIf { it.hasEdgeColor() }?.let { Color(it.edgeColor) } ?: Color.Black,
             fontScale = (manager?.fontScale ?: 1f) * scale,
-            bold = look.bold
+            bold = look.bold,
+            edgeStrength = 1f,
+            lineSpacing = 0f
         )
     } else {
         CaptionLook(
             foreground = look.color.color,
-            background = if (look.edge == SubtitleEdge.BOX) Color.Black.copy(alpha = 0.62f) else Color.Transparent,
+            background = if (look.edge == SubtitleEdge.BOX) look.boxColor.color.copy(alpha = look.boxOpacity / 100f) else Color.Transparent,
             edgeType = when (look.edge) {
                 SubtitleEdge.OUTLINE -> CaptioningManager.CaptionStyle.EDGE_TYPE_OUTLINE
                 SubtitleEdge.SHADOW -> CaptioningManager.CaptionStyle.EDGE_TYPE_DROP_SHADOW
@@ -177,7 +181,9 @@ private fun captionLook(context: Context, look: SubtitleLook, scale: Float): Cap
             },
             edgeColor = Color.Black,
             fontScale = look.sizePercent / 100f * scale,
-            bold = look.bold
+            bold = look.bold,
+            edgeStrength = look.edgeStrength / 100f,
+            lineSpacing = look.lineSpacing / 100f
         )
     }
 
@@ -193,7 +199,7 @@ private const val NATIVE_SHADOW = 0.05f
 private const val NATIVE_BOX_PADDING = 0.2f
 private const val NATIVE_SHADOW_ALPHA = 0.8f
 
-internal fun nativeSubtitleStyle(context: Context, look: SubtitleLook, scale: Float): SubtitleStyle {
+internal fun nativeSubtitleStyle(context: Context, look: SubtitleLook, scale: Float, fontFamily: String? = null): SubtitleStyle {
     val caption = captionLook(context, look, scale)
     val size = NATIVE_SIZE * caption.fontScale
     val boxed = caption.background.alpha > 0f
@@ -202,6 +208,7 @@ internal fun nativeSubtitleStyle(context: Context, look: SubtitleLook, scale: Fl
         caption.edgeType == CaptioningManager.CaptionStyle.EDGE_TYPE_RAISED
     val outlined = !boxed && caption.edgeType == CaptioningManager.CaptionStyle.EDGE_TYPE_OUTLINE
     return SubtitleStyle(
+        font = fontFamily ?: SubtitleStyle().font,
         size = size,
         primaryColor = caption.foreground.toArgb(),
         outlineColor = (if (boxed) caption.background else caption.edgeColor).toArgb(),
@@ -209,12 +216,13 @@ internal fun nativeSubtitleStyle(context: Context, look: SubtitleLook, scale: Fl
         bold = caption.bold,
         outlineWidth = when {
             boxed -> size * NATIVE_BOX_PADDING
-            outlined -> size * NATIVE_OUTLINE
+            outlined -> size * NATIVE_OUTLINE * caption.edgeStrength
             else -> 0f
         },
-        shadow = if (shadowed) size * NATIVE_SHADOW else 0f,
+        shadow = if (shadowed) size * NATIVE_SHADOW * caption.edgeStrength else 0f,
         bottomMargin = look.position.margin,
-        box = boxed
+        box = boxed,
+        lineSpacing = size * caption.lineSpacing
     )
 }
 
@@ -225,7 +233,7 @@ private fun CaptionText(text: AnnotatedString, sizePx: Float, look: CaptionLook,
     val base = TextStyle(
         fontSize = fontSize,
         textAlign = TextAlign.Center,
-        lineHeight = fontSize * 1.2f,
+        lineHeight = fontSize * (1.2f + look.lineSpacing),
         fontWeight = if (look.bold) FontWeight.Bold else FontWeight.Medium
     )
     Box(
@@ -239,7 +247,7 @@ private fun CaptionText(text: AnnotatedString, sizePx: Float, look: CaptionLook,
             CaptioningManager.CaptionStyle.EDGE_TYPE_OUTLINE -> {
                 Text(
                     text = text,
-                    style = base.copy(color = look.edgeColor, drawStyle = Stroke(width = sizePx * 0.12f))
+                    style = base.copy(color = look.edgeColor, drawStyle = Stroke(width = sizePx * 0.12f * look.edgeStrength))
                 )
                 Text(text = text, style = base.copy(color = look.foreground))
             }
@@ -249,7 +257,7 @@ private fun CaptionText(text: AnnotatedString, sizePx: Float, look: CaptionLook,
                 text = text,
                 style = base.copy(
                     color = look.foreground,
-                    shadow = Shadow(look.edgeColor, Offset(sizePx * 0.06f, sizePx * 0.06f), sizePx * 0.1f)
+                    shadow = Shadow(look.edgeColor, Offset(sizePx * 0.06f * look.edgeStrength, sizePx * 0.06f * look.edgeStrength), sizePx * 0.1f * look.edgeStrength)
                 )
             )
             else -> Text(text = text, style = base.copy(color = look.foreground))

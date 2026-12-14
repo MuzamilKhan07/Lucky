@@ -33,7 +33,7 @@ private object ThermalWatch {
     fun listen(context: Context, manager: PowerManager, onChange: (Int) -> Unit): () -> Unit {
         val listener = PowerManager.OnThermalStatusChangedListener { status -> onChange(status) }
         manager.addThermalStatusListener(ContextCompat.getMainExecutor(context), listener)
-        return { runCatching { manager.removeThermalStatusListener(listener) } }
+        return { manager.removeThermalStatusListener(listener) }
     }
 }
 
@@ -70,7 +70,7 @@ internal fun rememberPowerState(): PowerState {
             null
         }
         onDispose {
-            runCatching { context.unregisterReceiver(receiver) }
+            context.unregisterReceiver(receiver)
             stopThermal?.invoke()
         }
     }

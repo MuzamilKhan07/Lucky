@@ -16,6 +16,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.SystemClock
+import android.util.Log
 import androidx.core.app.ServiceCompat
 import com.jhaiian.lucky.MainActivity
 import com.jhaiian.lucky.R
@@ -118,10 +119,8 @@ class PlaybackService : Service() {
         scope.cancel()
         artJob?.cancel()
         session?.let { active ->
-            runCatching {
-                active.isActive = false
-                active.release()
-            }
+            active.isActive = false
+            active.release()
         }
         session = null
         NowPlaying.markRunning(false)
@@ -157,6 +156,8 @@ class PlaybackService : Service() {
                 buildNotification(state),
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
             )
+        }.onFailure {
+            Log.w("PlaybackService", "Could not start foreground service", it)
         }
     }
 
@@ -171,9 +172,7 @@ class PlaybackService : Service() {
             active.setMetadata(metadata(state))
         }
         active.setPlaybackState(playbackState(state))
-        runCatching {
-            getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, buildNotification(state))
-        }
+        getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, buildNotification(state))
     }
 
     private fun loadArt(uri: String) {

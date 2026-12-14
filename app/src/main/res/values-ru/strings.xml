@@ -31,6 +31,64 @@
     <string name="custom_theme_slot_status_bar">Строка состояния</string>
     <string name="custom_theme_slot_surface">Верхние панели и разделы</string>
     <string name="custom_theme_slot_surface_variant">Чипы и поля</string>
+    <string name="custom_themes_title">Свои темы</string>
+    <string name="custom_themes_row_summary">Создайте собственные цвета для светлой и тёмной темы</string>
+    <string name="custom_themes_row_active">Используется: %1$s</string>
+    <string name="custom_themes_intro">Создайте тему со своими цветами для светлого и тёмного режимов. Нажмите на тему, чтобы применить её, или откройте редактор и настройте каждый цвет.</string>
+    <string name="custom_themes_list_title">Ваши темы</string>
+    <string name="custom_theme_create">Создать тему</string>
+    <string name="custom_theme_create_hint">За основу берутся текущие цвета</string>
+    <string name="custom_theme_empty_title">Своих тем пока нет</string>
+    <string name="custom_theme_empty_message">Создайте тему, чтобы выбрать свои цвета для медиатеки, плеера, меню и диалогов.</string>
+    <string name="custom_theme_active">Используется</string>
+    <string name="custom_theme_tap_to_apply">Нажмите, чтобы применить</string>
+    <string name="custom_theme_edit">Изменить</string>
+    <string name="custom_theme_duplicate">Дублировать</string>
+    <string name="custom_theme_delete">Удалить</string>
+    <string name="custom_theme_more">Ещё</string>
+    <string name="custom_theme_copy_name">%1$s (копия)</string>
+    <string name="custom_theme_default_name">Моя тема %1$d</string>
+    <string name="custom_theme_delete_title">Удалить тему?</string>
+    <string name="custom_theme_delete_message">Тема «%1$s» будет удалена без возможности восстановления.</string>
+    <string name="custom_theme_discard_title">Отменить изменения?</string>
+    <string name="custom_theme_discard_message">Изменения в этой теме ещё не сохранены.</string>
+    <string name="custom_theme_discard_action">Не сохранять</string>
+    <string name="custom_theme_editor_new_title">Новая тема</string>
+    <string name="custom_theme_editor_edit_title">Редактирование темы</string>
+    <string name="custom_theme_name_label">Название темы</string>
+    <string name="custom_theme_name_required">Введите название темы.</string>
+    <string name="custom_theme_name_duplicate">Тема с таким названием уже есть.</string>
+    <string name="custom_theme_description_label">Описание (необязательно)</string>
+    <string name="custom_theme_tab_colors">Цвета</string>
+    <string name="custom_theme_tab_preview">Просмотр</string>
+    <string name="custom_theme_reset">Отменить правки</string>
+    <string name="custom_theme_save">Сохранить</string>
+    <string name="custom_theme_color_restore">Вернуть исходный цвет</string>
+    <string name="custom_theme_palette_hint">У светлого и тёмного режимов свои цвета. Переключите режим выше, чтобы изменить второй.</string>
+    <string name="color_hex_label">HEX-код</string>
+    <string name="color_hue">Оттенок</string>
+    <string name="color_saturation">Насыщенность</string>
+    <string name="color_brightness">Яркость</string>
+    <string name="color_apply">Применить</string>
+    <string name="custom_theme_preview_title">Живой просмотр</string>
+    <string name="custom_theme_preview_subtitle">Настоящие экраны Lucky в тех цветах, которые вы настраиваете.</string>
+    <string name="custom_theme_preview_screen_player">Плеер</string>
+    <string name="custom_theme_preview_screen_menu">Меню видео</string>
+    <string name="custom_theme_preview_screen_dialog">Диалог</string>
+    <string name="custom_theme_preview_screen_error">Ошибка</string>
+    <string name="custom_theme_preview_video_second">Поездка в горы</string>
+    <string name="custom_theme_preview_video_third">Таймлапс городских огней</string>
+    <string name="custom_theme_contrast_title">Читаемость</string>
+    <string name="custom_theme_contrast_subtitle">Чтобы текст легко читался, контраст должен быть не ниже 4,5:1.</string>
+    <string name="custom_theme_contrast_text_background">Текст на фоне</string>
+    <string name="custom_theme_contrast_secondary_background">Второстепенный текст на фоне</string>
+    <string name="custom_theme_contrast_text_card">Текст на карточках</string>
+    <string name="custom_theme_contrast_on_primary">Текст на акценте</string>
+    <string name="custom_theme_contrast_button">Текст кнопок</string>
+    <string name="custom_theme_contrast_popup">Текст меню и диалогов</string>
+    <string name="custom_theme_contrast_error">Текст сообщений об ошибках</string>
+    <string name="custom_theme_contrast_good">Хорошо</string>
+    <string name="custom_theme_contrast_low">Низкий контраст</string>
     <string name="engine_section_title">Движок</string>
     <string name="engine_label_version">Движок Lucky</string>
     <string name="engine_label_abi">Архитектура</string>
@@ -312,6 +370,19 @@
     <string name="settings_section_language">Язык</string>
     <string name="settings_language">Язык приложения</string>
     <string name="settings_language_system">Как в системе</string>
+    <string name="settings_section_launcher_icon">Значок приложения</string>
+    <string name="settings_launcher_icon_note">Лаунчеру может понадобиться несколько секунд, чтобы показать новый значок. Некоторые лаунчеры ещё и удаляют старый ярлык с главного экрана, так что его, возможно, придётся добавить заново.</string>
+    <string name="launcher_icon_classic">Классика</string>
+    <string name="launcher_icon_daylight">Дневной</string>
+    <string name="launcher_icon_violet">Фиолетовый</string>
+    <string name="launcher_icon_ocean">Океан</string>
+    <string name="launcher_icon_forest">Лес</string>
+    <string name="launcher_icon_sunset">Закат</string>
+    <string name="launcher_icon_rose">Розовый</string>
+    <string name="launcher_icon_midnight">Полночь</string>
+    <string name="launcher_icon_noir">Чёрный</string>
+    <string name="launcher_icon_christmas">Рождество</string>
+    <string name="launcher_icon_doomsday">Судный день</string>
     <string name="settings_section_system_bars">Системные панели</string>
     <string name="settings_hide_status_bar">Скрыть строку состояния</string>
     <string name="settings_hide_status_bar_summary">Проведите вниз от верхнего края, чтобы её показать</string>
@@ -397,6 +468,12 @@
     <string name="settings_about_lib_glow_usage">Отрисовка видео через OpenGL ES.</string>
     <string name="settings_about_lib_compose_usage">Весь интерфейс — от медиатеки до плеера.</string>
     <string name="settings_link_failed">Не найдено приложение, чтобы открыть эту ссылку</string>
+    <string name="settings_support_title">Поддержать Lucky</string>
+    <string name="settings_support_summary">Помогите сохранить Lucky бесплатным навсегда. Подумайте о пожертвовании разработчику Lucky.</string>
+    <string name="settings_support_heading">Помогите сохранить Lucky бесплатным навсегда</string>
+    <string name="settings_support_text">Lucky — независимый проект с открытым исходным кодом, созданный одним разработчиком, который считает, что каждый заслуживает хороший видеоплеер без рекламы, платных стен и закрытых функций.\n\nВаши пожертвования помогают развивать и поддерживать приложение и делать его лучше. Любой вклад, даже самый небольшой, очень важен.\n\nLucky всегда останется бесплатным. Спасибо, что вы с нами.</string>
+    <string name="settings_support_section_donate">Пожертвовать</string>
+    <string name="settings_support_instapay_summary">Только для Филиппин</string>
     <string name="player_aspect_auto">Авто</string>
     <string name="player_button_aspect">Размер видео</string>
     <string name="player_button_lock">Заблокировать экран</string>
@@ -424,8 +501,6 @@
     <string name="player_screenshot_permission">Для сохранения скриншотов нужно разрешение на доступ к памяти</string>
     <string name="player_button_rotate">Повернуть экран</string>
     <string name="player_button_speed">Скорость</string>
-    <string name="player_double_tap_play_pause">Воспроизведение или пауза</string>
-    <string name="player_double_tap_seek">Перемотка назад и вперёд</string>
     <string name="player_fit_fill">Обрезать по экрану</string>
     <string name="player_fit_fit">По размеру экрана</string>
     <string name="player_fit_original">Исходный размер</string>
@@ -500,10 +575,59 @@
     <string name="settings_player_controls_timeout">Скрывать элементы управления через</string>
     <string name="settings_player_default_fit">Размер видео по умолчанию</string>
     <string name="settings_player_display">Отображение</string>
-    <string name="settings_player_double_tap_action">Двойное нажатие</string>
-    <string name="settings_player_double_tap_hint">Для перемотки нажмите на левую или правую часть экрана. Чтобы включить или поставить на паузу, дважды нажмите в центре.</string>
-    <string name="settings_player_gestures">Жесты</string>
     <string name="settings_player_gestures_note">Свайпы не начинаются у самого верхнего и нижнего края, поэтому не мешают системным жестам.</string>
+    <string name="settings_player_gestures_page">Жесты и клавиши</string>
+    <string name="settings_player_gestures_page_summary">Касания, свайпы, кнопки громкости и клавиатура</string>
+    <string name="gestures_section_touch">Касания и удержание</string>
+    <string name="gestures_section_touch_note">Перемотка использует шаг, заданный в разделе «Воспроизведение». Касание двумя пальцами должно быть быстрым и без сдвига, чтобы масштабирование щипком продолжало работать.</string>
+    <string name="gestures_section_swipes">Свайпы и масштаб</string>
+    <string name="gestures_section_volume_keys">Кнопки громкости</string>
+    <string name="gestures_section_volume_keys_note">Если изменить их действия, системная панель громкости не будет появляться во время просмотра.</string>
+    <string name="gestures_section_keyboard">Клавиатура</string>
+    <string name="gestures_section_keyboard_note">Нажмите клавишу на подключённой клавиатуре, чтобы выполнить её действие. Каждая клавиша выполняет одно действие.</string>
+    <string name="control_double_tap_left">Двойное нажатие слева</string>
+    <string name="control_double_tap_center">Двойное нажатие в центре</string>
+    <string name="control_double_tap_right">Двойное нажатие справа</string>
+    <string name="control_long_press">Нажатие и удержание</string>
+    <string name="control_two_finger_tap">Касание двумя пальцами</string>
+    <string name="control_volume_up_key">Кнопка «Громкость +»</string>
+    <string name="control_volume_down_key">Кнопка «Громкость −»</string>
+    <string name="keys_add">Добавить клавишу</string>
+    <string name="keys_reset">Вернуть клавиши по умолчанию</string>
+    <string name="keys_remove">Удалить клавишу</string>
+    <string name="keys_empty">Клавиши не назначены. Добавьте клавишу, чтобы управлять плеером с клавиатуры.</string>
+    <string name="keys_capture_hint">Нажмите клавишу, которую хотите использовать.</string>
+    <string name="keys_capture_waiting">Ожидание нажатия…</string>
+    <string name="keys_conflict">Эта клавиша уже выполняет действие «%1$s». Если выбрать другое, оно заменит текущее.</string>
+    <string name="key_space">Пробел</string>
+    <string name="action_none">Ничего не делать</string>
+    <string name="action_play_pause">Воспроизведение или пауза</string>
+    <string name="action_seek_back">Перемотка назад</string>
+    <string name="action_seek_forward">Перемотка вперёд</string>
+    <string name="action_seek_back_5">Назад на 5 секунд</string>
+    <string name="action_seek_forward_5">Вперёд на 5 секунд</string>
+    <string name="action_seek_back_30">Назад на 30 секунд</string>
+    <string name="action_seek_forward_30">Вперёд на 30 секунд</string>
+    <string name="action_previous">Предыдущее видео</string>
+    <string name="action_next">Следующее видео</string>
+    <string name="action_speed_down">Медленнее</string>
+    <string name="action_speed_up">Быстрее</string>
+    <string name="action_hold_speed">Ускорение при удержании</string>
+    <string name="action_screenshot">Сделать снимок экрана</string>
+    <string name="action_cycle_subtitles">Переключить субтитры</string>
+    <string name="action_cycle_audio">Переключить звуковую дорожку</string>
+    <string name="action_toggle_fit">Изменить масштаб изображения</string>
+    <string name="action_toggle_lock">Заблокировать или разблокировать управление</string>
+    <string name="action_mute">Отключить или включить звук</string>
+    <string name="action_quick_settings">Открыть быстрые настройки</string>
+    <string name="action_frame_back">Предыдущий кадр</string>
+    <string name="action_frame_forward">Следующий кадр</string>
+    <string name="action_ab_loop">Задать повтор A–B</string>
+    <string name="action_volume_down">Уменьшить громкость</string>
+    <string name="action_volume_up">Увеличить громкость</string>
+    <string name="player_hint_subtitles_off">Субтитры выключены</string>
+    <string name="player_hint_subtitles_track">Субтитры: %1$s</string>
+    <string name="player_hint_audio_track">Звук: %1$s</string>
     <string name="settings_player_hold_speed">Ускорение по удержанию</string>
     <string name="settings_player_hold_speed_hint">Нажмите и удерживайте в любом месте видео, чтобы воспроизводить быстрее, пока не отпустите.</string>
     <string name="settings_player_left_side">Свайп вверх или вниз у левого края</string>
@@ -526,6 +650,20 @@
     <string name="settings_player_show_remaining">Показывать оставшееся время</string>
     <string name="settings_player_show_remaining_summary">Показывать оставшееся время вместо общей длительности</string>
     <string name="settings_player_subtitle_bold">Жирный шрифт</string>
+    <string name="settings_player_subtitle_font">Шрифт</string>
+    <string name="settings_player_subtitle_font_default">По умолчанию</string>
+    <string name="settings_player_subtitle_font_unavailable">Доступно с libass и собственным стилем субтитров</string>
+    <string name="settings_player_subtitle_font_hint">Шрифт применяется к текстовым субтитрам, которые рисует libass. Импортированные шрифты хранятся только на этом устройстве.</string>
+    <string name="settings_player_subtitle_font_import">Импортировать шрифт</string>
+    <string name="settings_player_subtitle_font_remove">Удалить %1$s</string>
+    <string name="settings_player_subtitle_font_added">Шрифт добавлен</string>
+    <string name="settings_player_subtitle_font_too_large">Шрифт больше 20 МБ. Выберите файл поменьше</string>
+    <string name="settings_player_subtitle_font_too_many">Можно хранить не больше 20 шрифтов. Удалите один и повторите</string>
+    <string name="settings_player_subtitle_font_unreadable">Не удалось прочитать шрифт. Выберите файл .ttf, .otf или .ttc</string>
+    <string name="settings_player_subtitle_edge_strength">Толщина контура и тени</string>
+    <string name="settings_player_subtitle_box_color">Цвет подложки</string>
+    <string name="settings_player_subtitle_box_opacity">Непрозрачность подложки</string>
+    <string name="settings_player_subtitle_line_spacing">Межстрочный интервал</string>
     <string name="settings_player_subtitle_color">Цвет текста</string>
     <string name="settings_player_subtitle_edge">Стиль текста</string>
     <string name="settings_player_subtitle_libass">Отображать текстовые субтитры через libass</string>
@@ -542,6 +680,10 @@
     <string name="settings_player_swipe_seek">Перемотка свайпом</string>
     <string name="settings_player_swipe_seek_summary">Проводите пальцем влево или вправо, чтобы перематывать видео</string>
     <string name="settings_player_swipe_volume">Громкость</string>
+    <string name="subtitle_box_black">Чёрный</string>
+    <string name="subtitle_box_gray">Серый</string>
+    <string name="subtitle_box_navy">Тёмно-синий</string>
+    <string name="subtitle_box_wine">Бордовый</string>
     <string name="subtitle_color_cyan">Голубой</string>
     <string name="subtitle_color_green">Зелёный</string>
     <string name="subtitle_color_pink">Розовый</string>
@@ -1058,6 +1200,19 @@
     <string name="video_info_language">Язык</string>
     <string name="video_info_bit_depth">Разрядность</string>
     <string name="value_bit_depth">%1$d бит</string>
+    <string name="video_info_overall_bitrate">Общий битрейт</string>
+    <string name="video_info_chapters">Главы</string>
+    <string name="video_info_color_space">Цветовое пространство</string>
+    <string name="video_info_color_primaries">Цветовые координаты</string>
+    <string name="video_info_color_transfer">Передаточная характеристика</string>
+    <string name="video_info_color_range">Цветовой диапазон</string>
+    <string name="video_info_rotation">Поворот</string>
+    <string name="video_info_scan_type">Тип развёртки</string>
+    <string name="value_scan_interlaced">Чересстрочная</string>
+    <string name="video_info_sample_format">Формат сэмплов</string>
+    <string name="video_info_track_flags">Признаки</string>
+    <string name="stats_video_bitrate">Битрейт видео</string>
+    <string name="stats_audio_bitrate">Битрейт аудио</string>
     <string name="video_info_reading">Читаем сведения о файле…</string>
     <string name="video_info_unreadable">Lucky не удалось прочитать дополнительные сведения об этом файле.</string>
     <string name="library_stream_button">Открыть онлайн-трансляцию</string>
@@ -1077,4 +1232,137 @@
     <string name="stream_recent_remove">Убрать из недавних</string>
     <string name="stream_play">Смотреть</string>
     <string name="stream_error_message">Не удалось подключиться к трансляции. Проверьте ссылку и подключение к интернету и попробуйте ещё раз.</string>
+    <string name="settings_search_hint">Поиск по настройкам</string>
+    <string name="settings_search_empty">Подходящих настроек нет</string>
+    <string name="settings_search_empty_hint">Попробуйте слово покороче или другой термин</string>
+    <string name="settings_search_closest">Точных совпадений нет. Вот самые близкие настройки</string>
+    <plurals name="settings_search_results">
+        <item quantity="one">%1$d результат</item>
+        <item quantity="few">%1$d результата</item>
+        <item quantity="many">%1$d результатов</item>
+        <item quantity="other">%1$d результата</item>
+    </plurals>
+    <string name="settings_profiles_page">Профили</string>
+    <string name="settings_profiles_summary">Быстрое переключение между наборами настроек воспроизведения</string>
+    <string name="profiles_intro">Профиль сохраняет текущие значения отмеченных настроек. Чтобы изменить его позже, поправьте настройки во время просмотра и нажмите «Обновить профиль» в настройках плеера.</string>
+    <string name="profiles_create">Создать профиль</string>
+    <string name="profiles_count">Профилей: %1$d из %2$d</string>
+    <string name="profiles_full">Профилей: %1$d из %2$d. Удалите один, чтобы создать новый</string>
+    <string name="profiles_empty_title">Профилей пока нет</string>
+    <string name="profiles_empty_message">Сохраните настройки вроде стиля субтитров и скорости и переключайтесь между ними одним касанием.</string>
+    <string name="profiles_list_title">Сохранённые профили</string>
+    <string name="profile_default_badge">По умолчанию</string>
+    <string name="profile_editor_create_title">Создать профиль</string>
+    <string name="profile_editor_edit_title">Изменить профиль</string>
+    <string name="profile_name_label">Название</string>
+    <string name="profile_name_taken">Профиль с таким названием уже есть</string>
+    <string name="profile_fields_label">Что сохранять</string>
+    <string name="profile_fields_note">Аппаратное декодирование, рендерер и сквозная передача звука никогда не сохраняются в профиле.</string>
+    <string name="profile_save">Сохранить</string>
+    <string name="profile_field_brightness">Яркость</string>
+    <string name="profile_field_subtitle_style">Стиль субтитров</string>
+    <string name="profile_field_subtitle_layout">Размер и положение субтитров</string>
+    <string name="profile_action_edit">Изменить профиль</string>
+    <string name="profile_action_folders">Папки</string>
+    <string name="profile_action_default">Использовать по умолчанию</string>
+    <string name="profile_action_default_off">Не использовать по умолчанию</string>
+    <string name="profile_action_delete">Удалить профиль</string>
+    <string name="profile_delete_title">Удалить профиль?</string>
+    <string name="profile_delete_message">Профиль «%1$s» будет удалён и снят со всех папок. Остальные настройки не изменятся.</string>
+    <string name="profile_folders_title">Папки профиля</string>
+    <string name="profile_folders_header">Видео из выбранных папок воспроизводятся с профилем «%1$s». Вложенные папки тоже, если у них нет своего профиля.</string>
+    <string name="profile_folders_empty">В медиатеке пока нет папок.</string>
+    <string name="profile_folder_used_by">Профиль: %1$s</string>
+    <string name="library_menu_folder_profile">Профиль папки</string>
+    <string name="library_folder_profile_title">Профиль папки</string>
+    <string name="library_folder_profile_header">Видео из папки «%1$s» и её вложенных папок воспроизводятся с выбранным профилем.</string>
+    <string name="library_folder_profile_empty">У вас пока нет профилей. Сначала создайте профиль в настройках.</string>
+    <string name="library_folder_profile_none">Нет</string>
+    <string name="library_folder_profile_inherited">Профиль «%1$s» из родительской папки</string>
+    <string name="profile_section">Профиль</string>
+    <string name="profile_none">Нет</string>
+    <string name="profile_update">Обновить профиль</string>
+    <string name="profile_updated">Профиль обновлён</string>
+    <string name="profile_hint">Изменения в настройках этого профиля действуют, пока вы не закроете плеер. Нажмите «Обновить профиль», чтобы сохранить их.</string>
+    <string name="settings_backup_section">Резервная копия</string>
+    <string name="settings_backup_note">Сохраните настройки в файл, чтобы восстановить их позже или на другом устройстве. Папки медиатеки, онлайн-трансляции и история просмотра в файл не попадают.</string>
+    <string name="backup_export">Экспорт настроек</string>
+    <string name="backup_export_summary">Сохранить параметры, темы, профили и управление в файл</string>
+    <string name="backup_import">Импорт настроек</string>
+    <string name="backup_import_summary">Восстановить из файла настроек Lucky</string>
+    <string name="backup_exported">Настройки экспортированы</string>
+    <string name="backup_export_failed">Не удалось сохранить файл. Выберите другое место и повторите попытку.</string>
+    <string name="backup_error_not_backup">Это не файл настроек Lucky.</string>
+    <string name="backup_error_too_new">Этот файл создан в более новой версии Lucky. Обновите приложение и повторите попытку.</string>
+    <string name="backup_error_unreadable">Не удалось прочитать файл.</string>
+    <string name="backup_preview_title">Импорт настроек</string>
+    <string name="backup_preview_intro">В файле</string>
+    <string name="backup_mode_replace">Заменить</string>
+    <string name="backup_mode_replace_detail">Будут использованы настройки, темы и профили из файла. Ваши текущие удаляются.</string>
+    <string name="backup_mode_merge">Объединить</string>
+    <string name="backup_mode_merge_detail">Ваши настройки сохранятся, а темы и профили из файла добавятся. К уже занятым названиям добавляется номер.</string>
+    <string name="backup_missing_fonts">Шрифты субтитров, которых нет на этом устройстве: %1$s. Вместо них используется шрифт по умолчанию.</string>
+    <string name="backup_import_action">Импортировать</string>
+    <string name="backup_imported">Настройки импортированы</string>
+    <plurals name="backup_count_settings">
+        <item quantity="one">%d настройка</item>
+        <item quantity="few">%d настройки</item>
+        <item quantity="many">%d настроек</item>
+        <item quantity="other">%d настройки</item>
+    </plurals>
+    <plurals name="backup_count_themes">
+        <item quantity="one">%d своя тема</item>
+        <item quantity="few">%d своих темы</item>
+        <item quantity="many">%d своих тем</item>
+        <item quantity="other">%d своей темы</item>
+    </plurals>
+    <plurals name="backup_count_profiles">
+        <item quantity="one">%d профиль</item>
+        <item quantity="few">%d профиля</item>
+        <item quantity="many">%d профилей</item>
+        <item quantity="other">%d профиля</item>
+    </plurals>
+    <plurals name="backup_imported_skipped">
+        <item quantity="one">Настройки импортированы. %1$d профиль пропущен: достигнут лимит (%2$d).</item>
+        <item quantity="few">Настройки импортированы. %1$d профиля пропущено: достигнут лимит (%2$d).</item>
+        <item quantity="many">Настройки импортированы. %1$d профилей пропущено: достигнут лимит (%2$d).</item>
+        <item quantity="other">Настройки импортированы. %1$d профиля пропущено: достигнут лимит (%2$d).</item>
+    </plurals>
+    <string-array name="settings_search_aliases">
+        <item>тёмная, темная, ночь, чёрный, черный, amoled, oled, светлая, тема, оформление, режим</item>
+        <item>цвет, акцент, палитра, оттенок, динамический, monet, обои, поверхность</item>
+        <item>язык, локаль, перевод, регион</item>
+        <item>строка состояния, панель навигации, полный экран, иммерсивный, скрыть, панели</item>
+        <item>декодер, декодирование, аппаратное, программное, mediacodec, кодек, запасной, gpu</item>
+        <item>рендерер, рендеринг, opengl, vulkan, графика, gpu</item>
+        <item>масштабирование, масштаб, увеличение, уменьшение, резкость, разрешение, фильтр, lanczos, bilinear</item>
+        <item>плавность, плавное, движение, интерполяция, fps, частота кадров, обновление, герцы</item>
+        <item>hdr, hdr10, dolby vision, тональная компрессия, тон-маппинг, sdr, яркость, гамма, широкий охват</item>
+        <item>калибровка, калибровать, гамма, уровень чёрного, уровень белого, экран, дисплей</item>
+        <item>деинтерлейсинг, деинтерлейс, чересстрочная</item>
+        <item>аудио, звук, эквалайзер, eq, бас, высокие, громкость</item>
+        <item>ночной режим, диалоги, речь, голос, разборчивость, сжатие, динамический диапазон</item>
+        <item>passthrough, битстрим, bitstream, dts, atmos, hdmi, ресивер, spdif, объёмный звук</item>
+        <item>каналы, стерео, моно, баланс, даунмикс, объёмный</item>
+        <item>нормализация, нормализовать, громкость, replaygain, уровень</item>
+        <item>субтитры, титры, cc, srt, ass, libass, шрифт, текст, фон, подложка, контур, тень, интервал, гарнитура</item>
+        <item>жесты, свайп, касание, двойное касание, щипок, масштаб, удержание, перемотка, клавиатура, горячие клавиши, клавиши, кнопки громкости, два пальца</item>
+        <item>управление, кнопки, таймаут, оверлей, часы, осталось, быстрые</item>
+        <item>ориентация, поворот, повернуть, альбомная, книжная, автоповорот</item>
+        <item>вписать, формат, пропорции, обрезать, растянуть, заполнить, масштаб</item>
+        <item>pip, картинка в картинке, фон, фоновый, плавающее, окно, только звук</item>
+        <item>повтор, повторять, цикл, автовоспроизведение, следующее, очередь, плейлист</item>
+        <item>история, просмотренное, продолжить, возобновить, прогресс, очистить, запоминать</item>
+        <item>медиатека, папки, папка, сканировать, миниатюры, сетка, видео, хранилище</item>
+        <item>обновление, обновления, обновить, версия, бета, список изменений, релиз</item>
+        <item>сбой, вылет, краш, журнал, логи, ошибка, баг, отчёт</item>
+        <item>о приложении, лицензия, discord, reddit, сообщество, благодарности, библиотеки</item>
+        <item>скорость, темп, быстро, медленно</item>
+        <item>оформление, внешний вид, макет, стиль, форма, полоса прокрутки, полоса прогресса, свечение</item>
+        <item>свои, своя тема, цвета, палитра, настройка, персонализация, hex, выбор цвета, редактор, контраст</item>
+        <item>профили, профиль, пресеты, пресет, сохранённые настройки, переключить, для папки, профиль по умолчанию</item>
+        <item>резервная копия, бэкап, восстановить, экспорт, импорт, перенос, перенести настройки, сохранить настройки, файл настроек</item>
+        <item>значок, иконка, иконка приложения, логотип, главный экран, ярлык, лаунчер, внешний вид</item>
+        <item>поддержка, поддержать, донат, пожертвование, кофе, угостить кофе, чаевые, спонсор, помочь</item>
+    </string-array>
 </resources>

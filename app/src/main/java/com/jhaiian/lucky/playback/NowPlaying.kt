@@ -2,6 +2,7 @@ package com.jhaiian.lucky.playback
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -55,6 +56,8 @@ object NowPlaying {
         if (running.value || current.value == null) return
         runCatching {
             ContextCompat.startForegroundService(context, Intent(context, PlaybackService::class.java))
+        }.onFailure {
+            Log.w("NowPlaying", "Could not start the playback service", it)
         }
     }
 }

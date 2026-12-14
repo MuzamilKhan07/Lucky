@@ -17,8 +17,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -90,6 +92,9 @@ internal fun AboutSettings(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val librariesTitle = stringResource(R.string.settings_about_section_libraries)
     val communityTitle = stringResource(R.string.settings_about_section_community)
     val moreAppsTitle = stringResource(R.string.settings_about_section_more_apps)
+    val backupTitle = stringResource(R.string.settings_backup_section)
+    val backupNote = stringResource(R.string.settings_backup_note)
+    val backup = rememberBackup()
 
     SubPage(title = pageTitle, onBack = onBack, modifier = modifier) {
         item(key = "about_header") { AboutHeader() }
@@ -117,6 +122,23 @@ internal fun AboutSettings(onBack: () -> Unit, modifier: Modifier = Modifier) {
                     InfoLine(stringResource(R.string.engine_label_dav1d), engine.dav1d.ifBlank { notAvailable })
                 }
             }
+        }
+        section(key = "about_backup", title = backupTitle, note = backupNote) {
+            SettingsRow(
+                icon = Icons.Rounded.Upload,
+                title = stringResource(R.string.backup_export),
+                subtitle = stringResource(R.string.backup_export_summary),
+                enabled = !backup.busy,
+                onClick = backup.export
+            )
+            RowDivider(startInset = 16.dp)
+            SettingsRow(
+                icon = Icons.Rounded.Download,
+                title = stringResource(R.string.backup_import),
+                subtitle = stringResource(R.string.backup_import_summary),
+                enabled = !backup.busy,
+                onClick = backup.import
+            )
         }
         section(key = "about_license", title = licenseTitle) {
             Text(

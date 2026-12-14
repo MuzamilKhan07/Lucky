@@ -34,7 +34,7 @@ runs:
         rustup target add ${{ steps.versions.outputs.targets }}
 
     - name: Cache Cargo
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: |
           ~/.cargo/bin/cargo-ndk
@@ -59,7 +59,7 @@ runs:
         sudo apt-get install -y -qq meson ninja-build cmake pkg-config > /dev/null
 
     - name: Cache native dependencies
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: engine/native/out
         key: native-deps-${{ hashFiles('engine/native/versions.env', 'engine/native/build-deps.sh', 'engine/native/patches/**') }}-ndk${{ steps.versions.outputs.ndk }}-${{ steps.versions.outputs.abis_key }}

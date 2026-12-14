@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.jhaiian.lucky.data.LuckyPrefs
+import com.jhaiian.lucky.data.Profiles
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
@@ -68,7 +69,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -102,6 +102,7 @@ import com.jhaiian.lucky.engine.HdrLift
 import com.jhaiian.lucky.engine.ToneStyle
 import com.jhaiian.lucky.engine.SmoothMotion
 import com.jhaiian.lucky.engine.Upscaler
+import com.jhaiian.lucky.ui.components.LuckySlider
 import com.jhaiian.lucky.ui.home.formatDuration
 import com.jhaiian.lucky.ui.settings.downscalerLabel
 import com.jhaiian.lucky.ui.settings.hdrOutputDetail
@@ -404,6 +405,9 @@ internal fun QuickSettingsPanel(
     panLimits: PanLimits,
     hdrSupported: Boolean,
     actions: QuickSettingsActions,
+    activeProfile: String?,
+    onProfile: (String?) -> Unit,
+    onUpdateProfile: () -> Unit,
     tab: QuickTab,
     onTab: (QuickTab) -> Unit,
     scrollState: ScrollState,
@@ -430,7 +434,7 @@ internal fun QuickSettingsPanel(
         }
     ) {
         when (current) {
-            QuickTab.PLAYBACK -> PlaybackTab(ui, actions)
+            QuickTab.PLAYBACK -> PlaybackTab(ui, actions, activeProfile, onProfile, onUpdateProfile)
             QuickTab.PICTURE -> PictureTab(ui, panLimits, actions)
             QuickTab.QUALITY -> QualityTab(ui, hdrSupported, actions)
         }
@@ -438,8 +442,52 @@ internal fun QuickSettingsPanel(
 }
 
 @Composable
-private fun PlaybackTab(ui: PlayerUiState, actions: QuickSettingsActions) {
+private fun ProfileSection(activeId: String?, onProfile: (String?) -> Unit, onUpdate: () -> Unit) {
     val colors = LocalLuckyColors.current
+    val profiles = Profiles.list
+    if (profiles.isEmpty()) return
+    var saved by remember { mutableStateOf(false) }
+    LaunchedEffect(saved) {
+        if (saved) {
+            delay(1600)
+            saved = false
+        }
+    }
+    val active = Profiles.find(activeId)
+    SheetSection(stringResource(R.string.profile_section)) {
+        ChipFlow {
+            PlayerChip(stringResource(R.string.profile_none), active == null) { onProfile(null) }
+            profiles.forEach { profile ->
+                PlayerChip(profile.name, profile.id == active?.id) { onProfile(profile.id) }
+            }
+        }
+        if (active != null) {
+            ChipFlow {
+                PlayerChip(stringResource(if (saved) R.string.profile_updated else R.string.profile_update), saved) {
+                    onUpdate()
+                    saved = true
+                }
+            }
+            Text(
+                stringResource(R.string.profile_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.secondaryText,
+                modifier = Modifier.padding(top = 4.dp)
+            )
+        }
+    }
+}
+
+@Composable
+private fun PlaybackTab(
+    ui: PlayerUiState,
+    actions: QuickSettingsActions,
+    activeProfile: String?,
+    onProfile: (String?) -> Unit,
+    onUpdateProfile: () -> Unit
+) {
+    val colors = LocalLuckyColors.current
+    ProfileSection(activeProfile, onProfile, onUpdateProfile)
     SpeedSection(ui.speed, actions.onSpeed)
     SheetSection(stringResource(R.string.player_button_repeat)) {
         ChipFlow {
@@ -591,7 +639,7 @@ private fun PictureTab(ui: PlayerUiState, panLimits: PanLimits, actions: QuickSe
             )
         }
     ) {
-        Slider(
+        LuckySlider(
             value = ui.zoom,
             onValueChange = { actions.onZoom((it * 20).roundToInt() / 20f) },
             valueRange = 0.5f..4f,

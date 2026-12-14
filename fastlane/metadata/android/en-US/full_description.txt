@@ -19,19 +19,21 @@ Lucky is an open-source video player for the videos already on your phone. No ac
 
 <b>Subtitles</b>
 • libass rendering for styled ASS and SSA subtitles
-• Load subtitle files and change the delay, size, color, and style
+• Load subtitle files, import your own fonts, and change the delay, size, color, and style
 
 <b>Player</b>
 • Swipe for brightness, volume, and seeking, double-tap to skip, pinch to zoom, and hold to speed up
 • Picture-in-picture, chapters, A–B repeat, a sleep timer, and frame-by-frame stepping
 • Play in the background with a mini-player, Audio only mode, volume boost up to 500%, and Skip intro and credits buttons
 • Remove black bars by hand or automatically, crop, zoom, mirror, or rotate the video, and take screenshots
+• Remap gestures, volume keys, and keyboard shortcuts, and save playback settings as profiles for any folder
 
 <b>Library and looks</b>
 • Finds your videos by itself, or only looks in the folders you pick
 • Continue watching, recently added, folders, history, and search
 • Open videos from other apps, and long-press any video to share, rename, delete, or see its details
-• Light and dark themes, accent colors, and Material You
+• Light and dark themes, your own custom themes, accent colors, and Material You
+• Settings search, backup and restore, and eleven app icons
 • Adaptive layout for phones, tablets, foldables, and wide screens
 
 Lucky needs Android 8.0 or newer.

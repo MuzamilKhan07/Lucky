@@ -116,7 +116,7 @@ object VideoFiles {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, newName)
                 put(MediaStore.MediaColumns.TITLE, baseNameOf(newName))
             }
-            runCatching { resolver.update(uri, values, null, null) }
+            resolver.update(uri, values, null, null)
             MediaScannerConnection.scanFile(context.applicationContext, arrayOf(source.absolutePath, target.absolutePath), null, null)
             return FileChange.Done(uri.toString())
         }

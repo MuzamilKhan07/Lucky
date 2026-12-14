@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_bg">#2B1460</color>
+    <color name="ic_launcher_bg_daylight">#F4F0FF</color>
+    <color name="ic_launcher_bg_violet">#5B2EC2</color>
+    <color name="ic_launcher_bg_ocean">#0F4C75</color>
+    <color name="ic_launcher_bg_forest">#1F6B3A</color>
+    <color name="ic_launcher_bg_sunset">#C2561A</color>
+    <color name="ic_launcher_bg_rose">#B0245F</color>
+    <color name="ic_launcher_bg_midnight">#101018</color>
+    <color name="ic_launcher_bg_noir">#000000</color>
+    <color name="ic_launcher_bg_christmas">#B3112B</color>
+    <color name="ic_launcher_bg_doomsday">#08110B</color>
 </resources>

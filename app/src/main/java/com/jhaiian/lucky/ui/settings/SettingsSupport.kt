@@ -125,7 +125,7 @@ internal fun openExternalLink(context: Context, url: String) {
         context.startActivity(intent)
     }.isSuccess
     if (!opened) {
-        runCatching { Toast.makeText(context, R.string.settings_link_failed, Toast.LENGTH_SHORT).show() }
+        Toast.makeText(context, R.string.settings_link_failed, Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -139,39 +139,60 @@ internal fun SettingsDialog(
     footer: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val colors = LocalLuckyColors.current
     LuckyDialog(visible = visible, onDismiss = onDismiss) {
-        DialogCard(
+        SettingsDialogCard(
             icon = icon,
             title = title,
-            onClose = onDismiss,
+            onDismiss = onDismiss,
+            header = header,
+            footer = footer,
             modifier = Modifier
                 .windowInsetsPadding(WindowInsets.systemBars)
-                .padding(vertical = 16.dp)
-        ) {
-            if (header != null) {
-                Text(
-                    header,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.secondaryText,
-                    modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 14.dp)
-                )
-            }
-            Column(
-                Modifier
-                    .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                content = content
+                .padding(vertical = 16.dp),
+            content = content
+        )
+    }
+}
+
+@Composable
+internal fun SettingsDialogCard(
+    icon: ImageVector,
+    title: String,
+    onDismiss: () -> Unit,
+    header: String? = null,
+    footer: String? = null,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val colors = LocalLuckyColors.current
+    DialogCard(
+        icon = icon,
+        title = title,
+        onClose = onDismiss,
+        modifier = modifier
+    ) {
+        if (header != null) {
+            Text(
+                header,
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.secondaryText,
+                modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 14.dp)
             )
-            if (footer != null) {
-                Text(
-                    footer,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.secondaryText,
-                    modifier = Modifier.padding(start = 22.dp, end = 22.dp, bottom = 6.dp)
-                )
-            }
+        }
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 12.dp, vertical = 8.dp),
+            content = content
+        )
+        if (footer != null) {
+            Text(
+                footer,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.secondaryText,
+                modifier = Modifier.padding(start = 22.dp, end = 22.dp, bottom = 6.dp)
+            )
         }
     }
 }

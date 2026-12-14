@@ -6,6 +6,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.jhaiian.lucky.R
 import com.jhaiian.lucky.data.LuckyPrefs
+import com.jhaiian.lucky.data.ProfileOverlay
+import com.jhaiian.lucky.data.SubtitleFonts
 import com.jhaiian.lucky.engine.FitMode
 import com.jhaiian.lucky.engine.HdrOutput
 import com.jhaiian.lucky.engine.SdrBoost
@@ -32,16 +34,6 @@ enum class OrientationMode(val key: String, val labelRes: Int) {
 
     companion object {
         fun parse(value: String?) = entries.firstOrNull { it.key == value } ?: VIDEO
-    }
-}
-
-enum class DoubleTapAction(val key: String, val labelRes: Int) {
-    SEEK("seek", R.string.player_double_tap_seek),
-    PLAY_PAUSE("play_pause", R.string.player_double_tap_play_pause),
-    OFF("off", R.string.player_option_off);
-
-    companion object {
-        fun parse(value: String?) = entries.firstOrNull { it.key == value } ?: SEEK
     }
 }
 
@@ -219,6 +211,17 @@ enum class SubtitleColor(val key: String, val labelRes: Int, val color: Color) {
     }
 }
 
+enum class SubtitleBoxColor(val key: String, val labelRes: Int, val color: Color) {
+    BLACK("black", R.string.subtitle_box_black, Color.Black),
+    GRAY("gray", R.string.subtitle_box_gray, Color(0xFF3A3A3A)),
+    NAVY("navy", R.string.subtitle_box_navy, Color(0xFF0B1F3A)),
+    WINE("wine", R.string.subtitle_box_wine, Color(0xFF3B1224));
+
+    companion object {
+        fun parse(value: String?) = entries.firstOrNull { it.key == value } ?: BLACK
+    }
+}
+
 enum class SubtitleEdge(val key: String, val labelRes: Int) {
     OUTLINE("outline", R.string.subtitle_edge_outline),
     SHADOW("shadow", R.string.subtitle_edge_shadow),
@@ -248,6 +251,9 @@ val FitModeLabels = mapOf(
 )
 
 val SubtitleSizes = listOf(75, 100, 125, 150, 200)
+val SubtitleEdgeStrengths = listOf(50, 100, 150, 200)
+val SubtitleBoxOpacities = listOf(40, 60, 80, 100)
+val SubtitleLineSpacings = listOf(0, 10, 20, 30)
 val HoldSpeeds = listOf(0f, 1.5f, 2f, 3f)
 val ControlsTimeouts = listOf(2, 3, 4, 6, 10, 0)
 val SpeedPresets = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f, 2.5f, 3f, 4f)
@@ -316,13 +322,18 @@ data class SubtitleLook(
     val edge: SubtitleEdge,
     val bold: Boolean,
     val position: SubtitlePosition,
-    val followSystem: Boolean
+    val followSystem: Boolean,
+    val fontKey: String = SubtitleFonts.DEFAULT_KEY,
+    val edgeStrength: Int = 100,
+    val boxColor: SubtitleBoxColor = SubtitleBoxColor.BLACK,
+    val boxOpacity: Int = 60,
+    val lineSpacing: Int = 0
 )
 
 data class PlayerConfig(
     val defaultFit: FitMode,
     val orientation: OrientationMode,
-    val doubleTap: DoubleTapAction,
+    val controls: ControlMap,
     val seekStepMs: Long,
     val swipeSeek: Boolean,
     val swipeBrightness: Boolean,
@@ -376,13 +387,23 @@ data class PlayerConfig(
     val equalizer: Equalizer,
     val subtitles: SubtitleLook,
     val textSubtitlesLibass: Boolean,
-    val look: PlayerLook
+    val look: PlayerLook,
+    val profileSpeed: Float? = null,
+    val profileBrightness: Float? = null
 ) {
     companion object {
-        fun from(prefs: SharedPreferences): PlayerConfig = PlayerConfig(
+        fun from(prefs: SharedPreferences, overrides: Map<String, Any> = emptyMap()): PlayerConfig {
+            if (overrides.isEmpty()) return read(prefs)
+            return read(ProfileOverlay(prefs, overrides)).copy(
+                profileSpeed = overrides[LuckyPrefs.PLAYER_SPEED] as? Float,
+                profileBrightness = overrides[LuckyPrefs.PLAYER_BRIGHTNESS] as? Float
+            )
+        }
+
+        private fun read(prefs: SharedPreferences): PlayerConfig = PlayerConfig(
             defaultFit = FitMode.parse(prefs.getString(LuckyPrefs.PLAYER_DEFAULT_FIT, null)),
             orientation = OrientationMode.parse(prefs.getString(LuckyPrefs.PLAYER_ORIENTATION, null)),
-            doubleTap = DoubleTapAction.parse(prefs.getString(LuckyPrefs.PLAYER_DOUBLE_TAP, null)),
+            controls = ControlMap.from(prefs),
             seekStepMs = prefs.getInt(LuckyPrefs.DOUBLE_TAP_SEEK_SECONDS, 10).coerceIn(1, 120) * 1000L,
             swipeSeek = prefs.getBoolean(LuckyPrefs.PLAYER_SWIPE_SEEK, true),
             swipeBrightness = prefs.getBoolean(LuckyPrefs.PLAYER_SWIPE_BRIGHTNESS, true),
@@ -447,7 +468,12 @@ data class PlayerConfig(
                 edge = SubtitleEdge.parse(prefs.getString(LuckyPrefs.SUBTITLE_EDGE, null)),
                 bold = prefs.getBoolean(LuckyPrefs.SUBTITLE_BOLD, false),
                 position = SubtitlePosition.parse(prefs.getString(LuckyPrefs.SUBTITLE_POSITION, null)),
-                followSystem = prefs.getBoolean(LuckyPrefs.SUBTITLE_SYSTEM_STYLE, false)
+                followSystem = prefs.getBoolean(LuckyPrefs.SUBTITLE_SYSTEM_STYLE, false),
+                fontKey = prefs.getString(LuckyPrefs.SUBTITLE_FONT, null).orEmpty(),
+                edgeStrength = prefs.getInt(LuckyPrefs.SUBTITLE_EDGE_STRENGTH, 100).coerceIn(SubtitleEdgeStrengths.first(), SubtitleEdgeStrengths.last()),
+                boxColor = SubtitleBoxColor.parse(prefs.getString(LuckyPrefs.SUBTITLE_BOX_COLOR, null)),
+                boxOpacity = prefs.getInt(LuckyPrefs.SUBTITLE_BOX_OPACITY, 60).coerceIn(SubtitleBoxOpacities.first(), SubtitleBoxOpacities.last()),
+                lineSpacing = prefs.getInt(LuckyPrefs.SUBTITLE_LINE_SPACING, 0).coerceIn(SubtitleLineSpacings.first(), SubtitleLineSpacings.last())
             ),
             textSubtitlesLibass = prefs.getBoolean(LuckyPrefs.SUBTITLE_LIBASS, true),
             look = PlayerLook.from(prefs)
@@ -456,4 +482,4 @@ data class PlayerConfig(
 }
 
 @Composable
-fun rememberPlayerConfig(): PlayerConfig = PlayerConfig.from(rememberPreferences())
+fun rememberPlayerConfig(overrides: Map<String, Any> = emptyMap()): PlayerConfig = PlayerConfig.from(rememberPreferences(), overrides)

@@ -57,7 +57,8 @@ data class SubtitleStyle(
     val outlineWidth: Float = 0.0036f,
     val shadow: Float = 0f,
     val bottomMargin: Float = 0.06f,
-    val box: Boolean = false
+    val box: Boolean = false,
+    val lineSpacing: Float = 0f
 )
 
 data class Chapter(val startMs: Long, val endMs: Long?, val title: String?) {
@@ -644,6 +645,11 @@ class LuckyPlayer private constructor(handle: Long, private val sink: AudioSink,
         return runCatching { PlayerStatus.fromJson(JSONObject(json)) }.getOrDefault(PlayerStatus())
     }
 
+    fun media(): MediaInfo? {
+        val json = withHandle<String?>(null) { LuckyEngine.media(it) }?.takeIf { it.isNotEmpty() } ?: return null
+        return runCatching { MediaInfo.fromJson(JSONObject(json)) }.getOrNull()
+    }
+
     fun selectAudio(index: Int) {
         withHandle(Unit) { LuckyEngine.selectAudio(it, index) }
     }
@@ -700,7 +706,7 @@ class LuckyPlayer private constructor(handle: Long, private val sink: AudioSink,
         val fd = descriptor.detachFd()
         val id = withHandle(RELEASED) { LuckyEngine.addSubtitle(it, fd, name) }
         if (id == RELEASED) {
-            runCatching { android.os.ParcelFileDescriptor.adoptFd(fd).close() }
+            android.os.ParcelFileDescriptor.adoptFd(fd).close()
             return null
         }
         return id.takeIf { it >= 0 }
@@ -736,10 +742,13 @@ class LuckyPlayer private constructor(handle: Long, private val sink: AudioSink,
                 style.outlineWidth,
                 style.shadow,
                 style.bottomMargin,
-                style.box
+                style.box,
+                style.lineSpacing
             )
         }
     }
+
+    fun addSubtitleFont(name: String, path: String): Boolean = withHandle(false) { LuckyEngine.addSubtitleFont(it, name, path) }
 
     fun setTextSubtitles(libass: Boolean) {
         withHandle(Unit) { LuckyEngine.setTextSubtitles(it, libass) }

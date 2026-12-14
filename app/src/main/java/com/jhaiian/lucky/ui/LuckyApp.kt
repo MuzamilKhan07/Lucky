@@ -9,7 +9,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -28,17 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.VideoLibrary
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -57,20 +49,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.jhaiian.lucky.R
 import com.jhaiian.lucky.data.ExternalRequest
 import com.jhaiian.lucky.data.ExternalVideo
 import com.jhaiian.lucky.data.PlayQueue
 import com.jhaiian.lucky.ui.components.LocalBottomContentPadding
 import com.jhaiian.lucky.ui.components.drillTransition
 import com.jhaiian.lucky.ui.components.rememberHaptics
+import com.jhaiian.lucky.ui.components.rememberSpotlightBringIntoViewSpec
 import com.jhaiian.lucky.ui.components.tabTransition
 import com.jhaiian.lucky.ui.library.FolderPickerSheet
 import com.jhaiian.lucky.ui.library.LibraryCategory
@@ -86,12 +77,6 @@ import com.jhaiian.lucky.ui.settings.SettingsScreen
 import com.jhaiian.lucky.ui.theme.LocalLuckyColors
 import com.jhaiian.lucky.update.UpdateChecker
 import com.jhaiian.lucky.update.UpdateFlowHost
-
-private enum class AppTab(val labelRes: Int, val icon: ImageVector, val selectedIcon: ImageVector) {
-    LIBRARY(R.string.nav_library, Icons.Outlined.VideoLibrary, Icons.Rounded.VideoLibrary),
-    SEARCH(R.string.nav_search, Icons.Rounded.Search, Icons.Rounded.Search),
-    SETTINGS(R.string.nav_settings, Icons.Outlined.Settings, Icons.Rounded.Settings)
-}
 
 private data class PlayRequest(
     val uri: String,
@@ -294,35 +279,7 @@ fun LuckyApp(external: ExternalRequest? = null, onExternalHandled: (Long) -> Uni
                         exit = slideOutVertically(tween(220, easing = FastOutSlowInEasing)) { it } + fadeOut(tween(160)),
                         modifier = Modifier.align(Alignment.BottomCenter)
                     ) {
-                        NavigationBar(
-                            containerColor = colors.cardBackground,
-                            contentColor = colors.onSurface,
-                            tonalElevation = 0.dp
-                        ) {
-                            AppTab.entries.forEach { item ->
-                                val selected = item == tab
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = { selectTab(item) },
-                                    icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                                    label = {
-                                        Text(
-                                            stringResource(item.labelRes),
-                                            style = MaterialTheme.typography.labelMedium,
-                                            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                            maxLines = 1
-                                        )
-                                    },
-                                    colors = NavigationBarItemDefaults.colors(
-                                        selectedIconColor = colors.primary,
-                                        selectedTextColor = colors.primary,
-                                        indicatorColor = colors.primary.copy(alpha = 0.16f),
-                                        unselectedIconColor = colors.secondaryText,
-                                        unselectedTextColor = colors.secondaryText
-                                    )
-                                )
-                            }
-                        }
+                        LuckyNavigationBar(selected = tab, onSelect = selectTab)
                     }
                 }
             }
@@ -357,6 +314,7 @@ fun LuckyApp(external: ExternalRequest? = null, onExternalHandled: (Long) -> Uni
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun SettingsHost(
     page: SettingsPage?,
@@ -364,24 +322,27 @@ private fun SettingsHost(
     onManageFolders: () -> Unit
 ) {
     val colors = LocalLuckyColors.current
+    val spotlightSpec = rememberSpotlightBringIntoViewSpec()
     BackHandler(enabled = page != null) { onPageChange(page?.parent) }
-    AnimatedContent(
-        targetState = page,
-        transitionSpec = { drillTransition(settingsDepth(targetState) > settingsDepth(initialState)) },
-        modifier = Modifier
-            .fillMaxSize()
-            .background(colors.background),
-        label = "settings"
-    ) { current ->
-        if (current == null) {
-            SettingsScreen(onOpenPage = { onPageChange(it) })
-        } else {
-            SettingsPageScreen(
-                page = current,
-                onBack = { onPageChange(current.parent) },
-                onOpenPage = { onPageChange(it) },
-                onManageFolders = onManageFolders
-            )
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spotlightSpec) {
+        AnimatedContent(
+            targetState = page,
+            transitionSpec = { drillTransition(settingsDepth(targetState) > settingsDepth(initialState)) },
+            modifier = Modifier
+                .fillMaxSize()
+                .background(colors.background),
+            label = "settings"
+        ) { current ->
+            if (current == null) {
+                SettingsScreen(onOpenPage = { onPageChange(it) })
+            } else {
+                SettingsPageScreen(
+                    page = current,
+                    onBack = { onPageChange(current.parent) },
+                    onOpenPage = { onPageChange(it) },
+                    onManageFolders = onManageFolders
+                )
+            }
         }
     }
 }

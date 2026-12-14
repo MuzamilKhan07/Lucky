@@ -17,7 +17,7 @@ const val CUSTOM_ACCENT_PREFIX = "custom:"
 const val CUSTOM_THEME_REVISION_PREF = "custom_theme_revision"
 const val MAX_CUSTOM_THEME_NAME_LENGTH = 40
 const val MAX_CUSTOM_THEME_DESCRIPTION_LENGTH = 80
-private const val CUSTOM_THEMES_PREF = "custom_themes"
+const val CUSTOM_THEMES_PREF = "custom_themes"
 
 enum class ThemeSlotGroup(val titleRes: Int) {
     SURFACES(R.string.custom_theme_group_surfaces),
@@ -235,14 +235,17 @@ object CustomThemeRepository {
     fun isNameTaken(context: Context, name: String, excludeId: String? = null): Boolean =
         all(context).any { it.id != excludeId && it.name.trim().equals(name.trim(), ignoreCase = true) }
 
-    fun uniqueName(context: Context, base: String): String {
+    fun uniqueName(context: Context, base: String): String = uniqueIn(base, all(context).map { it.name })
+
+    private fun uniqueIn(base: String, taken: List<String>): String {
         val trimmed = base.trim().take(MAX_CUSTOM_THEME_NAME_LENGTH)
-        if (!isNameTaken(context, trimmed)) return trimmed
+        fun used(name: String) = taken.any { it.trim().equals(name.trim(), ignoreCase = true) }
+        if (!used(trimmed)) return trimmed
         var n = 2
         while (true) {
             val suffix = " ($n)"
             val candidate = trimmed.take(MAX_CUSTOM_THEME_NAME_LENGTH - suffix.length).trimEnd() + suffix
-            if (!isNameTaken(context, candidate)) return candidate
+            if (!used(candidate)) return candidate
             n++
         }
     }
@@ -257,12 +260,12 @@ object CustomThemeRepository {
         } else {
             current + theme
         }
-        write(context, updated)
+        write(context, updated, theme.id)
         return true
     }
 
     fun delete(context: Context, id: String) {
-        write(context, all(context).filterNot { it.id == id })
+        write(context, all(context).filterNot { it.id == id }, id)
     }
 
     fun createFromCurrent(context: Context, name: String): CustomTheme {
@@ -282,6 +285,34 @@ object CustomThemeRepository {
         }
     }
 
+    fun toJson(theme: CustomTheme): JSONObject = JSONObject()
+        .put("id", theme.id)
+        .put("name", theme.name)
+        .put("description", theme.description)
+        .put("light", theme.light.toJson())
+        .put("dark", theme.dark.toJson())
+
+    fun fromJson(json: JSONObject): CustomTheme? = runCatching {
+        parse(json).let { it.copy(name = it.name.trim().take(MAX_CUSTOM_THEME_NAME_LENGTH), description = it.description.take(MAX_CUSTOM_THEME_DESCRIPTION_LENGTH)) }
+    }.getOrNull()?.takeIf { it.id.isNotEmpty() && it.name.isNotEmpty() }
+
+    fun replaceAll(context: Context, themes: List<CustomTheme>) {
+        val prefs = prefs(context)
+        prefs.edit()
+            .putString(CUSTOM_THEMES_PREF, JSONArray(themes.distinctBy { it.id }.map { toJson(it) }).toString())
+            .putLong(CUSTOM_THEME_REVISION_PREF, prefs.getLong(CUSTOM_THEME_REVISION_PREF, 0L) + 1L)
+            .commit()
+    }
+
+    fun mergeIn(context: Context, incoming: List<CustomTheme>) {
+        if (incoming.isEmpty()) return
+        val merged = all(context).toMutableList()
+        incoming.forEach { theme ->
+            merged += theme.copy(id = newId(), name = uniqueIn(theme.name, merged.map { it.name }))
+        }
+        write(context, merged, "")
+    }
+
     private fun parse(json: JSONObject): CustomTheme = CustomTheme(
         id = json.getString("id"),
         name = json.getString("name"),
@@ -290,22 +321,12 @@ object CustomThemeRepository {
         description = json.optString("description", "")
     )
 
-    private fun write(context: Context, themes: List<CustomTheme>) {
-        val array = JSONArray()
-        themes.forEach { theme ->
-            array.put(
-                JSONObject()
-                    .put("id", theme.id)
-                    .put("name", theme.name)
-                    .put("description", theme.description)
-                    .put("light", theme.light.toJson())
-                    .put("dark", theme.dark.toJson())
-            )
-        }
+    private fun write(context: Context, themes: List<CustomTheme>, affectedId: String) {
         val prefs = prefs(context)
-        prefs.edit()
-            .putString(CUSTOM_THEMES_PREF, array.toString())
-            .putLong(CUSTOM_THEME_REVISION_PREF, prefs.getLong(CUSTOM_THEME_REVISION_PREF, 0L) + 1L)
-            .commit()
+        val editor = prefs.edit().putString(CUSTOM_THEMES_PREF, JSONArray(themes.map { toJson(it) }).toString())
+        if (prefs.getString("accent_color", "material_you") == customAccentFor(affectedId)) {
+            editor.putLong(CUSTOM_THEME_REVISION_PREF, prefs.getLong(CUSTOM_THEME_REVISION_PREF, 0L) + 1L)
+        }
+        editor.commit()
     }
 }

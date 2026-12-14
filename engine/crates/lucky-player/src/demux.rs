@@ -377,6 +377,7 @@ pub fn run_demuxer(
     let subtitle_tracks = track_entries(&input, sys::AVMediaType::AVMEDIA_TYPE_SUBTITLE);
     let has_video = video_index.is_some();
     shared.has_video.store(has_video, Ordering::Release);
+    *shared.media.lock().unwrap_or_else(|e| e.into_inner()) = Some(input.media_info());
     {
         let mut status = shared.status();
         status.duration_ms = input.duration_us().map(|d| d / 1000);

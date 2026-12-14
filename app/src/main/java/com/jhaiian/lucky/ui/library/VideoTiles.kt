@@ -60,7 +60,6 @@ const val THUMB_ASPECT = 16f / 9f
 
 @Composable
 fun VideoThumbnail(uri: String, corner: Dp, modifier: Modifier = Modifier, progress: Float = 0f, fallbackIcon: ImageVector = Icons.Rounded.Movie, iconSize: Dp = 26.dp) {
-    val colors = LocalLuckyColors.current
     val context = LocalContext.current
     val parsed = Uri.parse(uri)
     val state by produceState<Pair<Boolean, ImageBitmap?>>(
@@ -69,10 +68,31 @@ fun VideoThumbnail(uri: String, corner: Dp, modifier: Modifier = Modifier, progr
     ) {
         if (!value.first) value = true to VideoThumbnails.load(context, parsed)?.asImageBitmap()
     }
-    val image = state.second
-    val loading = !state.first
     val history by WatchHistory.entries(context).collectAsState()
-    val watched = history[uri]?.finished == true
+    VideoThumbnailFrame(
+        image = state.second,
+        loading = !state.first,
+        watched = history[uri]?.finished == true,
+        corner = corner,
+        modifier = modifier,
+        progress = progress,
+        fallbackIcon = fallbackIcon,
+        iconSize = iconSize
+    )
+}
+
+@Composable
+internal fun VideoThumbnailFrame(
+    image: ImageBitmap?,
+    loading: Boolean,
+    watched: Boolean,
+    corner: Dp,
+    modifier: Modifier = Modifier,
+    progress: Float = 0f,
+    fallbackIcon: ImageVector = Icons.Rounded.Movie,
+    iconSize: Dp = 26.dp
+) {
+    val colors = LocalLuckyColors.current
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(corner))
@@ -130,7 +150,6 @@ fun ProgressStrip(progress: Float, modifier: Modifier = Modifier, height: Dp = 3
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun CarouselVideoCard(
     item: VideoItem?,
@@ -143,6 +162,22 @@ fun CarouselVideoCard(
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
+    CarouselCard(title = title, subtitle = subtitle, width = width, corner = corner, onLongClick = onLongClick, onClick = onClick) { thumbnail ->
+        VideoThumbnail(uri = item?.uri ?: uri, corner = corner, progress = progress, modifier = thumbnail)
+    }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+internal fun CarouselCard(
+    title: String,
+    subtitle: String,
+    width: Dp,
+    corner: Dp,
+    onLongClick: (() -> Unit)? = null,
+    onClick: () -> Unit,
+    thumbnail: @Composable (Modifier) -> Unit
+) {
     val colors = LocalLuckyColors.current
     Column(
         Modifier
@@ -150,11 +185,8 @@ fun CarouselVideoCard(
             .clip(RoundedCornerShape(corner))
             .combinedClickable(onLongClick = onLongClick, onClick = onClick)
     ) {
-        VideoThumbnail(
-            uri = item?.uri ?: uri,
-            corner = corner,
-            progress = progress,
-            modifier = Modifier
+        thumbnail(
+            Modifier
                 .fillMaxWidth()
                 .aspectRatio(THUMB_ASPECT)
         )
