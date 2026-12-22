@@ -69,6 +69,33 @@ object LuckyEngine {
         return nativeThumbnailerCreate(detachedFd)
     }
 
+    internal fun createStreamThumbnailer(
+        url: String,
+        userAgent: String?,
+        referer: String?,
+        headers: String?,
+        caFile: String?,
+        interruptHandle: Long
+    ): Long {
+        if (!isAvailable) return 0L
+        return nativeThumbnailerCreateStream(url, userAgent, referer, headers, caFile, interruptHandle)
+    }
+
+    internal fun createThumbnailerInterrupt(): Long {
+        if (!isAvailable) return 0L
+        return nativeThumbnailerInterruptCreate()
+    }
+
+    internal fun signalThumbnailerInterrupt(interruptHandle: Long) {
+        if (!isAvailable || interruptHandle == 0L) return
+        nativeThumbnailerInterruptSignal(interruptHandle)
+    }
+
+    internal fun releaseThumbnailerInterrupt(interruptHandle: Long) {
+        if (!isAvailable || interruptHandle == 0L) return
+        nativeThumbnailerInterruptRelease(interruptHandle)
+    }
+
     internal fun thumbnailerFrame(handle: Long, positionMs: Long, maxWidth: Int, maxHeight: Int): IntArray? =
         nativeThumbnailerFrame(handle, positionMs, maxWidth, maxHeight)
 
@@ -392,6 +419,25 @@ object LuckyEngine {
 
     @JvmStatic
     private external fun nativeThumbnailerCreate(fd: Int): Long
+
+    @JvmStatic
+    private external fun nativeThumbnailerCreateStream(
+        url: String,
+        userAgent: String?,
+        referer: String?,
+        headers: String?,
+        caFile: String?,
+        interruptHandle: Long
+    ): Long
+
+    @JvmStatic
+    private external fun nativeThumbnailerInterruptCreate(): Long
+
+    @JvmStatic
+    private external fun nativeThumbnailerInterruptSignal(interruptHandle: Long)
+
+    @JvmStatic
+    private external fun nativeThumbnailerInterruptRelease(interruptHandle: Long)
 
     @JvmStatic
     private external fun nativeThumbnailerFrame(handle: Long, positionMs: Long, maxWidth: Int, maxHeight: Int): IntArray?

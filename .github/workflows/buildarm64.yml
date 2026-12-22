@@ -51,22 +51,50 @@ jobs:
       - name: Grant Execute Permission for gradlew
         run: chmod +x gradlew
 
-      - name: Decode Signing Keystore
+      - name: Check Signing Configuration
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.BASE_64_SIGNING_KEY }}
+          LOCAL_PROPS: ${{ secrets.LOCAL_PROPERTIES }}
         run: |
-          printf '%s' "${{ secrets.BASE_64_SIGNING_KEY }}" | tr -d '\n' | base64 -d > app/release_keystore.jks
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$LOCAL_PROPS" ]; then
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+            echo "apk_dir=app/build/outputs/apk/github/release" >> "$GITHUB_OUTPUT"
+            echo "build_type=release" >> "$GITHUB_OUTPUT"
+          else
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "apk_dir=app/build/outputs/apk/github/debug" >> "$GITHUB_OUTPUT"
+            echo "build_type=debug" >> "$GITHUB_OUTPUT"
+            echo "::notice::Signing secrets not configured; building installable debug-signed APK (native engine is still built with --release)."
+          fi
+
+      - name: Decode Signing Keystore
+        if: steps.signing.outputs.signed == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.BASE_64_SIGNING_KEY }}
+        run: |
+          printf '%s' "$KEYSTORE_B64" | tr -d '\n' | base64 -d > app/release_keystore.jks
 
       - name: Create local.properties
-        run: printf '%s\n' "${{ secrets.LOCAL_PROPERTIES }}" > local.properties
+        if: steps.signing.outputs.signed == 'true'
+        env:
+          LOCAL_PROPS: ${{ secrets.LOCAL_PROPERTIES }}
+        run: printf '%s\n' "$LOCAL_PROPS" > local.properties
 
-      - name: Build GitHub Release APKs
+      - name: Build GitHub Release APK
+        if: steps.signing.outputs.signed == 'true'
         run: ./gradlew assembleGithubRelease -x lintVitalGithubRelease -PluckyAbis=arm64-v8a ${{ inputs.skip_minify && '-PskipMinify' || '' }}
 
+      - name: Build GitHub Debug-Signed APK
+        if: steps.signing.outputs.signed != 'true'
+        run: ./gradlew assembleGithubDebug -PluckyAbis=arm64-v8a
+
       - name: List generated APKs
-        run: find app/build/outputs/apk/github/release -name "*.apk" | sort
+        run: find "${{ steps.signing.outputs.apk_dir }}" -name "*.apk" | sort
 
       - name: Upload arm64-v8a APK
         uses: actions/upload-artifact@v7
         with:
-          name: Lucky-arm64-v8a
-          path: app/build/outputs/apk/github/release/*.apk
+          name: Lucky-arm64-v8a-${{ steps.signing.outputs.build_type }}
+          path: ${{ steps.signing.outputs.apk_dir }}/*.apk
           if-no-files-found: error

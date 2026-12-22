@@ -4,12 +4,15 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Process
+import com.jhaiian.lucky.data.NetworkStreams
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 
 class SeekPreview private constructor(
-    private val handle: Long,
+    private var handle: Long,
+    private val interruptHandle: Long,
+    private val opener: ((Long) -> Long)?,
     private val maxWidth: Int,
     private val maxHeight: Int,
     private val onFrame: (Long, Bitmap) -> Unit
@@ -19,6 +22,8 @@ class SeekPreview private constructor(
 
     private val lock = ReentrantLock()
     private val wake = lock.newCondition()
+    private val interruptLock = Any()
+    private var interruptAlive = interruptHandle != 0L
     private val strip = ArrayDeque<Long>()
     private val cache = LinkedHashMap<Long, Bitmap>(64, 0.75f, true)
     private val failedBuckets = HashSet<Long>()
@@ -66,6 +71,11 @@ class SeekPreview private constructor(
             strip.clear()
             wake.signalAll()
         }
+        synchronized(interruptLock) {
+            if (interruptAlive && interruptHandle != 0L) {
+                LuckyEngine.signalThumbnailerInterrupt(interruptHandle)
+            }
+        }
     }
 
     private fun next(rest: Boolean): Job? {
@@ -90,6 +100,16 @@ class SeekPreview private constructor(
 
     private fun loop() {
         try {
+            if (handle == 0L) {
+                val shouldOpen = lock.withLock { !closed }
+                if (!shouldOpen) return
+                val opened = runCatching { opener?.invoke(interruptHandle) ?: 0L }.getOrDefault(0L)
+                if (opened == 0L) {
+                    unavailable = true
+                    return
+                }
+                handle = opened
+            }
             var rest = false
             while (true) {
                 val job = next(rest) ?: break
@@ -101,7 +121,16 @@ class SeekPreview private constructor(
                 cache.clear()
                 cacheBytes = 0
             }
-            LuckyEngine.releaseThumbnailer(handle)
+            if (handle != 0L) {
+                LuckyEngine.releaseThumbnailer(handle)
+                handle = 0L
+            }
+            if (interruptHandle != 0L) {
+                synchronized(interruptLock) {
+                    interruptAlive = false
+                    LuckyEngine.releaseThumbnailerInterrupt(interruptHandle)
+                }
+            }
         }
     }
 
@@ -123,6 +152,7 @@ class SeekPreview private constructor(
         val data = runCatching {
             LuckyEngine.thumbnailerFrame(handle, bucket * BUCKET_MS + BUCKET_MS / 2, maxWidth, maxHeight)
         }.getOrNull()
+        if (lock.withLock { closed }) return
         val bitmap = data?.let { bitmapFrom(it) }
         if (bitmap == null) {
             if (failedBuckets.size < MAX_FAILED_BUCKETS) failedBuckets.add(bucket)
@@ -174,9 +204,33 @@ class SeekPreview private constructor(
             onFrame: (Long, Bitmap) -> Unit
         ): SeekPreview? {
             if (!LuckyEngine.isAvailable) return null
+            if (NetworkStreams.isNetwork(uri)) {
+                val url = uri.toString()
+                val saved = NetworkStreams.find(context, url)
+                val userAgent = saved?.userAgent ?: NetworkStreams.defaultUserAgent()
+                val referer = saved?.referer
+                val headers = saved?.headers
+                val caFile = StreamCertificates.bundle(context)
+                val interruptHandle = LuckyEngine.createThumbnailerInterrupt()
+                if (interruptHandle == 0L) return null
+                return SeekPreview(
+                    handle = 0L,
+                    interruptHandle = interruptHandle,
+                    opener = { interrupt ->
+                        LuckyEngine.createStreamThumbnailer(url, userAgent, referer, headers, caFile, interrupt)
+                    },
+                    maxWidth = maxWidth,
+                    maxHeight = maxHeight,
+                    onFrame = onFrame
+                )
+            }
             val descriptor = runCatching { context.contentResolver.openFileDescriptor(uri, "r") }.getOrNull() ?: return null
             val handle = LuckyEngine.createThumbnailer(descriptor.detachFd())
-            return if (handle != 0L) SeekPreview(handle, maxWidth, maxHeight, onFrame) else null
+            return if (handle != 0L) {
+                SeekPreview(handle = handle, interruptHandle = 0L, opener = null, maxWidth = maxWidth, maxHeight = maxHeight, onFrame = onFrame)
+            } else {
+                null
+            }
         }
     }
 }

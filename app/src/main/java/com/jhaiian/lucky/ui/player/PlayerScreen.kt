@@ -1099,7 +1099,7 @@ private fun PlayerSession(
             opened?.close()
         }
     }
-    val stripAllowed = !lowRam && !power.saver && power.thermal < THERMAL_MODERATE &&
+    val stripAllowed = !isStream && !lowRam && !power.saver && power.thermal < THERMAL_MODERATE &&
         status.decoderKind == "hardware" && Runtime.getRuntime().availableProcessors() >= STRIP_MIN_CORES
     LaunchedEffect(preview, stripAllowed) {
         val active = preview ?: return@LaunchedEffect

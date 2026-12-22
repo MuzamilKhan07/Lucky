@@ -1,5 +1,7 @@
 use std::ffi::c_void;
 use std::os::fd::{FromRawFd, OwnedFd};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use jni::EnvUnowned;
 use jni::errors::ThrowRuntimeExAndDefault;
@@ -80,6 +82,37 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerCre
         .resolve::<ThrowRuntimeExAndDefault>()
 }
 
+fn parse_network_source(
+    env: &mut jni::Env<'_>,
+    url: &JString<'_>,
+    user_agent: &JString<'_>,
+    referer: &JString<'_>,
+    headers: &JString<'_>,
+    ca_file: &JString<'_>,
+) -> jni::errors::Result<Option<NetworkSource>> {
+    if url.as_raw().is_null() {
+        return Ok(None);
+    }
+    let address = url.try_to_string(env)?;
+    if !NetworkSource::is_network_url(&address) {
+        return Ok(None);
+    }
+    let mut source = NetworkSource::new(address.trim());
+    if !user_agent.as_raw().is_null() {
+        source.user_agent = Some(user_agent.try_to_string(env)?);
+    }
+    if !referer.as_raw().is_null() {
+        source.referer = Some(referer.try_to_string(env)?);
+    }
+    if !headers.as_raw().is_null() {
+        source.headers = NetworkSource::parse_headers(&headers.try_to_string(env)?);
+    }
+    if !ca_file.as_raw().is_null() {
+        source.ca_file = Some(ca_file.try_to_string(env)?);
+    }
+    Ok(Some(source))
+}
+
 #[unsafe(no_mangle)]
 #[allow(clippy::too_many_arguments)]
 pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerCreateStream<'caller>(
@@ -99,26 +132,9 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativePlayerCre
     unowned_env
         .with_env(|env| -> jni::errors::Result<_> {
             crate::init();
-            if url.as_raw().is_null() {
+            let Some(source) = parse_network_source(env, &url, &user_agent, &referer, &headers, &ca_file)? else {
                 return Ok(0);
-            }
-            let address = url.try_to_string(env)?;
-            if !NetworkSource::is_network_url(&address) {
-                return Ok(0);
-            }
-            let mut source = NetworkSource::new(address.trim());
-            if !user_agent.as_raw().is_null() {
-                source.user_agent = Some(user_agent.try_to_string(env)?);
-            }
-            if !referer.as_raw().is_null() {
-                source.referer = Some(referer.try_to_string(env)?);
-            }
-            if !headers.as_raw().is_null() {
-                source.headers = NetworkSource::parse_headers(&headers.try_to_string(env)?);
-            }
-            if !ca_file.as_raw().is_null() {
-                source.ca_file = Some(ca_file.try_to_string(env)?);
-            }
+            };
             let audio: Option<Box<dyn AudioOutput>> = if sink.as_raw().is_null() {
                 None
             } else {
@@ -890,6 +906,84 @@ pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativeThumbnail
                     Ok(0)
                 }
             }
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+#[allow(clippy::too_many_arguments)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativeThumbnailerCreateStream<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+    url: JString<'caller>,
+    user_agent: JString<'caller>,
+    referer: JString<'caller>,
+    headers: JString<'caller>,
+    ca_file: JString<'caller>,
+    interrupt_handle: jlong,
+) -> jlong {
+    unowned_env
+        .with_env(|env| -> jni::errors::Result<_> {
+            crate::init();
+            let Some(source) = parse_network_source(env, &url, &user_agent, &referer, &headers, &ca_file)? else {
+                return Ok(0);
+            };
+            let interrupt = if interrupt_handle != 0 {
+                unsafe { &*(interrupt_handle as *const Arc<AtomicBool>) }.clone()
+            } else {
+                Arc::new(AtomicBool::new(false))
+            };
+            match Thumbnailer::open_network(&source, interrupt) {
+                Ok(thumbnailer) => Ok(Box::into_raw(Box::new(thumbnailer)) as jlong),
+                Err(error) => {
+                    log::info!("seek previews are unavailable: {error}");
+                    Ok(0)
+                }
+            }
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativeThumbnailerInterruptCreate<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+) -> jlong {
+    unowned_env
+        .with_env(|_env| -> jni::errors::Result<_> {
+            Ok(Box::into_raw(Box::new(Arc::new(AtomicBool::new(false)))) as jlong)
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativeThumbnailerInterruptSignal<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+    interrupt_handle: jlong,
+) {
+    unowned_env
+        .with_env(|_env| -> jni::errors::Result<_> {
+            if interrupt_handle != 0 {
+                unsafe { &*(interrupt_handle as *const Arc<AtomicBool>) }.store(true, Ordering::Release);
+            }
+            Ok(())
+        })
+        .resolve::<ThrowRuntimeExAndDefault>()
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_jhaiian_lucky_engine_LuckyEngine_nativeThumbnailerInterruptRelease<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _this: JObject<'caller>,
+    interrupt_handle: jlong,
+) {
+    unowned_env
+        .with_env(|_env| -> jni::errors::Result<_> {
+            if interrupt_handle != 0 {
+                drop(unsafe { Box::from_raw(interrupt_handle as *mut Arc<AtomicBool>) });
+            }
+            Ok(())
         })
         .resolve::<ThrowRuntimeExAndDefault>()
 }

@@ -1,6 +1,9 @@
 use std::os::fd::OwnedFd;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
-use lucky_ffmpeg::{DecodeStatus, Decoder, Frame, Input, Packet, Scaler, sys};
+use lucky_ffmpeg::{DecodeStatus, Decoder, Frame, Input, NetworkSource, Packet, Scaler, sys};
 
 use crate::demux::stream_rotation;
 
@@ -8,6 +11,8 @@ const THUMBNAIL_THREADS: i32 = 2;
 const MAX_PACKETS: u32 = 600;
 const MAX_KEYFRAMES: u32 = 3;
 const MAX_BLANK_KEYFRAMES: u32 = 6;
+const MAX_EAGAIN: u32 = 200;
+const EAGAIN_SLEEP_MS: u64 = 10;
 const BLANK_SAMPLE_STEP: usize = 7;
 const BLANK_MEAN_LUMA: u64 = 10;
 const BLANK_BRIGHT_LUMA: u32 = 48;
@@ -35,6 +40,7 @@ pub struct Thumbnailer {
     index: usize,
     sample_aspect: (i32, i32),
     rotation: i32,
+    interrupt: Arc<AtomicBool>,
     remembered: Option<Remembered>,
 }
 
@@ -94,6 +100,15 @@ fn is_blank(thumbnail: &Thumbnail) -> bool {
 impl Thumbnailer {
     pub fn open(fd: OwnedFd) -> Result<Self, String> {
         let input = Input::open_fd(fd).map_err(|error| error.to_string())?;
+        Self::from_input(input)
+    }
+
+    pub fn open_network(source: &NetworkSource, interrupt: Arc<AtomicBool>) -> Result<Self, String> {
+        let input = Input::open_network(source, interrupt).map_err(|error| error.to_string())?;
+        Self::from_input(input)
+    }
+
+    fn from_input(input: Input) -> Result<Self, String> {
         if !input.seekable() {
             return Err("the media cannot be seeked".into());
         }
@@ -116,24 +131,48 @@ impl Thumbnailer {
         decoder.skip_to_keyframes();
         input.keep_only_streams(&[index]);
         let packet = Packet::new().map_err(|error| error.to_string())?;
-        Ok(Self { input, decoder, scaler: Scaler::default(), packet, index, sample_aspect, rotation, remembered: None })
+        let interrupt = input.interrupt_flag();
+        Ok(Self { input, decoder, scaler: Scaler::default(), packet, index, sample_aspect, rotation, interrupt, remembered: None })
+    }
+
+    fn interrupted(&self) -> bool {
+        self.interrupt.load(Ordering::Acquire)
     }
 
     pub fn frame(&mut self, position_ms: i64, max_width: i32, max_height: i32) -> Option<Thumbnail> {
-        if max_width < 2 || max_height < 2 {
+        if max_width < 2 || max_height < 2 || self.interrupted() {
             return None;
         }
         self.input.seek(position_ms.max(0).saturating_mul(1000)).ok()?;
+        if self.interrupted() {
+            return None;
+        }
         self.decoder.flush();
         let mut packets = 0;
         let mut failures = 0;
         let mut blanks = 0;
+        let mut eagain = 0u32;
         let mut first = true;
         let mut first_pts: Option<i64> = None;
         let mut found: Option<Thumbnail> = None;
         let mut fallback: Option<Thumbnail> = None;
         loop {
-            if self.input.read(&mut self.packet).is_err() {
+            if self.interrupted() {
+                break;
+            }
+            match self.input.read(&mut self.packet) {
+                Ok(()) => eagain = 0,
+                Err(error) if error.is_again() && self.input.is_network() => {
+                    if self.interrupted() || eagain >= MAX_EAGAIN {
+                        break;
+                    }
+                    eagain += 1;
+                    std::thread::sleep(Duration::from_millis(EAGAIN_SLEEP_MS));
+                    continue;
+                }
+                Err(_) => break,
+            }
+            if self.interrupted() {
                 break;
             }
             packets += 1;
@@ -178,6 +217,9 @@ impl Thumbnailer {
                 }
             }
             self.decoder.flush();
+        }
+        if self.interrupted() {
+            return None;
         }
         let thumbnail = found.or(fallback)?;
         self.remembered = first_pts.map(|key_pts| Remembered { key_pts, max_width, max_height, thumbnail: thumbnail.clone() });
